@@ -60,7 +60,7 @@ export const PAGE_META = {
   "/strength-rankings": {
     title: "Strength Rankings | Last Six, Weighted by Opponent",
     description:
-      "Club strength from the last six results, weighted by opponent. A win over a strong side counts for more than an easy run, by country or worldwide.",
+      "Club strength ratings from the last six results, weighted by opponent strength. Compare domestic leagues by country or one worldwide list. Updated daily.",
   },
   "/prediction-league": {
     title: "Prediction League | Monthly tipster profit and ROI",

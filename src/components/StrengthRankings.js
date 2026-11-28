@@ -98,11 +98,31 @@ function RankingTable({
 }) {
   const hiddenCount = Math.max(0, teams.length - TOP_COUNT);
   const visible = restOpen || hiddenCount === 0 ? teams : teams.slice(0, TOP_COUNT);
+  const tableClass = [
+    styles.table,
+    compact ? styles.tableCompact : styles.tableDetailed,
+    compact && showCompetition ? styles.tableWithCompetition : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <>
       <div className={styles.scroll}>
-        <table className={styles.table} aria-labelledby={titleId}>
+        <table className={tableClass} aria-labelledby={titleId}>
+          {compact ? null : (
+            <colgroup>
+              <col className={styles.colRank} />
+              <col className={styles.colClub} />
+              {showCompetition ? <col className={styles.colCompetition} /> : null}
+              <col className={styles.colRating} />
+              <col className={styles.colForm} />
+              <col className={styles.colOpponent} />
+              <col className={styles.colOppRank} />
+              <col className={styles.colScore} />
+              <col className={styles.colAdded} />
+            </colgroup>
+          )}
           <thead>
             <tr>
               <th scope="col" className={styles.num}>
@@ -190,9 +210,60 @@ function MatchCells({ game }) {
   );
 }
 
-function FixtureGrid({ games }) {
+function FixtureOverviewHead() {
+  return (
+    <div
+      className={`${styles.fixtureRow} ${styles.fixtureHead}`}
+      aria-hidden="true"
+    >
+      <span className={styles.fixtureHeadLabel}>Opponent</span>
+      <span className={styles.fixtureHeadMetrics}>
+        <span>Opp rank</span>
+        <span>Score</span>
+        <span>Added</span>
+      </span>
+    </div>
+  );
+}
+
+function FixtureGrid({ games, overview = false, withCompetition = false }) {
   const rows = games.filter(Boolean);
   if (!rows.length) return null;
+
+  if (overview) {
+    return (
+      <div className={styles.fixtureGridTable} role="table">
+        <FixtureOverviewHead />
+        {rows.map((game, index) => {
+          const rank = game.opponentRank == null ? "n/a" : game.opponentRank;
+          return (
+            <div
+              key={`${game.dateUnix}-${game.opponent}-${index}`}
+              className={styles.fixtureRow}
+              role="row"
+            >
+              <span className={styles.fixName}>{game.opponent}</span>
+              <span className={styles.fixtureColMetrics}>
+                <span className={styles.fixRank}>{rank}</span>
+                <span className={styles.fixScore}>
+                  <span className={styles.fixGoals}>
+                    {game.homeGoals}-{game.awayGoals}
+                  </span>
+                  <span className={styles.venue}>{game.isHome ? "H" : "A"}</span>
+                </span>
+                <span
+                  className={`${styles.fixDelta} ${deltaClass(game.delta)}`.trim()}
+                >
+                  {formatDelta(game.delta)}
+                </span>
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
     <div className={styles.fixtureGrid}>
       {rows.map((game, index) => {
@@ -257,12 +328,12 @@ function ClubRow({ team, open, compact, showCompetition, sampleSize, onToggle })
         </tr>
         {open ? (
           <tr className={styles.overviewMatch}>
-            <td className={styles.overviewPad} />
-            <td className={styles.overviewPad} />
-            {showCompetition ? <td className={styles.overviewPad} /> : null}
-            <td className={styles.overviewPad} />
-            <td>
-              <FixtureGrid games={team.matches || []} />
+            <td colSpan={showCompetition ? 5 : 4} className={styles.overviewFixture}>
+              <FixtureGrid
+                games={team.matches || []}
+                overview
+                withCompetition={showCompetition}
+              />
             </td>
           </tr>
         ) : null}
@@ -406,9 +477,8 @@ export default function StrengthRankings({ overview, preview = false }) {
         <main className={styles.page} id="ssh-content">
           <PageIntro sample={sample} />
           <p className={styles.empty}>
-            Strength rankings refresh each morning from finished matches. Check
-            back shortly, or browse <a href="/competitions/">all competitions</a>{" "}
-            in the meantime.
+            Today&apos;s strength tables are still building. Check back shortly,
+            or browse <a href="/competitions/">all competitions</a>.
           </p>
         </main>
       </SiteHeader>
@@ -421,7 +491,7 @@ export default function StrengthRankings({ overview, preview = false }) {
         <PageIntro sample={sample} />
         {preview ? (
           <p className={styles.banner} role="status">
-            These figures are a layout sample, not live ratings.
+            Layout sample only. These figures are not live ratings.
           </p>
         ) : null}
         <div className={styles.controls}>
@@ -524,7 +594,7 @@ export default function StrengthRankings({ overview, preview = false }) {
             <section className={styles.league} aria-labelledby="strength-worldwide">
             <h2 className={styles.leagueTitle} id="strength-worldwide">
               Worldwide
-              <span className={styles.base}>Each club starts from its own league base</span>
+              <span className={styles.base}>League base per club</span>
             </h2>
             <RankingTable
               titleId="strength-worldwide"
@@ -588,18 +658,20 @@ export default function StrengthRankings({ overview, preview = false }) {
 
         <p className={styles.note}>
           {basesDate
-            ? `League bases are adjusted from ClubElo averages from ${basesDate}.`
-            : "League bases are adjusted from ClubElo averages."}{" "}
+            ? `League bases use ClubElo division averages as of ${basesDate}.`
+            : "League bases use ClubElo division averages."}
           {stepDown
-            ? "Where ClubElo does not publish a division average, that figure steps down 100 points from the division above."
-            : null}
-          {bigLeaguePull
-            ? ` La Liga, Ligue 1 and the Bundesliga are moved ${Math.round(NAMED_LEAGUE_PULLS["la-liga"] * 100)}% of the way from their ClubElo average toward the Premier League. Serie A is moved ${Math.round(NAMED_LEAGUE_PULLS["serie-a"] * 100)}%. Brazil Serie A is moved ${Math.round(NAMED_LEAGUE_PULLS["brazil-serie-a"] * 100)}%. Argentina, the Segunda Division, the Belgian Pro League and the Championship are moved ${Math.round(OTHER_LEAGUE_PULL * 100)}%. Each competition below the Championship is moved ${Math.round(LOWER_LEAGUE_PULL_STEP * 100)} percentage point${Math.round(LOWER_LEAGUE_PULL_STEP * 100) === 1 ? "" : "s"} less than the one above. National League North and South share the same figure.`
+            ? " When ClubElo has no figure for a division, the base sits 100 points below the division above."
             : null}
         </p>
+        {bigLeaguePull ? (
+          <p className={styles.note}>
+            {`La Liga, Ligue 1 and the Bundesliga are pulled ${Math.round(NAMED_LEAGUE_PULLS["la-liga"] * 100)}% toward the Premier League base. Serie A is pulled ${Math.round(NAMED_LEAGUE_PULLS["serie-a"] * 100)}%. Brazil Serie A is pulled ${Math.round(NAMED_LEAGUE_PULLS["brazil-serie-a"] * 100)}%. Argentina, Segunda, Belgian Pro League and the Championship use a ${Math.round(OTHER_LEAGUE_PULL * 100)}% pull. Each tier below the Championship steps down ${Math.round(LOWER_LEAGUE_PULL_STEP * 100)} percentage point${Math.round(LOWER_LEAGUE_PULL_STEP * 100) === 1 ? "" : "s"} further. National League North and South share one base.`}
+          </p>
+        ) : null}
         <p className={styles.note}>
-          If you quote these numbers, please credit: Source: Soccer Stats Hub
-          (soccerstatshub.com). A link is appreciated but not required.
+          If you quote these figures, credit Source: Soccer Stats Hub
+          (soccerstatshub.com).
         </p>
         <nav className={styles.related} aria-label="Related pages">
           <h2>Related</h2>
@@ -628,8 +700,11 @@ function PageIntro({ sample }) {
       </nav>
       <h1 className={styles.title}>Strength rankings</h1>
       <p className={styles.intro}>
-        Which teams have been the strongest in their competition and globally over the past {countWord} games? The rank takes a baseline competition ranking and applies weights based on the strength of the opponent, how recent the
-        game was and by the margin of the result.
+        Soccer Stats Hub ranks clubs from recent results. Each team starts at a
+        ClubElo league base, then gains or loses rating points from the past{" "}
+        {countWord} games. Beating a higher-rated opponent moves the rating more
+        than beating a lower-rated one. Choose domestic or global scope, overview
+        or detailed view, and six or ten games.
       </p>
     </>
   );

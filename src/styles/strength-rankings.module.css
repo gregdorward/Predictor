@@ -244,7 +244,7 @@
 }
 
 .num {
-  text-align: right;
+  text-align: left;
   white-space: nowrap;
 }
 
@@ -314,6 +314,50 @@
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--faint-text);
+}
+
+.overviewFixture {
+  padding: 0.2rem 0.15rem 0.55rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+}
+
+.fixtureGridTable {
+  display: flex;
+  flex-direction: column;
+  row-gap: 0.28rem;
+  width: 100%;
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+}
+
+.fixtureGridTable .fixtureRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5rem 3.5rem 3.15rem;
+  column-gap: 0.4rem;
+  align-items: center;
+  background: transparent;
+}
+
+.fixtureGridTable .fixtureColRank,
+.fixtureGridTable .fixtureColCompetition {
+  display: none;
+}
+
+.fixtureGridTable .fixtureColMetrics,
+.fixtureGridTable .fixtureHeadMetrics {
+  display: contents;
+}
+
+.fixtureGridTable .fixtureHead {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--faint-text);
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--text-color) 10%, transparent);
+}
+
+.fixtureGridTable .fixtureHeadLabel {
+  text-align: left;
 }
 
 .pills {
@@ -476,7 +520,7 @@
   .clubRow > td:first-child {
     flex: 0 0 1.75em;
     width: 1.75em;
-    text-align: right;
+    text-align: left;
   }
 
   .clubRow > td[colspan] {
@@ -514,6 +558,44 @@
   .clubRow > td.fixtureOnly {
     margin-top: 0.25em;
     padding-top: 0;
+  }
+
+  .overviewMatch .fixtureGridTable {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .fixtureGridTable .fixtureHead,
+  .fixtureGridTable .fixtureRow {
+    grid-template-columns: minmax(0, 1fr) 2.35rem 3.65rem 3.35rem;
+    column-gap: 0.45rem;
+    align-items: center;
+  }
+
+  .fixtureGridTable .fixtureHead {
+    padding-bottom: 0.25rem;
+    margin-bottom: 0.08rem;
+  }
+
+  .fixtureGridTable .fixtureHeadLabel,
+  .fixtureGridTable .fixtureHeadMetrics span {
+    font-size: 0.72rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .fixtureGridTable .fixtureHeadMetrics span,
+  .fixtureGridTable .fixRank,
+  .fixtureGridTable .fixDelta {
+    text-align: right;
+  }
+
+  .fixtureGridTable .fixScore {
+    display: grid;
+    grid-template-columns: 2.45rem 0.8rem;
+    justify-content: end;
+    column-gap: 0.2rem;
+    white-space: nowrap;
   }
 
   .fixtureGrid {
@@ -610,11 +692,285 @@
     font-size: 110%;
   }
 
+  .tableCompact {
+    --strength-compact-cols: minmax(2.75rem, 0.55fr) minmax(8rem, 1.45fr) minmax(7rem, 1fr)
+      minmax(8rem, 1fr);
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 0.75rem;
+    box-sizing: border-box;
+  }
+
+  .tableCompact.tableWithCompetition {
+    --strength-compact-cols: minmax(2.5rem, 0.45fr) minmax(7rem, 1.15fr) minmax(6.5rem, 0.95fr)
+      minmax(6.5rem, 0.9fr) minmax(7.5rem, 1fr);
+  }
+
+  .tableCompact colgroup {
+    display: none;
+  }
+
+  .tableCompact thead,
+  .tableCompact tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .tableCompact thead tr,
+  .tableCompact tbody .clubRow {
+    display: grid;
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: var(--strength-compact-cols);
+    column-gap: 0.75rem;
+    align-items: center;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+  }
+
+  .tableCompact thead tr {
+    padding-bottom: 0.4rem;
+  }
+
+  .tableCompact thead th {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .tableCompact tbody .clubRow > th,
+  .tableCompact tbody .clubRow > td {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .tableCompact tbody .clubRow:hover > th,
+  .tableCompact tbody .clubRow:hover > td {
+    background: transparent;
+  }
+
+  .tableCompact tbody .clubRow:hover {
+    background: color-mix(in srgb, var(--text-color) 4%, var(--background-color));
+  }
+
+  .tableCompact tbody tr.clubRow:nth-child(even),
+  .tableCompact tbody tr.clubRow:nth-child(even) > th,
+  .tableCompact tbody tr.clubRow:nth-child(even) > td {
+    background-color: transparent;
+  }
+
+  .tableCompact tbody tr.clubRow.open:nth-child(even),
+  .tableCompact tbody tr.clubRow.open:nth-child(even) > th,
+  .tableCompact tbody tr.clubRow.open:nth-child(even) > td {
+    background-color: transparent;
+  }
+
+  .tableCompact tbody .overviewMatch {
+    display: block;
+    width: 100%;
+    border-bottom: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
+  }
+
+  .tableCompact tbody .overviewMatch > td {
+    display: block;
+    padding: 0.15rem 0 0.55rem;
+    border: 0;
+    background: var(--background-color);
+  }
+
+  .tableCompact tbody tr.overviewMatch:nth-child(even),
+  .tableCompact tbody tr.overviewMatch:nth-child(even) > td {
+    background-color: var(--background-color);
+  }
+
+  .tableCompact .fixtureGridTable .fixtureRow {
+    grid-template-columns: var(--strength-compact-cols);
+    column-gap: 1.1rem;
+    padding: 0.2rem 0;
+  }
+
+  .tableCompact .fixtureGridTable .fixtureHead {
+    padding-top: 0.15rem;
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.1rem;
+  }
+
+  .tableCompact .fixtureGridTable .fixtureHead > .fixtureHeadLabel,
+  .tableCompact .fixtureGridTable .fixtureRow > .fixName {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .tableCompact.tableWithCompetition .fixtureGridTable .fixtureHead > .fixtureHeadLabel,
+  .tableCompact.tableWithCompetition .fixtureGridTable .fixtureRow > .fixName {
+    grid-column: 2;
+  }
+
+  .tableCompact .fixtureGridTable .fixtureHeadMetrics,
+  .tableCompact .fixtureGridTable .fixtureColMetrics {
+    grid-column: 3 / -1;
+    display: grid;
+    grid-template-columns: minmax(3.25rem, 1fr) minmax(3.5rem, 1.1fr) minmax(3.25rem, 1fr);
+    column-gap: 1.1rem;
+    align-items: center;
+    justify-items: end;
+    min-width: 0;
+  }
+
+  .tableCompact.tableWithCompetition .fixtureGridTable .fixtureHeadMetrics,
+  .tableCompact.tableWithCompetition .fixtureGridTable .fixtureColMetrics {
+    grid-column: 4 / -1;
+  }
+
+  .tableCompact .fixtureGridTable .fixtureHeadMetrics span,
+  .tableCompact .fixtureGridTable .fixRank,
+  .tableCompact .fixtureGridTable .fixDelta {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .tableCompact .fixtureGridTable .fixScore {
+    display: grid;
+    grid-template-columns: 2.45rem 0.8rem;
+    justify-content: end;
+    column-gap: 0.25rem;
+    white-space: nowrap;
+  }
+
+  .tableCompact .fixtureGridTable .fixName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .tableCompact .overviewMatch .fixtureGridTable,
+  .tableCompact .overviewMatch .fixtureRow,
+  .tableCompact .overviewMatch .fixtureRow > * {
+    background: transparent;
+  }
+
+  .tableCompact thead th:nth-child(1),
+  .tableCompact tbody .clubRow > :nth-child(1) {
+    text-align: left;
+  }
+
+  .tableCompact thead th:nth-child(2),
+  .tableCompact tbody .clubRow > :nth-child(2) {
+    text-align: left;
+  }
+
+  .tableCompact.tableWithCompetition thead th:nth-child(3),
+  .tableCompact.tableWithCompetition tbody .clubRow > :nth-child(3) {
+    text-align: left;
+  }
+
+  .tableCompact tbody .ratingCell {
+    text-align: right;
+  }
+
+  .tableCompact thead th:nth-child(3).num,
+  .tableCompact.tableWithCompetition thead th:nth-child(4).num {
+    text-align: right;
+  }
+
+  .tableCompact thead th.formCol,
+  .tableCompact tbody .formCol {
+    text-align: left;
+  }
+
+  .tableCompact tbody .competition {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tableDetailed {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 52rem;
+  }
+
+  .tableDetailed .colRank {
+    width: 3.25rem;
+  }
+
+  .tableDetailed .colClub {
+    width: 16%;
+  }
+
+  .tableDetailed.tableWithCompetition .colClub {
+    width: 13%;
+  }
+
+  .tableDetailed .colCompetition {
+    width: 11%;
+  }
+
+  .tableDetailed .colRating {
+    width: 6.5rem;
+  }
+
+  .tableDetailed .colForm {
+    width: 10.5rem;
+  }
+
+  .tableDetailed .colOpponent {
+    width: 14%;
+  }
+
+  .tableDetailed .colOppRank {
+    width: 4.75rem;
+  }
+
+  .tableDetailed .colScore {
+    width: 5.5rem;
+  }
+
+  .tableDetailed .colAdded {
+    width: 4.75rem;
+  }
+
+  .tableCompact .ratingCell {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .tableCompact .playedShort {
+    display: inline;
+    margin-left: 0.35rem;
+  }
+
+  .page button.club {
+    display: inline-block;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .competition {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .pills {
     flex-wrap: nowrap;
   }
 
-  .formCol {
+  .tableDetailed .formCol {
     min-width: calc(10 * 1.15rem + 9 * 0.2rem + 0.5rem);
   }
 
@@ -622,7 +978,7 @@
     vertical-align: top;
   }
 
-  .overviewMatch .fixtureGrid {
+  .tableDetailed .overviewMatch .fixtureGrid {
     width: max-content;
     max-width: 100%;
     grid-template-columns: max-content 2.4rem 3.6rem 3.2rem;
@@ -630,7 +986,7 @@
     padding: 0 0 0.45rem;
   }
 
-  .overviewMatch .fixName {
+  .tableDetailed .overviewMatch .fixName {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -676,11 +1032,11 @@
     font-size: calc(0.72rem * 1.1);
   }
 
-  .clubRow.open > td:first-child,
-  .clubRow.open > th,
-  .clubRow.open > .competition,
-  .clubRow.open > .ratingCell,
-  .clubRow.open > .formCol {
+  .tableDetailed .clubRow.open > td:first-child,
+  .tableDetailed .clubRow.open > th,
+  .tableDetailed .clubRow.open > .competition,
+  .tableDetailed .clubRow.open > .ratingCell,
+  .tableDetailed .clubRow.open > .formCol {
     vertical-align: top;
   }
 
@@ -693,10 +1049,10 @@
     border-left: 0;
   }
 
-  .clubRow:not(.open) > td,
-  .clubRow:not(.open) > th,
-  .groupEnd > td,
-  .groupEnd > th {
+  .tableDetailed .clubRow:not(.open) > td,
+  .tableDetailed .clubRow:not(.open) > th,
+  .tableDetailed .groupEnd > td,
+  .tableDetailed .groupEnd > th {
     padding-bottom: 0.5em;
   }
 }

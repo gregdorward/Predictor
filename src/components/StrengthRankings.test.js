@@ -88,7 +88,7 @@ describe("StrengthRankings", () => {
 
   test("an empty blob explains that the morning build has not landed", () => {
     render(<StrengthRankings overview={null} />);
-    expect(screen.getByText(/refresh each morning/)).toBeInTheDocument();
+    expect(screen.getByText(/still building/)).toBeInTheDocument();
   });
 
   test("six games is the default and ten games switches the sample", () => {

@@ -18,7 +18,7 @@ function buildJsonLd(overview) {
         "@type": "Dataset",
         "@id": `${PAGE_URL}#dataset`,
         name: "Football strength rankings, last six games",
-        description: `Strength ratings for ${count} clubs from the last six results, weighted by opponent, starting from each league's ClubElo average.`,
+        description: `Strength ratings for ${count} clubs from the last six finished matches, weighted by opponent strength, from each league's ClubElo base.`,
         url: PAGE_URL,
         isAccessibleForFree: true,
         license: DATASET_LICENSE_URL,
