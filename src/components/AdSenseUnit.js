@@ -3,12 +3,27 @@ import { useRouter } from "next/compat/router";
 import { ADSENSE_SLOT_VARIANTS } from "../constants/adsense";
 import { useShowGuestAds } from "../hooks/useShowGuestAds";
 
-const AdSenseUnitInner = dynamic(() => import("./AdSenseUnitInner"), {
-  ssr: false,
-  loading: () => process.env.NODE_ENV === "production" ? (
-    <div className="AdSenseUnit AdSenseUnit--placeholder" aria-hidden="true" />
-  ) : null,
-});
+const innersByVariant = {};
+
+function adPlaceholder(variant) {
+  return (
+    <div
+      className={`AdSenseUnit AdSenseUnit--${variant} AdSenseUnit--placeholder`}
+      aria-hidden="true"
+    />
+  );
+}
+
+function innerForVariant(variant) {
+  if (!innersByVariant[variant]) {
+    innersByVariant[variant] = dynamic(() => import("./AdSenseUnitInner"), {
+      ssr: false,
+      loading: () =>
+        process.env.NODE_ENV === "production" ? adPlaceholder(variant) : null,
+    });
+  }
+  return innersByVariant[variant];
+}
 
 export default function AdSenseUnit(props) {
   const showGuestAds = useShowGuestAds();
@@ -21,8 +36,9 @@ export default function AdSenseUnit(props) {
   }
   // Reset both the DOM and lazy-loading state for a new page. Anchor jumps,
   // query changes and ordinary re-renders must not refresh existing ads.
+  const Inner = innerForVariant(variant);
   return (
-    <AdSenseUnitInner
+    <Inner
       key={`${pathname}:${props.slot}:${props.placementId}`}
       {...props}
       variant={variant}

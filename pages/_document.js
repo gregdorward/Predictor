@@ -146,6 +146,13 @@ export default class MyDocument extends Document {
           <link
             rel="preload"
             as="font"
+            href="/fonts/OpenSans-Regular.woff2"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+          <link
+            rel="preload"
+            as="font"
             href="/fonts/OpenSans-SemiBold.woff2"
             type="font/woff2"
             crossOrigin="anonymous"

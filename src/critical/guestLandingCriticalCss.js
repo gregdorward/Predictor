@@ -2,7 +2,7 @@
 const GUEST_LANDING_CRITICAL_CSS = `
 :root {
   --header-height: 5em;
-  --content-max-width: 1200px;
+  --content-max-width: 1400px;
   --content-padding-x: 1.5em;
   --background-color: #ffffff;
   --third-background-color: rgb(225, 225, 225);
@@ -31,6 +31,7 @@ body {
   background-color: var(--background-color);
   overflow-x: hidden;
   max-width: 100%;
+  padding-bottom: 80px;
 }
 html {
   overflow-x: hidden;
@@ -88,9 +89,48 @@ html {
 .WC26Banner {
   display: block;
   width: 100%;
+  max-width: var(--content-max-width);
   min-height: 3.25em;
-  margin: 1em auto;
+  margin: 1.25em auto 0.4em;
+  padding: 0.35em var(--content-padding-x) 0;
   box-sizing: border-box;
+  text-decoration: none;
+  color: #ffffff;
+}
+.WC26Banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 0.4em 0.65em;
+  padding: 0.35em 0.75em;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.WC26Banner__badge {
+  flex-shrink: 0;
+  padding: 0.12em 0.45em;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.WC26Banner__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+}
+.WC26Banner__title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.WC26Banner__label--long,
+.WC26Banner__sub,
+.WC26Banner__cta {
+  display: none;
 }
 body > #__next {
   height: 100%;
@@ -105,6 +145,8 @@ body > #__next {
   box-sizing: border-box;
   align-items: stretch;
   overflow-x: hidden;
+  font-size: 1.05em;
+  font-weight: 600;
 }
 body > #__next > * {
   min-width: 0;
@@ -171,12 +213,23 @@ body > #__next > * {
 }
 .GuestLanding-headlineLine.is-active { opacity: 1; }
 .GuestLanding-subheadline {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--faint-text);
-  line-height: 1.55;
+  line-height: 1.45;
   margin: 0;
-  max-width: 38em;
+  max-width: 36em;
+}
+.GuestLanding-heroBrand .GuestLanding-subheadline {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  max-width: none;
+}
+.GuestLanding-heroBrand .GuestLanding-title {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.3rem, 4.2vw, 2rem);
+  line-height: 1.2;
 }
 .GuestLanding-fixturesStatus {
   margin: 0.35rem 0 0;
@@ -252,6 +305,7 @@ body > #__next > * {
   grid-template-rows: auto auto auto;
   gap: 1rem;
   align-items: stretch;
+  margin-top: 1em;
 }
 .GuestLanding-card {
   display: flex;
@@ -301,19 +355,36 @@ body > #__next > * {
 .GuestLanding-about {
   grid-column: 1 / -1;
   grid-row: 3;
-  text-align: left;
+  text-align: center;
   align-items: center;
-  justify-content: flex-start;
-  padding-top: 1.25rem;
-  margin-top: 0.25rem;
-  border-top: 1px solid var(--third-background-color);
+  justify-content: center;
 }
 .GuestLanding-laptop {
   width: 100%;
-  max-width: 560px;
+  max-width: 520px;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+.GuestLanding-heroBrand .GuestLanding-laptop {
+  width: 100%;
+  max-width: 100%;
+}
+.GuestLanding-laptopLid,
+.GuestLanding-laptopBase {
+  box-shadow: none;
+}
+.GuestLanding-laptop--hero .GuestLanding-laptopLid {
+  padding: 5px 5px 4px;
+  border-radius: 8px 8px 2px 2px;
+}
+.GuestLanding-laptop--hero .GuestLanding-laptopBase {
+  width: 100%;
+  max-width: 100%;
+  height: 7px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 0 0 8px 8px;
 }
 .GuestLanding-laptopLid {
   width: 100%;
@@ -321,7 +392,6 @@ body > #__next > * {
   background: var(--third-background-color);
   border: 2px solid var(--button-border-color);
   border-radius: 10px 10px 2px 2px;
-  box-shadow: none;
   box-sizing: border-box;
 }
 .GuestLanding-laptopScreen {
@@ -348,8 +418,8 @@ body > #__next > * {
 .GuestLanding-aboutTitle {
   width: 100%;
   max-width: 42em;
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: 1.2rem;
+  font-weight: 800;
   color: var(--text-color);
   margin: 0 auto 0.75rem;
   line-height: 1.35;
@@ -408,9 +478,24 @@ h1 {
     padding: 0.75rem 0.85rem 0.35rem;
     box-sizing: border-box;
   }
+  .GuestLanding-cards {
+    gap: 0.5rem;
+  }
+  .GuestLanding-heroBrand .GuestLanding-title {
+    font-size: clamp(1.12rem, 4.6vw, 1.28rem);
+    line-height: 1.22;
+  }
+  .GuestLanding-heroBrand .GuestLanding-subheadline {
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .GuestLanding-heroVisual {
+    margin: 0 0.5rem 0 0;
+  }
   .GuestLanding-auth {
     grid-column: 1;
     grid-row: 2;
+    min-height: 14rem;
     padding: 0 0.85rem 0.65rem;
   }
   .GuestLanding-about {
@@ -423,6 +508,7 @@ h1 {
   .GuestLanding-laptopBase { width: 110%; height: 8px; border-radius: 0 0 8px 8px; }
   .GuestLanding-title { font-size: 1.2rem; }
   .GuestLanding-subheadline { font-size: 0.8rem; }
+  .GuestLanding-aboutTitle { font-size: 1.1rem; }
 }
 @media (max-width: 460px) {
   .GuestLanding-laptopLid { padding: 4px 4px 3px; }
@@ -431,9 +517,32 @@ h1 {
   .GuestLanding-card { padding: 0.65rem 0.75rem; }
   .GuestLanding-about p { font-size: 0.8rem; }
 }
+@media (max-width: 1800px) {
+  body > #__next {
+    font-size: 0.95em;
+    padding-left: var(--content-padding-x);
+    padding-right: var(--content-padding-x);
+  }
+}
+@media (max-width: 1200px) {
+  body > #__next {
+    font-size: 0.85em;
+    max-width: 100%;
+    padding-left: 1.25em;
+    padding-right: 1.25em;
+  }
+}
+@media (max-width: 800px) {
+  body > #__next {
+    font-size: 0.85em;
+    max-width: 100%;
+    padding-left: 1em;
+    padding-right: 1em;
+  }
+}
 @media (max-width: 600px) {
   body > #__next {
-    font-size: 2.4vw;
+    font-size: 2.55vw;
     max-width: 100%;
     padding-left: 0.75em;
     padding-right: 0.75em;
@@ -441,11 +550,26 @@ h1 {
 }
 @media (max-width: 460px) {
   body > #__next {
-    font-size: 2.4vw;
+    font-size: 2.55vw;
     max-width: 100%;
     padding-left: 0.5em;
     padding-right: 0.5em;
   }
+}
+@media (min-width: 640px) {
+  .WC26Banner__copy {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.45em;
+  }
+  .WC26Banner__label--short { display: none; }
+  .WC26Banner__label--long { display: inline; }
+  .WC26Banner__cta { display: inline-flex; }
+}
+.DeferredApp-placeholder {
+  width: 100%;
+  min-height: 28rem;
+  box-sizing: border-box;
 }
 `;
 

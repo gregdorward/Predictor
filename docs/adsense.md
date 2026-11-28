@@ -53,7 +53,7 @@ With the production server running on port 3100, run the mocked browser checks:
 PW_TEST_NO_WEBSERVER=1 PW_ADSENSE_PRODUCTION=1 PORT=3100 npm run test:e2e -- e2e/adsense-production.spec.ts --workers=1
 ```
 
-Units reserve at least 280px, load within 400px of the viewport, and wait for a
+Display units reserve at least 280px. On viewports up to 800px, in-article units reserve 360px and multiplex units reserve 400px, including the dynamic-import placeholder, which carries the same variant class. Units load within 400px of the viewport and wait for a
 measurable container. Hidden mobile sidebars do not create ad elements. Each
 element receives one push, including when several placements mount before
 Google's script loads. Only a change of page pathname remounts a placement;
@@ -71,7 +71,10 @@ requests alone do not establish an earnings improvement.
   selected display ads and Google-optimized styles in the account to expand
   eligible demand. [Google's In-article guidance](https://support.google.com/adsense/answer/9189562).
 - Use AdSense experiments to evaluate Auto ads (particularly anchors) against
-  the manual-placement baseline. Check mobile navigation and spacing before
+  the manual-placement baseline. Wrapper min-heights do not cover Auto ads.
+  For the mobile CLS release, run an experiment that turns **Anchors** off on
+  mobile (and **Side rails** if they are enabled) and compare CLS with page RPM
+  before keeping the change. Check mobile navigation and spacing before
   keeping additional formats; don't enable all in-page Auto ads on top of the
   existing manual units without measuring the resulting density.
   **Side rails** and anchors can sit above the hamburger menu despite high

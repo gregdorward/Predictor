@@ -2,9 +2,13 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { LOAD_APP_EVENT } from "../utils/loadApp";
 
+function DeferredAppPlaceholder() {
+  return <div className="DeferredApp-placeholder" aria-hidden="true" />;
+}
+
 const App = dynamic(() => import("../App"), {
   ssr: false,
-  loading: () => null,
+  loading: () => <DeferredAppPlaceholder />,
 });
 
 function AppMountNotifier({ onReady, children }) {
@@ -25,7 +29,7 @@ export default function DeferredApp({ shellMounted = false, onAppReady }) {
   }, []);
 
   if (!load) {
-    return null;
+    return <DeferredAppPlaceholder />;
   }
 
   return (

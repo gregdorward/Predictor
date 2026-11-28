@@ -57,6 +57,17 @@ body.dark-mode .GuestLanding-membershipNotice__body {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.GuestLanding-authSkeleton {
+  width: 100%;
+  max-width: 28em;
+  min-height: 14rem;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: var(--third-background-color);
+  opacity: 0.5;
+  box-sizing: border-box;
+}
+
 .GuestLanding-introCard {
   grid-column: 1 / -1;
   padding-left: 1rem;
@@ -359,7 +370,7 @@ body.dark-mode .GuestLanding-membershipNotice__body {
   .GuestLanding-auth {
     grid-column: 1;
     grid-row: 2;
-    min-height: unset;
+    min-height: 14rem;
     padding: 0 0.85rem 0.65rem;
   }
 

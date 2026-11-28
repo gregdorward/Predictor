@@ -50,11 +50,22 @@ test('mobile articles lazy-load every placement without hiding or fading ads', a
   for (let i = 0; i < 4; i += 1) {
     await ads.nth(i).scrollIntoViewIfNeeded();
     await expect(ads.nth(i).locator('ins')).toHaveAttribute('data-adsbygoogle-status', 'done');
-    expect(await ads.nth(i).evaluate((el) => ({
-      height: el.getBoundingClientRect().height,
-      opacity: getComputedStyle(el.parentElement!).opacity,
-      hidden: Boolean(el.closest('[aria-hidden="true"]')),
-    }))).toMatchObject({ height: 280, opacity: '1', hidden: false });
+    const metrics = await ads.nth(i).evaluate((el) => {
+      const reserved = el.classList.contains('AdSenseUnit--multiplex')
+        ? 400
+        : el.classList.contains('AdSenseUnit--inArticle')
+          ? 360
+          : 280;
+      return {
+        height: el.getBoundingClientRect().height,
+        reserved,
+        opacity: getComputedStyle(el.parentElement!).opacity,
+        hidden: Boolean(el.closest('[aria-hidden="true"]')),
+      };
+    });
+    expect(metrics.opacity).toBe('1');
+    expect(metrics.hidden).toBe(false);
+    expect(metrics.height).toBe(metrics.reserved);
   }
   expect(await page.evaluate(() => (window as any).__adRequests.length)).toBe(4);
   expect(errors.filter((error) => /AdSense|hydration|Minified React/.test(error))).toEqual([]);
