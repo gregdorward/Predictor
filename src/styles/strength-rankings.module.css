@@ -781,7 +781,9 @@
   }
 
   .tableCompact tbody .overviewMatch > td {
-    display: block;
+    display: grid;
+    grid-template-columns: var(--strength-compact-cols);
+    column-gap: 0.75rem;
     padding: 0.15rem 0 0.55rem;
     border: 0;
     background: var(--background-color);
@@ -792,9 +794,18 @@
     background-color: var(--background-color);
   }
 
+  .tableCompact .overviewMatch .fixtureGridTable {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: 0.28rem;
+    width: 100%;
+  }
+
   .tableCompact .fixtureGridTable .fixtureRow {
-    grid-template-columns: var(--strength-compact-cols);
-    column-gap: 1.1rem;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
     padding: 0.2rem 0;
   }
 
@@ -806,13 +817,13 @@
 
   .tableCompact .fixtureGridTable .fixtureHead > .fixtureHeadLabel,
   .tableCompact .fixtureGridTable .fixtureRow > .fixName {
-    grid-column: 2;
+    grid-column: 1 / 3;
     min-width: 0;
   }
 
   .tableCompact.tableWithCompetition .fixtureGridTable .fixtureHead > .fixtureHeadLabel,
   .tableCompact.tableWithCompetition .fixtureGridTable .fixtureRow > .fixName {
-    grid-column: 2;
+    grid-column: 1 / 4;
   }
 
   .tableCompact .fixtureGridTable .fixtureHeadMetrics,
@@ -820,7 +831,7 @@
     grid-column: 3 / -1;
     display: grid;
     grid-template-columns: minmax(3.25rem, 1fr) minmax(3.5rem, 1.1fr) minmax(3.25rem, 1fr);
-    column-gap: 1.1rem;
+    column-gap: 0.75rem;
     align-items: center;
     justify-items: end;
     min-width: 0;
