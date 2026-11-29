@@ -108,7 +108,7 @@ function FixtureSeasonStats({ match, statsFullAccess = false }) {
           variant="compact"
           className="FixturePage-seasonStatsUpsell"
           headline={`Unlock ${activeCategory.label.toLowerCase()} with Premium`}
-          description="Key Stats stays free. Premium unlocks attacking, defensive, possession, form and every other season category, plus unlimited predictions and tip lists."
+          description="Key Stats stays free. Premium unlocks Attacking, Defensive, In Possession, Out Of Possession, Form, and the other fixture season stats categories, plus unlimited predictions and tip lists."
         />
       ) : (
         <div className="FixturePage-compareRows StatCompare" role="tabpanel">
@@ -126,7 +126,8 @@ function FixtureSeasonStats({ match, statsFullAccess = false }) {
 
       {lockPremiumSections && !categoryLocked ? (
         <p className="FixturePage-seasonStatsPreviewNote">
-          Key Stats is free. Premium unlocks attacking, defensive, possession, form and more.
+          Key Stats is free. Premium unlocks Attacking, Defensive, In Possession,
+          Out Of Possession, Form, and the rest.
         </p>
       ) : null}
     </section>

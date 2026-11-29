@@ -57,13 +57,14 @@ function promptLoginOrHome() {
   window.location.assign(UPGRADE_HOME_HREF);
 }
 
-const DEFAULT_FULL_DESCRIPTION = `Every fixture is free to browse. Premium unlocks unlimited predicted scores and probabilities, full tip lists, AI match previews beyond your daily allowance, deep season stats, streaks and upcoming fixtures.`;
+const DEFAULT_FULL_DESCRIPTION =
+  "Every fixture stays free to browse with odds and form. Premium adds predicted scores and 1X2 on every match, full multis, BTTS and Over 2.5 lists, match previews past your daily allowance, full fixture season stats beyond Key Stats, streaks and upcoming fixtures.";
 
 const DEFAULT_COMPACT_DESCRIPTION =
-  "Unlimited predictions, full tip lists, deep season stats, streaks, and AI previews beyond the free daily allowance.";
+  "Unlimited predictions and 1X2 on every fixture, full tip lists, full fixture season stats beyond Key Stats, streaks, and match previews past your daily free limit.";
 
 const DEFAULT_BANNER_DESCRIPTION =
-  "Unlimited predictions, full tip lists, deep match stats, and ad-free — cancel anytime.";
+  "Unlimited predictions, full tip lists, full fixture season stats beyond Key Stats, and ad-free browsing. Cancel anytime.";
 
 /**
  * @param {{
@@ -180,8 +181,11 @@ export default function PremiumUpsell({
           {compact ? (
             <ul className="PremiumUpsell-compactBenefits">
               <li>Unlimited predicted scores &amp; 1X2 probabilities</li>
-              <li>Full season stats — attack, defence, possession, form</li>
-              <li>Tip lists, value picks, streaks, AI previews and full chart access</li>
+              <li>
+                Full fixture season stats: Attacking, Defensive, In Possession,
+                Out Of Possession, Form, and more (Key Stats stays free)
+              </li>
+              <li>Full tip lists, value picks, streaks, AI previews and chart access</li>
             </ul>
           ) : (
             <div className="FeatureComparison">
@@ -194,23 +198,29 @@ export default function PremiumUpsell({
                   </li>
                   <li className="limited">Capped multi tips, BTTS and Over 2.5 lists</li>
                   <li className="limited">BTTS, Over 2.5 stats hubs</li>
-                  <li className="limited">Competiion stats, comparisons and market reliability</li>
-                  <li className="limited">Access to the monthly prediction league - win premium for a month</li>
+                  <li className="limited">Competition stats, comparisons and market reliability</li>
+                  <li className="limited">
+                    Monthly prediction league. Top profit wins one month of Premium.
+                  </li>
                 </ul>
               </div>
               <div className="FeatureDivider" aria-hidden="true">
                 <span className="FeatureDivider-label">vs</span>
               </div>
               <div className="FeatureGroup FeatureGroup--premium premium">
-                <h3>Premium - All this, plus...</h3>
+                <h3>Premium</h3>
                 <ul>
                   <li>Ad-free browsing</li>
                   <li>Predictions for every match</li>
                   <li>Full multi tips, BTTS and Over 2.5 lists</li>
                   <li>Match previews for every fixture</li>
-                  <li>Best-value and stats-based tips</li>
-                  <li>Unrivalled head to head comparison and insight</li>
-                  <li>And loads more...</li>
+                  <li>
+                    Full fixture season stats beyond Key Stats, including
+                    Attacking, Defensive, In Possession, Out Of Possession, and
+                    Form
+                  </li>
+                  <li>Full value and stats-based tips in Multis and Insights</li>
+                  <li>Full head-to-head charts and rankings on every fixture</li>
                 </ul>
               </div>
             </div>

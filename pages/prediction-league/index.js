@@ -25,7 +25,7 @@ const FAQ_ITEMS = [
   {
     question: "Who appears on this table?",
     answer:
-      "Anyone with a free account who sets a display name and submits at least one slip in the current month from the home page bet slip. Generate predictions for the day's fixtures first, then add selections and submit before kick-off. Without a display name, profit may still be tracked in the app but you will not show on this public board.",
+      "Anyone with a free account who sets a display name and submits at least one slip in the current month from the home page bet slip. Click \"Get Predictions & Stats\" for the day, add selections, and submit before kick-off. Without a display name we may still track profit in the app, but you will not appear on this board.",
   },
   {
     question: "How is monthly profit calculated?",
@@ -39,7 +39,7 @@ const FAQ_ITEMS = [
   {
     question: "What does the monthly winner receive?",
     answer:
-      "The tipster with the highest profit for the calendar month receives one month of Premium on Soccer Stats Hub. That is applied to the winning account. It is not a cash prize.",
+      "The tipster with the highest profit that calendar month gets one month of Premium on Soccer Stats Hub. We apply it to the winning account. It is not cash.",
   },
   {
     question: "When does the ranking reset?",
@@ -57,7 +57,7 @@ function buildJsonLd(monthLabel) {
         "@id": `${PAGE_URL}#webpage`,
         name: `Prediction League: ${monthLabel}`,
         description:
-          "Monthly Prediction League table for Soccer Stats Hub tipsters, ranked by profit and ROI.",
+          "Public monthly Prediction League standings for Soccer Stats Hub tipsters, ranked by profit and ROI.",
         url: PAGE_URL,
         isPartOf: { "@id": `${SITE_URL}/#website` },
       },
@@ -98,8 +98,8 @@ export default function PredictionLeaguePage({
             <StaticPageAboveFoldAd placementId="prediction-league-above-fold" />
 
             <StatPageSeoContent
-              intro="Welcome to the Soccer Stats Hub Prediction League. Each month we track the tips submitted from the homepage fixture list and rank each user based on the profit made on their predictions. Each user begins the month with a starting balance of 50 (imaginary) units which they can choose to place on short price singles, long-shots or multis. At the end of the month, the winner gets a month's free premium subscription. All you need is an account and username to take part."
-              updatedText="The table refreshes when new slips go on and when games in those slips finish."
+              intro={`Each calendar month we rank tipsters by profit on slips submitted from the home page bet slip. Sign in, set a display name, and submit at least one slip before kick-off. New accounts get ${PREDICTION_LEAGUE_STARTING_BUDGET} virtual units to track stakes on singles, long shots, or multis. The units are not real money. The highest monthly profit wins one month of Premium.`}
+              updatedText="The table updates when someone submits a slip and when legs on open slips settle."
               relatedLinks={[
                 { label: "Home (submit tips)", href: "/" },
                 { label: "Methodology", href: "/methodology/" },

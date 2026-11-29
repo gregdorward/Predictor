@@ -17,7 +17,7 @@ import {
 import { SITE_URL } from "../src/seo/pageMetaConfig";
 
 const METHODOLOGY_DEK =
-  "A prediction on Soccer Stats Hub is one chain of steps: completed matches in the competition, attack and defence strengths, expected goals for each side, then a score grid you can read into 1X2, BTTS and Over 2.5. This page is that chain in order. Figures refresh through the day as results and odds land.";
+  "Each Soccer Stats Hub prediction runs in order: completed fixtures in the competition, attack and defence strengths, expected goals for home and away, then a Poisson score grid. The same grid supplies 1X2, BTTS, and Over 2.5 probabilities and the headline scoreline. Numbers refresh through the day as results and odds update.";
 
 const METHODOLOGY_SECTIONS = [
   { id: "data-inputs", heading: "What we load" },
@@ -36,7 +36,7 @@ const METHODOLOGY_JSON_LD = {
   url: `${SITE_URL}/methodology/`,
   name: "Soccer Stats Hub Methodology",
   description:
-    "How Soccer Stats Hub uses football data, form, xG, Poisson goal models, lambda tuning and probability outputs to support match research.",
+    "How Soccer Stats Hub turns form, xG, and league scoring baselines into lambdas, a Dixon-Coles adjusted score grid, and match probabilities.",
   isPartOf: { "@id": `${SITE_URL}/#website` },
   inLanguage: "en-GB",
   dateModified: METHODOLOGY_REVIEWED_AT,
@@ -138,8 +138,8 @@ export default function MethodologyPage() {
               If you expand a fixture, the expected goals rate for each team is
               what we call lambda: one number for the home side, one for the away
               side. The predicted scoreline and the home-draw-away percentages
-              all come from the same score grid those lambdas produce. There is
-              no second guess sitting alongside the matrix.
+              all come from the same score grid those lambdas produce. Nothing
+              else overrides that grid.
             </p>
 
             <h3 className="ArticleProse__subheading">Baselines</h3>
@@ -180,11 +180,11 @@ export default function MethodologyPage() {
               Continental and international fixtures
             </h3>
             <p>
-              For continental and international matches we lean more on market
-              odds in the blend, because rotation, travel and knockout context
-              can pull results away from domestic league form. Every lambda is
-              clamped to a floor and ceiling before it enters the probability
-              engine.
+              For continental and international matches we weight market odds
+              more heavily in the blend, because rotation, travel, and knockout
+              context can pull results away from domestic league form. Every
+              lambda is clamped to a floor and ceiling before it enters the
+              score grid.
             </p>
 
             <JourneyContentBreak placementId="methodology-after-lambda" />
@@ -205,8 +205,8 @@ export default function MethodologyPage() {
               naive independent Poisson grid would imply.
             </p>
             <p>
-              The matrix is normalised to 100% and lightly calibrated so extreme
-              long shots do not swamp the output. From that one grid we read:
+              The matrix is normalised to 100% and lightly calibrated so unlikely
+              scorelines do not dominate the output. From that grid we read:
             </p>
             <ul className="ArticleProse__list">
               <li>Home win, draw and away win probabilities</li>
@@ -226,12 +226,10 @@ export default function MethodologyPage() {
               Using it on the site
             </h2>
             <p>
-              This is close to how Soccer Stats Hub is used in practice: one
-              match, one model read, one market price. Open the fixture, compare
-              model probability with the bookmaker-implied price, then decide
-              whether the tip deserves more attention. League hubs and tables
-              give you the wider picture; the match view is where the model meets
-              the market for that kick-off.
+              Open a fixture, compare model probability with the
+              bookmaker-implied price, and decide whether the edge is worth a
+              closer look. League hubs and tables set wider context. The match
+              view is where the model meets the market for that kick-off.
             </p>
             <p>
               Customise Tips narrows the board by odds range, value edge, form,
@@ -261,9 +259,8 @@ export default function MethodologyPage() {
             </h2>
             <p>
               Soccer Stats Hub is an analytical tool. Predictions are statistical
-              estimates and can be wrong. The aim is probability beside price,
-              context beside prediction, and enough detail for you to disagree
-              with the tip if the match picture does not convince you.
+              estimates and can be wrong. We show probability next to price and
+              the stats behind the number so you can judge the tip yourself.
             </p>
             <p>
               If you use football stats for betting research, follow local laws,

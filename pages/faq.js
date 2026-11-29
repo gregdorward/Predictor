@@ -47,12 +47,12 @@ const FAQ_ITEMS = [
   {
     question: "Is Soccer Stats Hub free to use?",
     answer:
-      "Yes for a meaningful free tier. Every fixture is free to browse with odds and form. The first match in each day’s full fixture list includes all stats at no cost. Predicted scores and win probabilities unlock on ten additional fixtures per day of your choosing. Tip lists show a sample. Premium unlocks unlimited predictions, full tip lists, AI match previews beyond that allowance, deep season stats, streaks and upcoming fixtures.",
+      "Yes. Every fixture is free to browse with odds and form. The first match in each day’s full fixture list includes all stats at no cost. Predicted scores and win probabilities unlock on five additional fixtures per day of your choosing. Tip lists show a sample. Premium unlocks unlimited predictions, full tip lists, AI match previews beyond that allowance, full fixture season stats beyond Key Stats, streaks and upcoming fixtures.",
   },
   {
     question: "What does Premium unlock, and how much is it?",
     answer:
-      "Premium unlocks unlimited predicted scores and 1X2 probabilities, full multi, BTTS and Over 2.5 tip lists, AI match previews beyond the daily free allowance, complete insights rankings, and deeper match intel such as streaks, upcoming fixtures and full season stat categories. Pricing is £4.99 a month or £39.99 a year in the UK, with other currencies at checkout. Secure payments run through Stripe and you can cancel anytime.",
+      "Premium unlocks unlimited predicted scores and 1X2 probabilities, full multi, BTTS and Over 2.5 tip lists, AI match previews beyond the daily free allowance, complete insights rankings, streaks, upcoming fixtures, and every fixture season stats category except Key Stats (Attacking, Defensive, In Possession, Out Of Possession, Form, Discipline, Set Pieces, Misc). Pricing is £4.99 a month or £39.99 a year in the UK, with other currencies at checkout. Secure payments run through Stripe and you can cancel anytime.",
   },
   {
     question: "Do you use bookmaker affiliate links?",

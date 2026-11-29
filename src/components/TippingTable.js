@@ -85,7 +85,7 @@ const PredictionLeagueLeaderboard = ({
           <p className="leaderboard-kicker">Prediction League</p>
           <h3>{monthLabel}</h3>
         </div>
-        <p className="leaderboard-hint">Open a row to see that tipster&apos;s slips</p>
+        <p className="leaderboard-hint">Open a row to see that tipster&apos;s slips for this month.</p>
       </header>
 
       {data.length === 0 ? (

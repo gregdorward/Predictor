@@ -65,7 +65,7 @@ export const PAGE_META = {
   "/prediction-league": {
     title: "Prediction League | Monthly tipster profit and ROI",
     description:
-      "Monthly Prediction League table: tipster profit and ROI for the current month, plus open slips and the selections other users are backing.",
+      "Current-month Prediction League standings by tipster profit and ROI, plus popular pending picks from open slips.",
   },
   "/articles": {
     title: "Football Articles & Analysis | Soccer Stats Hub",
@@ -80,12 +80,12 @@ export const PAGE_META = {
   "/about": {
     title: "About Soccer Stats Hub | Football Stats & Predictions",
     description:
-      "How Soccer Stats Hub delivers transparent football stats, BTTS and Over 2.5 research, and data-led match predictions across around 50 competitions.",
+      "About Soccer Stats Hub: pre-match football stats, a published prediction model, about 50 competitions, no bookmaker affiliates.",
   },
   "/methodology": {
     title: "Football Prediction Methodology | Soccer Stats Hub",
     description:
-      "How Soccer Stats Hub uses form, xG, Poisson goal models, lambda tuning, BTTS, Over/Under 2.5 and probability outputs for football stats and predictions.",
+      "How Soccer Stats Hub builds lambdas from form and xG, runs a Dixon-Coles Poisson score grid, and reads 1X2, BTTS, and Over 2.5 probabilities.",
   },
   "/faq": {
     title: "FAQ | Predictions, BTTS & Premium | Soccer Stats Hub",
