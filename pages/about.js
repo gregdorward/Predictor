@@ -81,7 +81,10 @@ export default function AboutPage() {
             <li>Predictions are statistical models, not guarantees or financial advice.</li>
             <li>League and market tables refresh when source feeds update; cite the page URL and date when sharing figures.</li>
             <li>We do not target competitor brand names in copy or metadata.</li>
-            <li>Corrections: use the contact form in the site footer.</li>
+            <li>
+              Corrections: email{" "}
+              <a href="mailto:support@xgtipping.com">support@xgtipping.com</a>.
+            </li>
           </ul>
 
           <h2>Popular competitions</h2>
