@@ -91,6 +91,23 @@ describe("competition empty-season SSR", () => {
     expect(document.body.textContent).not.toMatch(/interactive view/);
   });
 
+  test("uses the longer catalog name when API names collide", () => {
+    const shell = buildCompetitionSeoShell(
+      {
+        english_name: "Super League",
+        country: "Switzerland",
+        season: "2026/2027",
+        seasonAVG_overall: 2.8,
+        seasonBTTSPercentage: 50,
+        seasonOver25Percentage_overall: 48,
+        seasonUnder25Percentage_overall: 52,
+      },
+      { name: "Swiss Super League", slug: "swiss-super-league" }
+    );
+
+    expect(shell.name).toBe("Swiss Super League");
+  });
+
   test("renders a visible top scorers table from the live list", () => {
     const shell = buildCompetitionSeoShell(
       {

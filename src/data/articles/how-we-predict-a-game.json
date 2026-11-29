@@ -90,6 +90,10 @@
   ],
   "relatedLinks": [
     {
+      "label": "Highest and lowest scoring leagues",
+      "href": "/highest-scoring-leagues/"
+    },
+    {
       "label": "Non-penalty xG predictions",
       "href": "/articles/non-penalty-xg-predictions/"
     },

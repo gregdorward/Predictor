@@ -85,8 +85,28 @@ export async function fetchUnder25Payload() {
   return fetchEndpoint("under25");
 }
 
+let bttsPayloadCache = { at: 0, data: null, pending: null };
+const BTTS_PAYLOAD_TTL_MS = 60_000;
+
 export async function fetchBttsPayload() {
-  return fetchEndpoint("btts");
+  if (
+    bttsPayloadCache.data &&
+    Date.now() - bttsPayloadCache.at < BTTS_PAYLOAD_TTL_MS
+  ) {
+    return bttsPayloadCache.data;
+  }
+  if (!bttsPayloadCache.pending) {
+    bttsPayloadCache.pending = fetchEndpoint("btts")
+      .then((data) => {
+        bttsPayloadCache = { at: Date.now(), data, pending: null };
+        return data;
+      })
+      .catch((error) => {
+        bttsPayloadCache.pending = null;
+        throw error;
+      });
+  }
+  return bttsPayloadCache.pending;
 }
 
 export function mapHighestScoringLeagues(payload) {

@@ -1,6 +1,7 @@
 import StrengthRankings from "../../src/components/StrengthRankings";
 import JsonLd from "../../src/components/JsonLd";
 import PageMeta from "../../src/components/PageMeta";
+import { strengthOverviewClubCount } from "../../src/logic/strengthRankings";
 import { buildStrengthPreviewOverview } from "../../src/logic/strengthRankingsPreview";
 import { fetchStrengthOverview } from "../../src/seo/serverFetch";
 import { DATASET_LICENSE_URL, SITE_URL } from "../../src/seo/pageMetaConfig";
@@ -9,7 +10,7 @@ const CANONICAL_PATH = "/strength-rankings";
 const PAGE_URL = `${SITE_URL}/strength-rankings/`;
 
 function buildJsonLd(overview) {
-  const count = overview?.global?.length || 0;
+  const count = strengthOverviewClubCount(overview);
 
   return {
     "@context": "https://schema.org",
@@ -65,13 +66,19 @@ export default function StrengthRankingsPage({ overview, preview, noIndex }) {
   );
 }
 
-export async function getServerSideProps({ query }) {
+export async function getServerSideProps({ query, res }) {
   const preview =
     process.env.NODE_ENV !== "production" && String(query.preview || "") === "comp";
   const overview = preview
     ? buildStrengthPreviewOverview()
     : await fetchStrengthOverview();
-  const ready = Boolean(overview?.global?.length || overview?.leagues?.length);
+  const ready = strengthOverviewClubCount(overview) > 0;
+  if (ready && !preview) {
+    res.setHeader(
+      "Cache-Control",
+      "public, s-maxage=600, stale-while-revalidate=86400"
+    );
+  }
 
   return {
     props: {

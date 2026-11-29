@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { ADSENSE_SLOTS } from "../constants/adsense";
 import AdSenseUnit from "./AdSenseUnit";
 import SiteHeader from "./SiteHeader";
@@ -403,6 +403,18 @@ function ClubRow({ team, open, compact, showCompetition, sampleSize, onToggle })
   });
 }
 
+function overviewHasMatches(overview) {
+  const six = overview?.windows?.[6] ?? overview?.windows?.["6"];
+  const team = six?.global?.[0] || overview?.global?.[0];
+  return Array.isArray(team?.matches) && team.matches.length > 0;
+}
+
+function strengthOverviewUrl() {
+  const base =
+    process.env.NEXT_PUBLIC_EXPRESS_SERVER || "https://api.soccerstatshub.com/";
+  return `${base.endsWith("/") ? base : `${base}/`}strength-rankings-overview`;
+}
+
 function storedWindow(overview, sample) {
   const stored = overview?.windows?.[sample] ?? overview?.windows?.[String(sample)];
   if (stored && Array.isArray(stored.global) && Array.isArray(stored.leagues)) return stored;
@@ -418,8 +430,34 @@ function windowView(overview, sample) {
   );
 }
 
-export default function StrengthRankings({ overview, preview = false }) {
+export default function StrengthRankings({ overview: initialOverview, preview = false }) {
+  const [overview, setOverview] = useState(initialOverview);
   const [sample, setSample] = useState(STRENGTH_WINDOW);
+
+  useEffect(() => {
+    setOverview(initialOverview);
+  }, [initialOverview]);
+
+  useEffect(() => {
+    if (
+      preview ||
+      overviewHasMatches(initialOverview) ||
+      typeof fetch !== "function"
+    ) {
+      return undefined;
+    }
+    let cancelled = false;
+    fetch(strengthOverviewUrl(), { headers: { accept: "application/json" } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (cancelled || !overviewHasMatches(data)) return;
+        setOverview(data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [initialOverview, preview]);
   const view = windowView(overview, sample);
   const groups = groupDomesticLeagues(view.leagues || []);
   const globalTeams = view.global || [];
@@ -442,8 +480,10 @@ export default function StrengthRankings({ overview, preview = false }) {
   const countryGroup = groups.find((group) => group.country === activeCountry);
   const updated = formatUpdated(overview?.generatedAt);
   const basesDate = formatBasesDate(overview?.basesAsOf);
-  const stepDown = (overview?.leagues || []).some((league) => league.source === "step-down");
-  const bigLeaguePull = (overview?.leagues || []).some(
+  const basisLeagues =
+    storedWindow(overview, STRENGTH_WINDOW)?.leagues || overview?.leagues || [];
+  const stepDown = basisLeagues.some((league) => league.source === "step-down");
+  const bigLeaguePull = basisLeagues.some(
     (league) => Number.isFinite(Number(league.clubElo)) && Number(league.clubElo) !== Number(league.base)
   );
 

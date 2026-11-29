@@ -553,10 +553,90 @@ export function lookupFixtureStrength(lookup, { leagueId, homeName, awayName }) 
   };
 }
 
+const PAGE_TEAM_FIELDS = [
+  "name",
+  "leagueId",
+  "leagueName",
+  "leagueSlug",
+  "base",
+  "rating",
+  "played",
+  "form",
+  "rank",
+];
+
+const PAGE_LEAGUE_FIELDS = [
+  "id",
+  "slug",
+  "name",
+  "country",
+  "base",
+  "clubElo",
+  "source",
+];
+
+function copyFields(source, fields) {
+  const copy = {};
+  for (const field of fields) {
+    if (source?.[field] != null) copy[field] = source[field];
+  }
+  return copy;
+}
+
+function slimPageTeam(team) {
+  return copyFields(team, PAGE_TEAM_FIELDS);
+}
+
+function slimPageLeague(league) {
+  return {
+    ...copyFields(league, PAGE_LEAGUE_FIELDS),
+    teams: Array.isArray(league?.teams) ? league.teams.map(slimPageTeam) : [],
+  };
+}
+
+function slimPageWindow(win) {
+  return {
+    leagues: Array.isArray(win?.leagues) ? win.leagues.map(slimPageLeague) : [],
+    global: Array.isArray(win?.global) ? win.global.map(slimPageTeam) : [],
+  };
+}
+
+/**
+ * Document payload for /strength-rankings/. Ratings stay. Match lists, which
+ * are most of the stored file, are left for the browser to fetch.
+ */
+export function pageStrengthOverview(overview) {
+  if (!overview || typeof overview !== "object") return null;
+  const stored = overview.windows;
+  const windows = {};
+  if (stored && typeof stored === "object" && Object.keys(stored).length) {
+    for (const [key, win] of Object.entries(stored)) {
+      windows[key] = slimPageWindow(win);
+    }
+  } else {
+    windows["6"] = slimPageWindow(overview);
+  }
+  if (typeof overview.generatedAt !== "string") return null;
+  return {
+    generatedAt: overview.generatedAt,
+    window: overview.window ?? STRENGTH_WINDOW,
+    basesAsOf: overview.basesAsOf ?? null,
+    windows,
+  };
+}
+
+export function strengthOverviewClubCount(overview) {
+  const six = overview?.windows?.["6"] || overview?.windows?.[6];
+  return six?.global?.length || overview?.global?.length || 0;
+}
+
 export function isValidStrengthOverviewPayload(payload) {
   if (!payload || typeof payload.generatedAt !== "string") return false;
-  if (!Array.isArray(payload.global) || !Array.isArray(payload.leagues)) return false;
-  return payload.leagues.every(
+  const six = payload.windows?.["6"] || payload.windows?.[6];
+  const leagues = Array.isArray(six?.leagues) ? six.leagues : payload.leagues;
+  const globalTeams = Array.isArray(six?.global) ? six.global : payload.global;
+  if (!Array.isArray(globalTeams) || !Array.isArray(leagues)) return false;
+  return leagues.every(
     (league) =>
       league &&
       typeof league.slug === "string" &&

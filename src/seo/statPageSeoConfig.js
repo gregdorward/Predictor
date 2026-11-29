@@ -1,18 +1,33 @@
 const RELATED_CORE_STATS = [
   { label: "BTTS fixtures", href: "/bttsfixtures/" },
   { label: "Over 2.5 fixtures", href: "/fixtureshigh/" },
-  { label: "Highest scoring leagues", href: "/highest-scoring-leagues/" },
+  { label: "Highest and lowest scoring leagues", href: "/highest-scoring-leagues/" },
   { label: "Competitions", href: "/competitions/" },
 ];
 
 const HUB_LINKS = {
   btts: { label: "BTTS fixtures", href: "/bttsfixtures/" },
   goals: { label: "Over 2.5 fixtures", href: "/fixtureshigh/" },
-  leagues: { label: "Highest scoring leagues", href: "/highest-scoring-leagues/" },
+  leagues: { label: "Highest and lowest scoring leagues", href: "/highest-scoring-leagues/" },
   competitions: { label: "Competitions", href: "/competitions/" },
   fixtures: { label: "Upcoming fixtures", href: "/fixtures/" },
   methodology: { label: "Methodology", href: "/methodology/" },
 };
+
+const SCORING_CLUSTER_LINKS = [
+  HUB_LINKS.methodology,
+  { label: "How we predict a game", href: "/articles/how-we-predict-a-game/" },
+  { label: "Non-penalty xG", href: "/articles/non-penalty-xg-predictions/" },
+  {
+    label: "Home advantage by league",
+    href: "/articles/home-advantage-by-league-2026-27/",
+  },
+  {
+    label: "Autumn 2026 backtest",
+    href: "/articles/soccer-stats-hub-backtest-autumn-2026/",
+  },
+  { label: "Champions League", href: "/competition/champions-league/" },
+];
 
 export const STAT_PAGE_SEO = {
   u25: {
@@ -100,17 +115,40 @@ export const STAT_PAGE_SEO = {
     intro:
       "This goals hub ranks teams with the highest average goals and Over 2.5 rates, then lists today’s fixtures with the strongest combined scoring averages. Use the team table for season context and the fixture table for today’s Over 2.5 shortlist.",
     relatedLinks: [
-      HUB_LINKS.btts,
       HUB_LINKS.leagues,
+      HUB_LINKS.btts,
       HUB_LINKS.fixtures,
-      HUB_LINKS.methodology,
+      ...SCORING_CLUSTER_LINKS,
     ],
   },
   highestScoringLeagues: {
     canonicalPath: "/highest-scoring-leagues/",
     intro:
-      "Compare the highest-scoring and lowest-scoring football leagues in 2026/27 by goals per match, Over 2.5 and Under 2.5 rates. Use the first table for open, goal-heavy competitions and the second for defensive, slower scoring environments.",
-    relatedLinks: [HUB_LINKS.goals, HUB_LINKS.btts, HUB_LINKS.competitions],
+      "Compare the highest-scoring and lowest-scoring football leagues in 2026/27 by goals per match. Highest scoring means the most goals per match this season. Lowest scoring means the fewest. The first table orders leagues from the most goals per match and shows the Over 2.5 rate. The second table orders them from the fewest goals per match and shows the Under 2.5 rate.",
+    relatedLinks: [
+      HUB_LINKS.goals,
+      { label: "Compare competitions", href: "/competitions/compare/" },
+      ...SCORING_CLUSTER_LINKS,
+      HUB_LINKS.btts,
+      HUB_LINKS.competitions,
+    ],
+    faqItems: [
+      {
+        question: "What does highest scoring mean on this page?",
+        answer:
+          "Highest scoring means the most goals per match in the current season. A league with 3.2 goals per match ranks above a league with 2.4. The Over 2.5 percentage does not change that order.",
+      },
+      {
+        question: "What does lowest scoring mean?",
+        answer:
+          "Lowest scoring means the fewest goals per match in the same season. The second table lists those leagues and the share of matches under 2.5 goals.",
+      },
+      {
+        question: "When is the table date set?",
+        answer:
+          "The page shows the date the tables were built. The order changes when more matches in a league are completed.",
+      },
+    ],
   },
   bttsNoTeams: {
     canonicalPath: "/btts-no-teams/",
@@ -208,7 +246,7 @@ export function buildHomepageTodayLinks({
     },
     {
       href: "/highest-scoring-leagues/",
-      label: "Highest scoring leagues",
+      label: "Highest and lowest scoring leagues",
       detail:
         league?.league && league.averageGoals != null
           ? `${league.league} ${league.averageGoals}`

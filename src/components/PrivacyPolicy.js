@@ -7,7 +7,7 @@ const PrivacyPolicy = () => {
         <h2 className="text-xl font-semibold">Customer Support</h2>
         <p>For any inquiries, please contact us via:</p>
         <ul className="list-disc ml-6">
-          <li>Email: <a href="mailto:support@xgtipping.com" className="text-blue-500">support@xgtipping.com</a></li>
+          <li>Email: <a href="mailto:support@soccerstatshub.com" className="text-blue-500">support@soccerstatshub.com</a></li>
         </ul>
       </section>
 
@@ -139,7 +139,7 @@ const PrivacyPolicy = () => {
           8. Contact Us
           If you have questions or concerns about this Privacy Policy or your personal data, please contact us:
 
-          Email: support@xgtipping.com
+          Email: support@soccerstatshub.com
         </p>
         <p>
           9. Changes to This Policy

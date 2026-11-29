@@ -54,6 +54,10 @@
   ],
   "relatedLinks": [
     {
+      "label": "Highest and lowest scoring leagues",
+      "href": "/highest-scoring-leagues/"
+    },
+    {
       "label": "How we predict a game",
       "href": "/articles/how-we-predict-a-game/"
     },

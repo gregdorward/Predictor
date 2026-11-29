@@ -39,6 +39,29 @@ const allowedCountries = [
   "Belgium",
 ];
 
+const TABLE_MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+function formatLeagueTableDate(value) {
+  const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return null;
+  const month = TABLE_MONTHS[Number(match[2]) - 1];
+  if (!month) return null;
+  return `${Number(match[3])} ${month} ${match[1]}`;
+}
+
 export default function HighestScoringLeagues({
   initialRows = null,
   initialLowScoringRows = null,
@@ -101,6 +124,7 @@ export default function HighestScoringLeagues({
     };
   }, [initialLowScoringRows]);
 
+  const tableDate = formatLeagueTableDate(dataAsOf);
   const proof = buildHighestScoringLeaguesIntro(leagues);
 
   return (
@@ -110,7 +134,13 @@ export default function HighestScoringLeagues({
         <StatHubLayout
           title="Highest and lowest scoring football leagues 2026/27"
           proof={proof}
-          seo={{ ...STAT_PAGE_SEO.highestScoringLeagues, intro: proof }}
+          seo={{
+            ...STAT_PAGE_SEO.highestScoringLeagues,
+            intro: proof,
+            updatedText: tableDate
+              ? `Tables dated ${tableDate}. Highest scoring means the most goals per match this season. The second table lists the leagues with the fewest.`
+              : undefined,
+          }}
           footer={
             <DataCitation
               asOf={dataAsOf}

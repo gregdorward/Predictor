@@ -1,4 +1,7 @@
-import { getRelatedCompetitionLinks } from "../seo/competitionCatalog";
+import {
+  competitionDisplayName,
+  getRelatedCompetitionLinks,
+} from "../seo/competitionCatalog";
 import {
   isCompetitionSeasonEmpty,
   readCompetitionMatchesPlayed,
@@ -324,7 +327,7 @@ function pickTeamHighlight(team, field) {
 }
 
 export function buildCompetitionSeoShell(data, catalog, options = {}) {
-  const name = data?.english_name || data?.name || catalog?.name || "Competition";
+  const name = competitionDisplayName(data, catalog);
   const relatedLinks = getRelatedCompetitionLinks(catalog?.slug);
   let teams = getTeamsList(data);
   const phaseTeamIds = options.phaseTeamIds;

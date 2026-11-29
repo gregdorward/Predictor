@@ -125,10 +125,14 @@ export default function PredictionLeaguePage({
   );
 }
 
-export async function getServerSideProps() {
+export async function getServerSideProps({ res }) {
   const monthKey = getMonthKey();
   const monthLabel = getMonthLabel(monthKey);
   const initialLeaderboard = await fetchLeaderboard(monthKey);
+  res.setHeader(
+    "Cache-Control",
+    "public, s-maxage=120, stale-while-revalidate=600"
+  );
 
   return {
     props: {

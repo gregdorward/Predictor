@@ -43,6 +43,24 @@ const GuestLandingHero = () => (
           Transparent predictions, rich fixture intel and model reasoning you can
           inspect for yourself.
         </p>
+        <nav className="GuestLanding-today" aria-label="Stat pages">
+          <a href="/highest-scoring-leagues/">
+            Highest and lowest scoring leagues
+            <strong>Goals per match</strong>
+          </a>
+          <a href="/fixtureshigh/">
+            Over 2.5 fixtures
+            <strong>Today</strong>
+          </a>
+          <a href="/bttsfixtures/">
+            BTTS fixtures
+            <strong>Today</strong>
+          </a>
+          <a href="/methodology/">
+            Methodology
+            <strong>Predictions</strong>
+          </a>
+        </nav>
       </div>
     </div>
   </div>

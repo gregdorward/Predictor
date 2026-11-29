@@ -47,6 +47,22 @@ const RELATED_LINKS = [
   { label: "FAQ", href: "/faq/" },
   { label: "How we predict a game", href: "/articles/how-we-predict-a-game/" },
   {
+    label: "How do you predict a football match?",
+    href: "/articles/how-do-you-predict-a-football-match/",
+  },
+  {
+    label: "Home advantage by league",
+    href: "/articles/home-advantage-by-league-2026-27/",
+  },
+  {
+    label: "Autumn 2026 backtest",
+    href: "/articles/soccer-stats-hub-backtest-autumn-2026/",
+  },
+  {
+    label: "World Cup 2026 awards",
+    href: "/articles/world-cup-2026-awards/",
+  },
+  {
     label: "Backtest results",
     href: "/articles/soccer-stats-hub-backtest-results/",
   },

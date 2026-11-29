@@ -43,10 +43,34 @@ describe("collapsed market hubs", () => {
     }
   });
 
-  test("kept hub pages do not ship FAQ blocks", () => {
-    for (const key of ["bttsFixtures", "fixturesHigh", "highestScoringLeagues"]) {
+  test("BTTS and Over 2.5 hubs stay free of FAQ blocks", () => {
+    for (const key of ["bttsFixtures", "fixturesHigh"]) {
       expect(STAT_PAGE_SEO[key].faqItems ?? []).toHaveLength(0);
     }
+  });
+
+  test("the scoring cluster links the pillar and the goals hub to methodology and xG", () => {
+    const required = [
+      "/methodology/",
+      "/articles/how-we-predict-a-game/",
+      "/articles/non-penalty-xg-predictions/",
+      "/articles/home-advantage-by-league-2026-27/",
+      "/articles/soccer-stats-hub-backtest-autumn-2026/",
+      "/competition/champions-league/",
+    ];
+    for (const key of ["highestScoringLeagues", "fixturesHigh"]) {
+      const hrefs = STAT_PAGE_SEO[key].relatedLinks.map((link) => link.href);
+      expect(hrefs).toEqual(expect.arrayContaining(required));
+    }
+    expect(
+      STAT_PAGE_SEO.highestScoringLeagues.relatedLinks.map((link) => link.href)
+    ).toEqual(
+      expect.arrayContaining(["/fixtureshigh/", "/competitions/compare/"])
+    );
+    expect(STAT_PAGE_SEO.fixturesHigh.relatedLinks.map((link) => link.href)).toContain(
+      "/highest-scoring-leagues/"
+    );
+    expect(STAT_PAGE_SEO.highestScoringLeagues.faqItems).toHaveLength(3);
   });
 
   test("lastmod is limited to dated articles", () => {

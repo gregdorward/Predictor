@@ -1,4 +1,6 @@
 import HighestScoringLeagues from "../src/components/HighestScoringLeagues";
+import JsonLd from "../src/components/JsonLd";
+import { buildHighestScoringLeaguesJsonLd } from "../src/seo/scoringLeaguesJsonLd";
 import {
   loadHighestScoringLeagueRows,
   loadU25Rows,
@@ -10,11 +12,20 @@ export default function HighestScoringLeaguesPage({
   dataAsOf,
 }) {
   return (
-    <HighestScoringLeagues
-      initialRows={initialRows}
-      initialLowScoringRows={initialLowScoringRows}
-      dataAsOf={dataAsOf}
-    />
+    <>
+      <JsonLd
+        data={buildHighestScoringLeaguesJsonLd({
+          highCount: initialRows?.length || 0,
+          lowCount: initialLowScoringRows?.length || 0,
+          dataAsOf,
+        })}
+      />
+      <HighestScoringLeagues
+        initialRows={initialRows}
+        initialLowScoringRows={initialLowScoringRows}
+        dataAsOf={dataAsOf}
+      />
+    </>
   );
 }
 

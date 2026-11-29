@@ -72,6 +72,10 @@
   ],
   "relatedLinks": [
     {
+      "label": "Highest and lowest scoring leagues",
+      "href": "/highest-scoring-leagues/"
+    },
+    {
       "label": "Summer and early-autumn backtest",
       "href": "/articles/soccer-stats-hub-backtest-results/"
     },

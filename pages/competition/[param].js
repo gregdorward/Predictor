@@ -13,6 +13,7 @@ import SeoPageLinks from "../../src/components/SeoPageLinks";
 import {
   buildCompetitionJsonLd,
   buildCompetitionMeta,
+  competitionDisplayName,
   resolveCompetitionParam,
 } from "../../src/seo/competitionCatalog";
 import {
@@ -77,7 +78,20 @@ export default function CompetitionByParam({
         withFooter
         asMain={false}
         beforeFooter={
-          <SeoPageLinks relatedLinks={seoShell.relatedLinks} />
+          <SeoPageLinks
+            relatedLinks={
+              canonicalPath === "/competition/champions-league"
+                ? [
+                    ...(seoShell.relatedLinks || []),
+                    {
+                      label: "Highest and lowest scoring leagues",
+                      href: "/highest-scoring-leagues/",
+                    },
+                    { label: "Over 2.5 fixtures", href: "/fixtureshigh/" },
+                  ]
+                : seoShell.relatedLinks
+            }
+          />
         }
       >
         <div id="ssh-content" className="journey-content">
@@ -173,8 +187,7 @@ export async function getServerSideProps({ params, res }) {
   const canonicalUrl = getCanonicalUrl(canonicalPath);
   const meta = buildCompetitionMeta(data, catalog);
   const ogImage = buildCompetitionOgImageUrl(slug);
-  const competitionName =
-    data?.english_name || data?.name || catalog?.name || "Competition";
+  const competitionName = competitionDisplayName(data, catalog);
   const ogImageAlt = `${competitionName} stats — BTTS, Over 2.5, standings and rankings | Soccer Stats Hub`;
   const seasonEmpty = !data || isCompetitionSeasonEmpty(data);
   const noIndex = seasonEmpty;

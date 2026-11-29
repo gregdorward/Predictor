@@ -7,7 +7,7 @@ const StripePolicies = () => {
         <h2 className="text-xl font-semibold">Customer Support</h2>
         <p>For any inquiries, please contact us via:</p>
         <ul className="list-disc ml-6">
-          <li>Email: <a href="mailto:support@xgtipping.com" className="text-blue-500">support@xgtipping.com</a></li>
+          <li>Email: <a href="mailto:support@soccerstatshub.com" className="text-blue-500">support@soccerstatshub.com</a></li>
         </ul>
       </section>
 

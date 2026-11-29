@@ -2,7 +2,10 @@ import { resolveFixtureLeagueName } from "./competitionCatalog";
 import { isCompetitionSeasonEmpty } from "./competitionSeason";
 import { isValidOverviewPayload } from "./competitionOverviewData";
 import { isValidMriOverviewPayload } from "./marketReliabilityData";
-import { isValidStrengthOverviewPayload } from "../logic/strengthRankings";
+import {
+  isValidStrengthOverviewPayload,
+  pageStrengthOverview,
+} from "../logic/strengthRankings";
 import {
   buildFixtureUrl,
   FIXTURE_SITEMAP_WINDOW_DAYS,
@@ -105,9 +108,13 @@ export async function fetchMarketReliabilityOverview({ timeoutMs = 6000 } = {}) 
 }
 
 /** Pre-built strength rankings blob for /strength-rankings/. */
-export async function fetchStrengthOverview({ timeoutMs = 8000 } = {}) {
-  const json = await fetchJson("strength-rankings-overview", { timeoutMs });
-  return isValidStrengthOverviewPayload(json) ? json : null;
+export async function fetchStrengthOverview({ timeoutMs = 12000 } = {}) {
+  const slim = await fetchJson("strength-rankings-overview?slim=1", { timeoutMs });
+  const page = pageStrengthOverview(slim);
+  if (page && isValidStrengthOverviewPayload(page)) return page;
+  const full = await fetchJson("strength-rankings-overview", { timeoutMs });
+  const fallback = pageStrengthOverview(full);
+  return fallback && isValidStrengthOverviewPayload(fallback) ? fallback : null;
 }
 
 /** Firestore monthly stats for /prediction-league/ SSR. */

@@ -244,7 +244,7 @@ export default function CompetitionsCompare({ overview }) {
                 </li>
                 <li>
                   <a href="/highest-scoring-leagues/">
-                    Highest scoring leagues, ranked by average goals
+                    Highest and lowest scoring leagues, ranked by goals per match
                   </a>
                 </li>
                 <li>
@@ -254,6 +254,22 @@ export default function CompetitionsCompare({ overview }) {
                 </li>
                 <li>
                   <a href="/methodology/">How we build these numbers</a>
+                </li>
+                <li>
+                  <a href="/articles/how-we-predict-a-game/">How we predict a game</a>
+                </li>
+                <li>
+                  <a href="/articles/non-penalty-xg-predictions/">
+                    Non-penalty xG
+                  </a>
+                </li>
+                <li>
+                  <a href="/articles/home-advantage-by-league-2026-27/">
+                    Home advantage by league
+                  </a>
+                </li>
+                <li>
+                  <a href="/competition/champions-league/">Champions League stats</a>
                 </li>
               </ul>
             </section>

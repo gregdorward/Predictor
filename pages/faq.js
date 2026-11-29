@@ -141,7 +141,7 @@ export default function FaqPage() {
             {" · "}
             <a href="/fixtureshigh/">Over 2.5 fixtures</a>
             {" · "}
-            <a href="/highest-scoring-leagues/">Highest scoring leagues</a>
+            <a href="/highest-scoring-leagues/">Highest and lowest scoring leagues</a>
           </p>
         </main>
       </SiteHeader>

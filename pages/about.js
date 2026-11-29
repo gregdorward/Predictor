@@ -83,7 +83,7 @@ export default function AboutPage() {
             <li>We do not target competitor brand names in copy or metadata.</li>
             <li>
               Corrections: email{" "}
-              <a href="mailto:support@xgtipping.com">support@xgtipping.com</a>.
+              <a href="mailto:support@soccerstatshub.com">support@soccerstatshub.com</a>.
             </li>
           </ul>
 

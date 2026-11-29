@@ -19,11 +19,15 @@ export default function BttsFixturesPage({
   );
 }
 
-export async function getServerSideProps() {
+export async function getServerSideProps({ res }) {
   const [initialRows, initialTeamRows, initialNoTeamRows] = await Promise.all([
     loadBttsFixtureRows(),
     loadBttsTeamRows(),
     loadBttsNoTeamRows(),
   ]);
+  res.setHeader(
+    "Cache-Control",
+    "public, s-maxage=120, stale-while-revalidate=600"
+  );
   return { props: { initialRows, initialTeamRows, initialNoTeamRows } };
 }

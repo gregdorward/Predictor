@@ -17,6 +17,8 @@ import {
   buildStrengthOverview,
   expectedStrengthScore,
   isValidStrengthOverviewPayload,
+  pageStrengthOverview,
+  strengthOverviewClubCount,
   lookupFixtureStrength,
   maxLastSixSwing,
   strengthWindowChange,
@@ -377,6 +379,56 @@ describe("buildStrengthOverview", () => {
       ],
     });
     expect(team(overview, 17146, "Played").played).toBe(1);
+  });
+});
+
+describe("strength page payload", () => {
+  test("drops match lists and the duplicated top-level tables", () => {
+    const team = {
+      name: "Arsenal",
+      leagueId: 17146,
+      leagueName: "Premier League",
+      leagueSlug: "premier-league",
+      base: 1838,
+      rating: 1864,
+      played: 6,
+      form: "WWWWWW",
+      rank: 1,
+      matches: [{ dateUnix: 1, opponent: "Chelsea", opponentLeague: "Premier League", delta: 4 }],
+    };
+    const league = {
+      id: 17146,
+      slug: "premier-league",
+      name: "Premier League",
+      country: "England",
+      base: 1838,
+      clubElo: 1838,
+      source: "clubelo",
+      teams: [team],
+    };
+    const full = {
+      generatedAt: "2026-11-29T00:00:00.000Z",
+      window: 6,
+      basesAsOf: "2026-11-01",
+      global: [team],
+      leagues: [league],
+      windows: {
+        6: { global: [team], leagues: [league] },
+        10: { global: [team], leagues: [league] },
+      },
+    };
+
+    const page = pageStrengthOverview(full);
+
+    expect(page.global).toBeUndefined();
+    expect(page.leagues).toBeUndefined();
+    expect(page.windows["6"].global[0].rating).toBe(1864);
+    expect(page.windows["6"].global[0].matches).toBeUndefined();
+    expect(page.windows["6"].leagues[0].source).toBe("clubelo");
+    expect(JSON.stringify(page)).not.toContain("Chelsea");
+    expect(isValidStrengthOverviewPayload(page)).toBe(true);
+    expect(strengthOverviewClubCount(page)).toBe(1);
+    expect(isValidStrengthOverviewPayload(full)).toBe(true);
   });
 });
 
