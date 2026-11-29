@@ -21,7 +21,7 @@ export default function PrivacyPage() {
     <>
       <PageMeta />
       <JsonLd data={PRIVACY_JSON_LD} />
-      <SiteHeader showThemeToggle withFooter>
+      <SiteHeader showThemeToggle withFooter asMain={false}>
         <main className="StaticPage" id="ssh-content">
           <a href="/" className="HomeLink">
             Home

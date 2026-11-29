@@ -66,7 +66,7 @@ export default function MethodologyPage() {
     <>
       <PageMeta />
       <JsonLd data={METHODOLOGY_JSON_LD} />
-      <SiteHeader showThemeToggle withFooter beforeFooter={<StaticPageFooterAd />}>
+      <SiteHeader showThemeToggle withFooter asMain={false} beforeFooter={<StaticPageFooterAd />}>
         <main className="StaticPage StaticPage--article">
           <nav className="Articles__crumbs" aria-label="Breadcrumb">
             <a href="/" className="HomeLink">

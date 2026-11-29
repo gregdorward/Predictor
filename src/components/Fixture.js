@@ -379,13 +379,12 @@ function SingleFixture({
       : `${fixture.predictionOutcome || ""}${fixture.exactScore ? "ExactScore" : ""}`;
 
   return (
-    <div key={fixture.game}>
+    <li key={fixture.game} className="FixtureList-row">
       <LeagueName fixture={fixture} mock={mock} showShortlist={showShortlist} />
       <div id={fixture.id} className="scroll-target">
         <div className={`individualFixtureContainerfalse`}>
-          <li
+          <div
             className={`individualFixture${fixture.omit}`}
-            key={fixture.id}
             data-cy={fixture.id}
             onClick={handleGameStatsClick}
           // onClick={handleGameStatsClick}
@@ -406,6 +405,7 @@ function SingleFixture({
                     onChange={onToggle}
                     className="star"
                     id={`shortlist-${fixture.id}`}
+                    aria-label={`Shortlist ${fixture.homeTeam} versus ${fixture.awayTeam}`}
                   />
                   <FeaturedFreeBadge show={isFeaturedFree && !isPaidUser} />
                 </div>
@@ -638,7 +638,7 @@ function SingleFixture({
                 </div>
               </div>
             </div>
-          </li>
+          </div>
         </div>
       </div>
       {isLoadingGameStats && <div className="LoadingMessage">Loading Game Stats...</div>}{" "}
@@ -658,7 +658,7 @@ function SingleFixture({
           />
         )}
       </Suspense>
-    </div>
+    </li>
   );
 }
 

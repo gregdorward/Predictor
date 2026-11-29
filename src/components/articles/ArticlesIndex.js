@@ -35,7 +35,7 @@ export default function ArticlesIndex({ articles }) {
     <>
       <PageMeta />
       <JsonLd data={ARTICLES_JSON_LD} />
-      <SiteHeader showThemeToggle withFooter beforeFooter={<StaticPageFooterAd />}>
+      <SiteHeader showThemeToggle withFooter asMain={false} beforeFooter={<StaticPageFooterAd />}>
         <main className="Articles Articles--index">
           <a href="/" className="HomeLink">
             Home

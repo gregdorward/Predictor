@@ -27,13 +27,14 @@ function AdSidebar() {
   );
 }
 
-function wrapWithSidebar(children, wide) {
+function wrapWithSidebar(children, wide, asMain) {
   if (children == null) return null;
+  const Content = asMain ? "main" : "div";
   return (
     <div className={wide ? "SshPageShell SshPageShell--wide" : "SshPageShell"}>
       {/* Matches sidebar width so main content stays optically centred. */}
       <div className="SshPageShell__balance" aria-hidden="true" />
-      <div className="SshPageShell__main">{children}</div>
+      <Content className="SshPageShell__main">{children}</Content>
       <AdSidebar />
     </div>
   );
@@ -44,9 +45,10 @@ export default function SiteHeader({
   withFooter = false,
   beforeFooter = null,
   wide = false,
+  asMain = true,
   children,
 }) {
-  const shelled = wrapWithSidebar(children, wide);
+  const shelled = wrapWithSidebar(children, wide, asMain);
 
   const content = withFooter ? (
     <div className="SitePageLayout">

@@ -346,7 +346,7 @@ export default function PremierLeague202627() {
         ogImageAlt="Premier League 2026/27 season preview — title race, odds and predicted table | Soccer Stats Hub"
       />
       <JsonLd data={buildPremierLeaguePreviewJsonLd(data)} />
-      <SiteHeader showThemeToggle withFooter beforeFooter={<StaticPageFooterAd />}>
+      <SiteHeader showThemeToggle withFooter asMain={false} beforeFooter={<StaticPageFooterAd />}>
         <main className="WC26 PL2627">
           <a href="/" className="HomeLink">
             Home

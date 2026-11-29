@@ -125,12 +125,10 @@ const RankingTable = ({ rankingStats }) => {
         }}
       >
         <Select
-          labelId="stat-select-label"
-          id="stat-select"
           value={selectedStat}
-          label="Choose a stat"
           onChange={handleChange}
           displayEmpty
+          inputProps={{ "aria-label": "Choose a team stat" }}
         >
           {statKeys.map((key) => (
             <MenuItem key={key} value={key}>

@@ -473,7 +473,7 @@ export default function StrengthRankings({ overview, preview = false }) {
 
   if (!hasDomestic && !hasGlobal) {
     return (
-      <SiteHeader showThemeToggle withFooter wide>
+      <SiteHeader showThemeToggle withFooter wide asMain={false}>
         <main className={styles.page} id="ssh-content">
           <PageIntro sample={sample} />
           <p className={styles.empty}>
@@ -486,7 +486,7 @@ export default function StrengthRankings({ overview, preview = false }) {
   }
 
   return (
-    <SiteHeader showThemeToggle withFooter wide>
+    <SiteHeader showThemeToggle withFooter wide asMain={false}>
       <main className={styles.page} id="ssh-content">
         <PageIntro sample={sample} />
         {preview ? (

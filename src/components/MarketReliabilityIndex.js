@@ -617,7 +617,7 @@ export default function MarketReliabilityIndex({ overview }) {
   }
 
   return (
-    <SiteHeader showThemeToggle withFooter>
+    <SiteHeader showThemeToggle withFooter asMain={false}>
       <main className="StaticPage MarketReliability" id="ssh-content">
         <header className="MarketReliability-header">
           <nav className="MarketReliability-breadcrumb" aria-label="Breadcrumb">

@@ -784,7 +784,7 @@ export function AppContent({ shellMounted = false }) {
       {!user ? null : (
         <>
       <h1 className="MembersGetMore">Welcome to <span className="TitleColouring">Soccer Stats Hub</span></h1>
-      <h4 className="Blurb">The best for in-depth football statistics, analytics and predictions</h4>
+      <p className="Blurb">The best for in-depth football statistics, analytics and predictions</p>
         </>
       )}
       <div id="Email" className="Email"></div>
@@ -863,36 +863,40 @@ export function AppContent({ shellMounted = false }) {
         buttonText={"Customise tips"}
         className={"Filters2"}
         element={<div className="FilterContainer">
-          <h5 className="FilterExplainer">
+          <h2 className="FilterSectionTitle">Customise tips</h2>
+          <p className="FilterExplainer">
             Customise the tips you see by applying filters based on value, stats, probabilities and odds. Adjust the sliders to set your desired thresholds and click 'Get Predictions and Stats' to see the games that meet your criteria.
-          </h5>
+          </p>
           <FilterPresets />
           <Collapsable
             buttonText={"Value filters"}
             className={"ValueFilters"}
             element={
-              <><h6 className="FilterHeading">Match outcome edge %</h6><div className="FilterDiv">
+              <><h3 className="FilterHeading">Match outcome edge %</h3><div className="FilterDiv">
                 Percentage difference between our probability and bookies implied probability for match outcome (home/draw/away)
               </div><SlideDiff
                 value="0"
                 text="edge"
                 useCase="edge"
+                ariaLabel="Match outcome edge %"
                 lower="0"
                 upper="40"
-              ></SlideDiff><h6 className="FilterHeading">Over 2.5 goals edge %</h6><div className="FilterDiv">
+              ></SlideDiff><h3 className="FilterHeading">Over 2.5 goals edge %</h3><div className="FilterDiv">
                   Percentage difference between our probability and bookies implied probability for over 2.5 goals
                 </div><SlideDiff
                   value="0"
                   text="O25edge"
                   useCase="O25edge"
+                  ariaLabel="Over 2.5 goals edge %"
                   lower="0"
                   upper="40"
-                ></SlideDiff><h6 className="FilterHeading">BTTS edge %</h6><div className="FilterDiv">
+                ></SlideDiff><h3 className="FilterHeading">BTTS edge %</h3><div className="FilterDiv">
                   Percentage difference between our probability and bookies implied probability for BTTS
                 </div><SlideDiff
                   value="0"
                   text="BTTSedge"
                   useCase="BTTSedge"
+                  ariaLabel="BTTS edge %"
                   lower="0"
                   upper="40"
                 ></SlideDiff></>
@@ -902,7 +906,7 @@ export function AppContent({ shellMounted = false }) {
             buttonText={"Stats filters"}
             className={"StatsFilters"}
             element={
-              <><h6 className="FilterHeading">Goals for/against difference</h6>
+              <><h3 className="FilterHeading">Goals for/against difference</h3>
                 <div className="FilterDiv">
                   Goal difference between teams is at least...
                 </div>
@@ -910,10 +914,11 @@ export function AppContent({ shellMounted = false }) {
                   value="0"
                   text="all games"
                   useCase="gd"
+                  ariaLabel="Goals for/against difference"
                   lower="0"
                   upper="30"
                 ></SlideDiff>
-                <h6 className="FilterHeading">Goals for/against home or away difference</h6>
+                <h3 className="FilterHeading">Goals for/against home or away difference</h3>
                 <div className="FilterDiv">
                   Goal difference (home or away only) between teams is at least...
                 </div>
@@ -921,10 +926,11 @@ export function AppContent({ shellMounted = false }) {
                   value="0"
                   text="all games"
                   useCase="gdHorA"
+                  ariaLabel="Goals for/against home or away difference"
                   lower="0"
                   upper="30"
                 ></SlideDiff>
-                <h6 className="FilterHeading">XG for/against difference</h6>
+                <h3 className="FilterHeading">XG for/against difference</h3>
                 <div className="FilterDiv">
                   XG difference between teams is at least...
                 </div>
@@ -932,10 +938,11 @@ export function AppContent({ shellMounted = false }) {
                   value="0"
                   text="all games"
                   useCase="xg"
+                  ariaLabel="XG for/against difference"
                   lower="0"
                   upper="30"
                 ></SlideDiff>
-                <h6 className="FilterHeading">Last 6 points difference</h6>
+                <h3 className="FilterHeading">Last 6 points difference</h3>
                 <div className="FilterDiv">
                   Points difference between teams is at least...
                 </div>
@@ -943,6 +950,7 @@ export function AppContent({ shellMounted = false }) {
                   value="0"
                   text="all games"
                   useCase="last10"
+                  ariaLabel="Last 6 points difference"
                   lower="0"
                   upper="18"
                 ></SlideDiff></>
@@ -953,7 +961,7 @@ export function AppContent({ shellMounted = false }) {
             className={"ProbabilityFilters"}
             element={
               <>
-                <h6 className="FilterHeading">Win probability</h6>
+                <h3 className="FilterHeading">Win probability</h3>
                 <div className="FilterDiv">
                   Probability of win is over...
                 </div>
@@ -961,10 +969,11 @@ export function AppContent({ shellMounted = false }) {
                   value="0"
                   text="winProb"
                   useCase="winProb"
+                  ariaLabel="Win probability"
                   lower="40"
                   upper="100"
                 ></SlideDiff>
-                <h6 className="FilterHeading">Over 2.5 goals probability</h6>
+                <h3 className="FilterHeading">Over 2.5 goals probability</h3>
                 <div className="FilterDiv">
                   Probability of over 2.5 goals is over...
                 </div>
@@ -972,10 +981,11 @@ export function AppContent({ shellMounted = false }) {
                   value="0"
                   text="over25"
                   useCase="over25"
+                  ariaLabel="Over 2.5 goals probability"
                   lower="50"
                   upper="100"
                 ></SlideDiff>
-                <h6 className="FilterHeading">BTTS probability</h6>
+                <h3 className="FilterHeading">BTTS probability</h3>
                 <div className="FilterDiv">
                   Probability of BTTS is over...
                 </div>
@@ -983,6 +993,7 @@ export function AppContent({ shellMounted = false }) {
                   value="0"
                   text="btts"
                   useCase="btts"
+                  ariaLabel="BTTS probability"
                   lower="50"
                   upper="100"
                 ></SlideDiff></>
@@ -994,14 +1005,16 @@ export function AppContent({ shellMounted = false }) {
             className={"OddsFilters"}
             element={
               <>
-                <h6 className="FilterHeading">Odds range</h6>
+                <h3 className="FilterHeading">Odds range</h3>
                 <div className="FilterDiv">
                   Odds range for tipped outcome is between...
                 </div>
                 <SlideDiff
                   value="0"
                   text="odds"
-                  useCase="odds" lower="1.1" upper="10" step={0.1}
+                  useCase="odds"
+                  ariaLabel="Odds range"
+                  lower="1.1" upper="10" step={0.1}
                 ></SlideDiff></>
             }
           />
@@ -1010,7 +1023,7 @@ export function AppContent({ shellMounted = false }) {
             className={"OtherFilters"}
             element={
               <>
-                <h6 className="FilterHeading">Omit draws</h6>
+                <h3 className="FilterHeading">Omit draws</h3>
                 <div className="FilterDiv">
                   Remove draws from the tip list...
                 </div>
@@ -1018,6 +1031,7 @@ export function AppContent({ shellMounted = false }) {
                   value="0"
                   text="odds"
                   useCase="omitDraws"
+                  ariaLabel="Omit draws"
                   lower="0"
                   upper="1"
                 ></SlideDiff></>
@@ -1078,15 +1092,15 @@ export function AppContent({ shellMounted = false }) {
         element={
           <div className="OptionsPanel-grid">
             <section className="OptionsSection">
-              <h6 className="OptionsSection-heading">Odds format</h6>
+              <h3 className="OptionsSection-heading">Odds format</h3>
               <div id="Checkbox" className="OptionsSection-controls" />
             </section>
             <section className="OptionsSection">
-              <h6 className="OptionsSection-heading">Prediction algorithm</h6>
+              <h3 className="OptionsSection-heading">Prediction algorithm</h3>
               <div id="CheckboxTwo" className="OptionsSection-controls" />
             </section>
             <section className="OptionsSection">
-              <h6 className="OptionsSection-heading">Fixture display</h6>
+              <h3 className="OptionsSection-heading">Fixture display</h3>
               <div className="OptionsSection-controls">
                 <OptionsSlider
                   leftLabel="Probability"

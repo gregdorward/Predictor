@@ -99,7 +99,7 @@ export default function FaqPage() {
     <>
       <PageMeta />
       <JsonLd data={FAQ_JSON_LD} />
-      <SiteHeader showThemeToggle withFooter beforeFooter={<StaticPageFooterAd />}>
+      <SiteHeader showThemeToggle withFooter asMain={false} beforeFooter={<StaticPageFooterAd />}>
         <main className="StaticPage" id="ssh-content">
           <a href="/" className="HomeLink">
             Home

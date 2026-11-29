@@ -75,6 +75,7 @@ export default function CompetitionByParam({
       <SiteHeader
         showThemeToggle
         withFooter
+        asMain={false}
         beforeFooter={
           <SeoPageLinks relatedLinks={seoShell.relatedLinks} />
         }

@@ -87,7 +87,7 @@ export default function PredictionLeaguePage({
     <>
       <PageMeta canonicalPath={CANONICAL_PATH} />
       <JsonLd data={buildJsonLd(monthLabel)} />
-      <SiteHeader showThemeToggle withFooter beforeFooter={<StaticPageFooterAd />}>
+      <SiteHeader showThemeToggle withFooter asMain={false} beforeFooter={<StaticPageFooterAd />}>
         <div id="ssh-content" className="journey-content">
           <main className="StatPageMain prediction-league-page">
             <h1>Prediction League</h1>

@@ -30,7 +30,7 @@ export default function FixturesIndexPage({ fixtures = [] }) {
         canonicalPath="/fixtures"
       />
       <JsonLd data={FIXTURES_JSON_LD} />
-      <SiteHeader showThemeToggle withFooter>
+      <SiteHeader showThemeToggle withFooter asMain={false}>
         <main className="StaticPage FixturesIndex" id="ssh-content">
           {fixtures.length === 0 ? (
             <>

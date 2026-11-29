@@ -186,7 +186,7 @@ export default function PremiumUpsell({
           ) : (
             <div className="FeatureComparison">
               <div className="FeatureGroup FeatureGroup--free">
-                <h4>Free tier</h4>
+                <h3>Free tier</h3>
                 <ul>
                   <li>Full fixture board with odds and form</li>
                   <li className="limited">
@@ -202,7 +202,7 @@ export default function PremiumUpsell({
                 <span className="FeatureDivider-label">vs</span>
               </div>
               <div className="FeatureGroup FeatureGroup--premium premium">
-                <h4>Premium - All this, plus...</h4>
+                <h3>Premium - All this, plus...</h3>
                 <ul>
                   <li>Ad-free browsing</li>
                   <li>Predictions for every match</li>

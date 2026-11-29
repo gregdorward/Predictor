@@ -32,7 +32,7 @@ export default function CompetitionsIndexPage() {
         canonicalPath="/competitions"
       />
       <JsonLd data={COMPETITIONS_JSON_LD} />
-      <SiteHeader showThemeToggle withFooter>
+      <SiteHeader showThemeToggle withFooter asMain={false}>
         <main className="StaticPage CompetitionsIndex">
           {/*
             Journey scans grouped sections inside #ssh-content. Breaks are inserted

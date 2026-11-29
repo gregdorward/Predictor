@@ -81,7 +81,7 @@ export default function CompetitionsCompare({ overview }) {
   }
 
   return (
-    <SiteHeader showThemeToggle withFooter beforeFooter={<StaticPageFooterAd />}>
+    <SiteHeader showThemeToggle withFooter asMain={false} beforeFooter={<StaticPageFooterAd />}>
       <main className="StaticPage CompetitionsCompare" id="ssh-content">
         <header className="CompetitionsCompare-header">
           <nav className="CompetitionsCompare-breadcrumb" aria-label="Breadcrumb">

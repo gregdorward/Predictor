@@ -77,7 +77,7 @@ export default function ArticlePage({ article, listing, draftPreview = false }) 
         follow={draftPreview}
       />
       {!draftPreview ? <JsonLd data={buildArticleJsonLd(article, listing)} /> : null}
-      <SiteHeader showThemeToggle withFooter>
+      <SiteHeader showThemeToggle withFooter asMain={false}>
         <main className="StaticPage StaticPage--article">
           <nav className="Articles__crumbs" aria-label="Breadcrumb">
             <a href="/" className="HomeLink">

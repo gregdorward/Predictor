@@ -19,7 +19,11 @@ export const FilterPresets = () => {
 
   return (
     <div className="PresetContainer">
-      <select onChange={(e) => applyPreset(e.target.value)} className="PresetDropdown">
+      <select
+        onChange={(e) => applyPreset(e.target.value)}
+        className="PresetDropdown"
+        aria-label="Preset strategy"
+      >
         <option value="">Select a Preset Strategy...</option>
         {Object.entries(FILTER_PRESET_NAMES).map(([value, label]) => (
           <option key={value} value={value}>{label}</option>
@@ -110,6 +114,15 @@ const SlideDiff = (props) => {
       min={minLimit}
       max={maxLimit}
       step={props.step || 1}
+      {...(isRange
+        ? {}
+        : { "aria-label": props.ariaLabel || props.text || "Filter" })}
+      getAriaLabel={(index) => {
+        const label = props.ariaLabel || props.text || "Filter";
+        return isRange
+          ? `${label} ${index === 0 ? "minimum" : "maximum"}`
+          : label;
+      }}
       valueLabelDisplay="auto"
       sx={{ width: "90%", color: "#fe8c00" }}
       valueLabelFormat={(val, index) => {

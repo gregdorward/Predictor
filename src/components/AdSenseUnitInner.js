@@ -121,6 +121,7 @@ export default function AdSenseUnitInner({
       ref={wrapperRef}
       className={`AdSenseUnit AdSenseUnit--${variant} ${className}`.trim()}
       data-placement={placementId}
+      role="region"
       aria-label="Advertisement"
     >
       {visible && hasWidth && slot ? <ins {...insProps} /> : null}
