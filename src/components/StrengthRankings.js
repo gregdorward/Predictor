@@ -341,7 +341,8 @@ function ClubRow({ team, open, compact, showCompetition, sampleSize, onToggle })
     );
   }
 
-  const games = open ? team.matches : team.matches.slice(0, 1);
+  const matches = Array.isArray(team.matches) ? team.matches : [];
+  const games = open ? matches : matches.slice(0, 1);
   const rows = games.length ? games : [null];
   const span = rows.length;
 
