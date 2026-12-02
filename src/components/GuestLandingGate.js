@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../logic/authProvider";
 import { MEMBERSHIP_LOGIN_PROMPT_EVENT } from "../logic/requestUpgrade";
 import { requestAppLoad } from "../utils/loadApp";
-import GuestLanding from "./GuestLanding";
+import { GuestLandingAuth } from "./GuestLanding";
+import HomeWelcomeHeader from "./HomeWelcomeHeader";
 
 function wantsMembershipFromUrl() {
   if (typeof window === "undefined") return false;
@@ -10,7 +11,7 @@ function wantsMembershipFromUrl() {
   return params.get("upgrade") === "1";
 }
 
-export default function GuestLandingGate() {
+export default function GuestLandingGate({ children }) {
   const { user, loading } = useAuth();
   const [showMembershipNotice, setShowMembershipNotice] = useState(false);
 
@@ -25,34 +26,24 @@ export default function GuestLandingGate() {
   }, [loading, user]);
 
   useEffect(() => {
-    if (!loading && user) {
-      requestAppLoad();
-    }
-  }, [loading, user]);
+    requestAppLoad();
+  }, []);
 
-  useEffect(() => {
-    if (loading || user) {
-      return undefined;
-    }
-
-    const startPrefetch = () => requestAppLoad();
-    if (typeof window.requestIdleCallback === "function") {
-      const idleId = window.requestIdleCallback(startPrefetch, { timeout: 2000 });
-      return () => window.cancelIdleCallback(idleId);
-    }
-
-    const timeoutId = window.setTimeout(startPrefetch, 400);
-    return () => window.clearTimeout(timeoutId);
-  }, [loading, user]);
-
-  if (!loading && user) {
-    return null;
-  }
+  const signedIn = !loading && user;
 
   return (
-    <GuestLanding
-      showLogin={!loading}
-      showMembershipNotice={showMembershipNotice}
-    />
+    <>
+      {signedIn ? null : (
+        <>
+          <h1 className="sr-only">Football stats and match previews</h1>
+          <GuestLandingAuth
+            showLogin={!loading}
+            showMembershipNotice={showMembershipNotice}
+          />
+          <HomeWelcomeHeader as="h2" />
+        </>
+      )}
+      {children}
+    </>
   );
 }

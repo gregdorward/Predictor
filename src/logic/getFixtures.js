@@ -31,6 +31,7 @@ import {
   persistLeagueAveragesForDate,
 } from "../utils/leagueAverages";
 import { applyBestFtOddsToMatch } from "./bestMatchOdds.js";
+import { buildFirstScreenFixtures } from "./firstScreenFixtures";
 import { decimalToFractional } from "../utils/oddsFormat.js";
 import {
   buildThinLeagueFormSlices,
@@ -740,6 +741,16 @@ export let dynamicDate;
 export let dynamicFormDateKey;
 let todaysDateString;
 
+function yieldToMain() {
+  return new Promise((resolve) => {
+    if (typeof scheduler !== "undefined" && typeof scheduler.yield === "function") {
+      scheduler.yield().then(resolve);
+      return;
+    }
+    setTimeout(resolve, 0);
+  });
+}
+
 export async function generateFixtures(
   day,
   date,
@@ -749,7 +760,8 @@ export async function generateFixtures(
   todaysDate,
   dateSS,
   unformattedDate,
-  handleGetPredictions
+  handleGetPredictions,
+  onUpdate
 ) {
   if (fixturesLoadPromise) {
     return fixturesLoadPromise;
@@ -779,10 +791,12 @@ export async function generateFixtures(
       );
     };
     // Reset before each date load so GameStats stat website lookups cannot match stale games.
+    // This lookup is only needed when a match is opened, so it runs alongside the board.
     arrayOfGames = [];
-    await fetch(apiGetUrl(`scheduledEvents/${dateSS}`))
+    const scheduledEventsTask = fetch(apiGetUrl(`scheduledEvents/${dateSS}`))
       .then(res => res.json())
       .then(games => {
+        if (!Array.isArray(games)) return;
         games.forEach((game) => {
           const homeName = game.homeTeam || "";
           const awayName = game.awayTeam || "";
@@ -868,8 +882,25 @@ export async function generateFixtures(
 
     matches = [];
     fixtureArray = [];
+    let firstScreen = [];
 
-    league = await fetch(apiGetUrl(`leagues/${leaguesDate}`));
+    function publish(complete = false) {
+      if (typeof onUpdate !== "function") return;
+      const builtIds = new Set(matches.map((match) => String(match.id)));
+      const pending = complete
+        ? []
+        : firstScreen.filter((match) => !builtIds.has(String(match.id)));
+      const next = pending.length ? matches.concat(pending) : matches.slice();
+      try {
+        onUpdate(next, { complete });
+      } catch (error) {
+        console.error("Fixture update failed", error);
+      }
+    }
+
+    const leaguePromise = fetch(apiGetUrl(`leagues/${leaguesDate}`));
+    const formPromise = fetch(formUrl);
+    const resultsPromise = fetch(apiGetUrl(`results`));
 
     // render(<div></div>, "FixtureContainer");
 
@@ -887,6 +918,12 @@ export async function generateFixtures(
     fixtureArray = Array.isArray(fixturesBody?.data) ? fixturesBody.data : [];
     const footyStatsUnavailable = Boolean(fixturesBody?.error);
 
+    firstScreen = buildFirstScreenFixtures(fixtureArray, orderedLeagues);
+    if (firstScreen.length) {
+      publish(false);
+      await yieldToMain();
+    }
+
     let form;
     let formArray = [];
     allForm = [];
@@ -894,7 +931,8 @@ export async function generateFixtures(
     let isStoredLocally;
     let leaguesStored = false;
     let resultsWereRebuilt = false;
-    let storedForm = await fetch(formUrl);
+    league = await leaguePromise;
+    let storedForm = await formPromise;
     if (storedForm.status === 201 || storedForm.status === 200) {
       const form = await storedForm.json();
       formArray = Array.isArray(form?.allForm) ? form.allForm : [];
@@ -928,7 +966,7 @@ export async function generateFixtures(
 
     let allLeagueResults;
 
-    allLeagueResults = await fetch(apiGetUrl(`results`));
+    allLeagueResults = await resultsPromise;
 
     const resultsCacheOk =
       league.status === 200 &&
@@ -1442,6 +1480,7 @@ export async function generateFixtures(
           orderedLeagues[i].element.id
       );
 
+      const builtBeforeLeague = matches.length;
       for (const fixture of leagueGames) {
         const unixTimestamp = fixture.date_unix;
         const milliseconds = unixTimestamp * 1000;
@@ -2150,6 +2189,11 @@ export async function generateFixtures(
         // }
       }
 
+      if (matches.length > builtBeforeLeague) {
+        publish(false);
+        await yieldToMain();
+      }
+
       // if (matches.length > 0) {
       //   render(
       //     <Fragment>
@@ -2284,6 +2328,9 @@ export async function generateFixtures(
         console.error("Failed to persist league results:", putRes.status);
       }
     }
+
+    publish(true);
+    await scheduledEventsTask;
 
     if (!isStoredLocally) {
       await fetch(`${process.env.NEXT_PUBLIC_EXPRESS_SERVER}allForm/${date}`, {

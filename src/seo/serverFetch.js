@@ -138,8 +138,14 @@ export async function fetchMatchSnapshot(
 }
 
 export async function fetchMatchesForDate(dateStr, { timeoutMs = SEO_FETCH_TIMEOUT_MS } = {}) {
+  const list = await fetchMatchesForDateResult(dateStr, { timeoutMs });
+  return list ?? [];
+}
+
+/** Null when the match feed fails. An empty array is a real day with no matches. */
+export async function fetchMatchesForDateResult(dateStr, { timeoutMs = SEO_FETCH_TIMEOUT_MS } = {}) {
   const json = await fetchJson(`matches/${dateStr}`, { timeoutMs });
-  if (!json) return [];
+  if (!json || json.error) return null;
   const list = Array.isArray(json?.data) ? json.data : Array.isArray(json) ? json : [];
   return list;
 }

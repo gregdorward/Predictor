@@ -1,12 +1,18 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { LOAD_APP_EVENT } from "../utils/loadApp";
+import { isAppLoadRequested, LOAD_APP_EVENT } from "../utils/loadApp";
 
 function DeferredAppPlaceholder() {
   return <div className="DeferredApp-placeholder" aria-hidden="true" />;
 }
 
-const App = dynamic(() => import("../App"), {
+// Start the fixture app download with the page, instead of after auth resolves.
+let appImport;
+if (typeof window !== "undefined") {
+  appImport = import("../App");
+}
+
+const App = dynamic(() => appImport || import("../App"), {
   ssr: false,
   loading: () => <DeferredAppPlaceholder />,
 });
@@ -19,8 +25,14 @@ function AppMountNotifier({ onReady, children }) {
   return children;
 }
 
-export default function DeferredApp({ shellMounted = false, onAppReady }) {
-  const [load, setLoad] = useState(false);
+export default function DeferredApp({
+  shellMounted = false,
+  suppressPlaceholder = false,
+  onAppReady,
+}) {
+  const [load, setLoad] = useState(
+    () => typeof window !== "undefined" && isAppLoadRequested()
+  );
 
   useEffect(() => {
     const enable = () => setLoad((current) => current || true);
@@ -29,7 +41,7 @@ export default function DeferredApp({ shellMounted = false, onAppReady }) {
   }, []);
 
   if (!load) {
-    return <DeferredAppPlaceholder />;
+    return suppressPlaceholder ? null : <DeferredAppPlaceholder />;
   }
 
   return (

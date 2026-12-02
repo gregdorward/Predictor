@@ -10,7 +10,8 @@ import Collapsable from "./components/CollapsableElement";
 import MultiWrapper from "./components/MultiWrapper";
 import StripePolicies from "./components/Contact";
 import { useAuth } from "./logic/authProvider";
-import { bumpFixturesEpoch } from "./logic/fixturesEpoch";
+import { bumpFixturesEpoch, shouldApplyPredictionFixtures } from "./logic/fixturesEpoch";
+import { HOMEPAGE_LEAGUE_ORDER } from "./logic/homepageLeagueOrder";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { getCurrentUser } from "./components/ProtectedContent";
 import { doc, getDoc, collection, getDocs, query, updateDoc } from 'firebase/firestore';
@@ -44,6 +45,13 @@ import { CancelPage } from "./components/Cancel"
 import PasswordReset from "./components/PasswordReset";
 import { auth, db, isReactSnap } from "./firebase";
 import Footer from "./components/Footer"
+import { GuestLandingRest } from "./components/GuestLanding";
+import { FIRST_SCREEN_MIN_FIXTURES } from "./logic/firstScreenFixtures";
+import {
+  markHomepageBoardReady,
+  markHomepageFirstScreen,
+} from "./utils/homepageBoardEvents";
+import HomeWelcomeHeader from "./components/HomeWelcomeHeader";
 import handleLogout from "./components/SignOut"
 import { RenderAllFixtures } from "./logic/getFixtures";
 import { triggerGlobalPredictions } from "./logic/authProvider";
@@ -81,66 +89,7 @@ export var orderedLeagues = [];
 export let paid = false;
 // export let userTips;
 
-// Ids to be updated for the latest season
-const leagueOrder = [
-  16494, // World cup 2026
-  17146, // Premier League 26/27
-  17184, // Championship 26/27
-  17128, // Champions League 26/27
-  17127, // Europa League 26/27
-  17130, // Europa Conference League 26/27
-  17180, // League One 26/27
-  17185, // League Two 26/27
-  17279, // National League 26/27
-  17263, // National League north 26/27
-  17403, // National League south 26/27
-  17199, // La Liga 26/27
-  17148, // Scottish Prem 26/27
-  17210, // Bundesliga 26/27
-  17084, // Serie A 26/27
-  17102, // Ligue 1 26/27
-  17217, // Primeira Liga 26/27
-  17097, // Eredivisie 26/27
-  17171, // Belgian Pro League 26/27
-  16576, // Allsvenskan 2026
-  17091, // Danish Superliga 26/27
-  16558, // Norway 26
-  17181, // Austrian Bundesliga 26/27
-  17356, // Greek Super League 26/27
-  17265, // Turkish Super Lig 26/27
-  17112, // Ekstraklasa 26/27
-  17129, // Swiss Super League 26/27
-  17087, // Croatia 26/27
-  17157, // Czech First League 26/27
-  // 14089, // Veikkausliiga - deferred
-  // 14951, // Ukrainian Premier League - deferred
-  // 15065, // Serbian SuperLiga - deferred
-  // 15063, // Slovenian Prva Liga - deferred
-  // 14933, // Slovak Super Liga - deferred
-  16537, // Irish Prem 26
-  17269, // Segunda Division 26/27
-  17404, // Serie B 26/27
-  17212, // Bundesliga 2 26/27
-  17267, // 3. Liga 26/27
-  17117, // Ligue 2 26/27
-  17110, // Eerste Divisie 26/27
-  17144, // Scottish Championship 26/27
-  17147, // Scottish League One 26/27
-  17140, // Scottish League Two 26/27
-  16504, // MLS 26
-  16544, // Brazil Serie A 26
-  16571, // Argentina Primera 26
-  // 14116, // Chile - deferred
-  // 14626, // Uruguay - deferred
-  17099, // Liga MX 26
-  16614, // Colombia 26
-  17326, // A-League 26/27
-  16627, // K League 26
-  17115, // J League 26/27
-  17426, // Saudi Pro League 26/27
-  16808, // Nations League 26/27
-  16556, // Copa Libertadores 26
-];
+// Ids to be updated for the latest season. The list lives in homepageLeagueOrder.js.
 
 // Ids to be updated for the latest season
 // const sofaScoreIds = [
@@ -329,8 +278,8 @@ export const leaguesReady = (async function fetchLeagueData() {
     }
   }
 
-  // Only ids in leagueOrder - availableLeagues also contains prior-season duplicates.
-  orderedLeagues = leagueOrder
+  // Only ids in HOMEPAGE_LEAGUE_ORDER. availableLeagues also contains prior-season duplicates.
+  orderedLeagues = HOMEPAGE_LEAGUE_ORDER
     .map((id) => availableLeagues.find((league) => league.element.id === id))
     .filter(Boolean);
   return orderedLeagues;
@@ -513,7 +462,7 @@ let welcomeTextOne = welcomeTextUnsplitOne.split("\n").map((i) => {
 });
 
 export function AppContent({ shellMounted = false }) {
-  const { user, isPaidUser, fixtures, setFixtures, handleGetPredictions, isPredicting } = useAuth()
+  const { user, loading, isPaidUser, fixtures, setFixtures, handleGetPredictions, isPredicting } = useAuth()
   const { remaining: remainingFreeUnlocks } = useRemainingFreeUnlocks();
 
   const [userTips, setUserTips] = useState([]); // This is the React state
@@ -523,7 +472,8 @@ export function AppContent({ shellMounted = false }) {
   const [tipHistory, setTipHistory] = useState([]);
   const [offset, setOffset] = useState(() => getInitialDateFromShareUrl().offset);
   const [currentDate, setCurrentDate] = useState(() => getInitialDateFromShareUrl().date);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [boardReady, setBoardReady] = useState(false);
   const [isProbability, setIsProbability] = useState(true);
   const [currentUser, setCurrentUser] = useState(null);
   const [loggedInUser, setLoggedInUser] = useState(false);
@@ -590,37 +540,53 @@ export function AppContent({ shellMounted = false }) {
   };
 
   useEffect(() => {
-    if (isReactSnap) return;
+    if (isReactSnap || loading) return undefined;
 
     console.log("App mounted: Triggering initial fixture load");
     getLeagueList(triggerGlobalPredictions);
     handleAction();
-  }, [user]);
+    return undefined;
+  }, [user, loading]);
 
 
   const handleAction = async (date = currentDate) => {
-    bumpFixturesEpoch();
+    const epoch = bumpFixturesEpoch();
     setIsLoading(true);
+    setBoardReady(false);
 
     const [raw, formatted] = await calculateDate(date);
     const sofaDate = await convertTimestampForSofaScore(date);
 
-    const data = await generateFixtures(
-      "fixtures",
-      raw,
-      selectedOdds,
-      formatted,
-      false,
-      raw,
-      sofaDate,
-      date,
-      handleGetPredictions
-    );
+    try {
+      const data = await generateFixtures(
+        "fixtures",
+        raw,
+        selectedOdds,
+        formatted,
+        false,
+        raw,
+        sofaDate,
+        date,
+        handleGetPredictions,
+        (partial, meta) => {
+          if (!shouldApplyPredictionFixtures(epoch)) return;
+          if (!Array.isArray(partial) || partial.length === 0) return;
+          setFixtures(partial);
+          setIsLoading(false);
+          if (meta?.complete) setBoardReady(true);
+        }
+      );
 
-    if (Array.isArray(data)) {
-      setFixtures(data);
+      if (!shouldApplyPredictionFixtures(epoch)) return;
+      if (Array.isArray(data)) {
+        setFixtures(data);
+      }
+    } finally {
+      if (shouldApplyPredictionFixtures(epoch)) {
+        setIsLoading(false);
+        setBoardReady(true);
+      }
     }
-    setIsLoading(false);
   };
 
   // This function replaces decrementDate and incrementDateV2
@@ -772,6 +738,18 @@ export function AppContent({ shellMounted = false }) {
     return watchAndScrollToPremiumUpgrade();
   }, [isPaidUser, user, fixtures?.length]);
 
+  useEffect(() => {
+    if (!shellMounted) return;
+    if (fixtures?.length >= FIRST_SCREEN_MIN_FIXTURES || boardReady) {
+      markHomepageFirstScreen();
+    }
+  }, [shellMounted, fixtures?.length, boardReady]);
+
+  useEffect(() => {
+    if (!shellMounted || !boardReady) return;
+    markHomepageBoardReady();
+  }, [shellMounted, boardReady]);
+
   return (
     <div className="App">
       {!shellMounted ? <PageMeta /> : null}
@@ -781,12 +759,12 @@ export function AppContent({ shellMounted = false }) {
         <div id="RadioText" />
         <div id="RadioButtons" />
       </div>
-      {!user ? null : (
-        <>
-      <h1 className="MembersGetMore">Welcome to <span className="TitleColouring">Soccer Stats Hub</span></h1>
-      <p className="Blurb">The best for in-depth football statistics, analytics and predictions</p>
-        </>
-      )}
+      {user ? <HomeWelcomeHeader /> : null}
+      {user && !isPaidUser ? (
+        <div className="PremiumUpsellHomeTop">
+          <PremiumUpsell variant="banner" />
+        </div>
+      ) : null}
       <div id="Email" className="Email"></div>
       <div id="Day" />
 
@@ -815,11 +793,6 @@ export function AppContent({ shellMounted = false }) {
           )}
         </div>
       ) : null}
-      {user && !isPaidUser ? (
-        <div className="PremiumUpsellHomeTop">
-          <PremiumUpsell variant="banner" />
-        </div>
-      ) : null}
       <div id="Buttons" className="Buttons">
         <div className="FixtureButtons">
           <Button
@@ -827,6 +800,7 @@ export function AppContent({ shellMounted = false }) {
             className="SecondaryButton FixturesButtonAmend"
             onClickEvent={() => changeDate(-1)}
             disabled={
+              !boardReady ||
               isLoading ||
               isPredicting ||
               offset <= FIXTURE_DATE_MIN_OFFSET
@@ -837,13 +811,13 @@ export function AppContent({ shellMounted = false }) {
             text={currentDate.toLocaleDateString()} // Or your dateFootyStats variable
             className="FixturesButtonToday"
             onClickEvent={() => handleAction()} // This re-runs the current date load
-            disabled={isLoading || isPredicting}
+            disabled={!boardReady || isLoading || isPredicting}
           />
 
           <FixtureDateCalendar
             currentDate={currentDate}
             onSelectDate={selectDateFromCalendar}
-            disabled={isLoading || isPredicting}
+            disabled={!boardReady || isLoading || isPredicting}
           />
 
           <Button
@@ -851,6 +825,7 @@ export function AppContent({ shellMounted = false }) {
             className="SecondaryButton FixturesButtonAmend"
             onClickEvent={() => changeDate(1)}
             disabled={
+              !boardReady ||
               isLoading ||
               isPredicting ||
               offset >= FIXTURE_DATE_MAX_OFFSET
@@ -1039,7 +1014,7 @@ export function AppContent({ shellMounted = false }) {
           />
         </div>} />
       <div id="GeneratePredictions">
-        {fixtures?.length > 0 && !isLoading && (
+        {fixtures?.length > 0 && boardReady && !isLoading && (
           <div className="PredictionControls">
             <Button
               text={isPredicting ? "Processing..." : "Get Predictions & Stats"}
@@ -1063,8 +1038,17 @@ export function AppContent({ shellMounted = false }) {
 
       <div id="FixtureContainerHeaders"></div>
 
-      <div id="FixtureContainer">
-        {isLoading ? (
+      <div
+        id="FixtureContainer"
+        className={
+          !boardReady || (isLoading && !fixtures?.length)
+            ? `FixtureContainer FixtureContainer--reserving${
+                shellMounted ? " FixtureContainer--homepageShell" : ""
+              }`
+            : "FixtureContainer"
+        }
+      >
+        {isLoading && !fixtures?.length ? (
           <div className="LoadingSpinnerContainer" style={{ display: 'flex', justifyContent: 'center', padding: '20px' }}>
             <ThreeDots stroke="#fe8c00" />
           </div>
@@ -1134,86 +1118,75 @@ export function AppContent({ shellMounted = false }) {
         user={currentUser}
       />
       <div id="XGDiff" />
-      <div className="Social" height="100" width="100"
-      >
-        <TwitterShareButton
-          url={"https://www.soccerstatshub.com"}
-          title={"#SoccerStatsHub"}
-          className="SecondaryButton ShareButton"
-        >
-          <TwitterIcon size={"3em"} round={true} />
-        </TwitterShareButton>
-        <RedditShareButton
-          url={"https://www.soccerstatshub.com"}
-          title={"Soccer Stats Hub"}
-          className="SecondaryButton ShareButton"
-        >
-          <RedditIcon size={"3em"} round={true} />
-        </RedditShareButton>
-        <FacebookShareButton
-          url={"https://www.soccerstatshub.com"}
-          className="SecondaryButton ShareButton"
-        >
-          <FacebookIcon size={"3em"} round={true} />
-        </FacebookShareButton>
-        <WhatsappShareButton
-          url={"https://www.soccerstatshub.com"}
-          title={"Soccer Stats Hub"}
-          separator=": "
-          className="SecondaryButton ShareButton"
-        >
-          <WhatsappIcon size={"3em"} round={true} />
-        </WhatsappShareButton>
-        <TelegramShareButton
-          url={"https://www.soccerstatshub.com"}
-          title={"Soccer Stats Hub"}
-          className="SecondaryButton ShareButton"
-        >
-          <TelegramIcon size={"3em"} round={true} />
-        </TelegramShareButton>
-      </div>
-      <Collapsable buttonText={"Terms and Conditions"} element={<StripePolicies />} />
-      <Collapsable buttonText={"Privacy Policy"} element={<PrivacyPolicy />} />
-      <a
-        className="BeGamblingAware"
-        href="https://www.begambleaware.org"
-        target="_blank"
-        rel="noreferrer"
-      >
-        begambleaware
-      </a>
-       {user ? (
-        isPaidUser ? (
-          // If the user is logged in and is a paying customer, show the cancel button
-          <button
-            onClick={() => {
-              window.location.href =
-                "https://www.soccerstatshub.com/cancelsubscription";
-            }}
-            className="GhostButton CancelButton"
+      {!shellMounted ? <GuestLandingRest /> : null}
+      {!shellMounted ? (
+        <>
+          <div className="Social" height="100" width="100">
+            <TwitterShareButton
+              url={"https://www.soccerstatshub.com"}
+              title={"#SoccerStatsHub"}
+              className="SecondaryButton ShareButton"
+            >
+              <TwitterIcon size={"3em"} round={true} />
+            </TwitterShareButton>
+            <RedditShareButton
+              url={"https://www.soccerstatshub.com"}
+              title={"Soccer Stats Hub"}
+              className="SecondaryButton ShareButton"
+            >
+              <RedditIcon size={"3em"} round={true} />
+            </RedditShareButton>
+            <FacebookShareButton
+              url={"https://www.soccerstatshub.com"}
+              className="SecondaryButton ShareButton"
+            >
+              <FacebookIcon size={"3em"} round={true} />
+            </FacebookShareButton>
+            <WhatsappShareButton
+              url={"https://www.soccerstatshub.com"}
+              title={"Soccer Stats Hub"}
+              separator=": "
+              className="SecondaryButton ShareButton"
+            >
+              <WhatsappIcon size={"3em"} round={true} />
+            </WhatsappShareButton>
+            <TelegramShareButton
+              url={"https://www.soccerstatshub.com"}
+              title={"Soccer Stats Hub"}
+              className="SecondaryButton ShareButton"
+            >
+              <TelegramIcon size={"3em"} round={true} />
+            </TelegramShareButton>
+          </div>
+          <Collapsable buttonText={"Terms and Conditions"} element={<StripePolicies />} />
+          <Collapsable buttonText={"Privacy Policy"} element={<PrivacyPolicy />} />
+          <a
+            className="BeGamblingAware"
+            href="https://www.begambleaware.org"
+            target="_blank"
+            rel="noreferrer"
           >
-            Cancel Subscription
-          </button>
-        ) : (
-          <div />
-        )
-      ) : (
-        // If the user is not logged in, show nothing
-        <div></div>
-      )}
-      <div className="bitcoin" id="bitcoin">
-        <a
-          href="https://www.ko-fi.com/xgtipping"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Donations
-        </a>
-        <span className="bitcoinSymbol">&#x20bf;itcoin address</span>
-        <span className="bitcoinAddress">
-          bc1q7j62txkvhfu0dt3l0s07saze6pjnyzs26wfgp0
-        </span>
-      </div>
+            begambleaware
+          </a>
+          {user ? (
+            isPaidUser ? (
+              <button
+                onClick={() => {
+                  window.location.href =
+                    "https://www.soccerstatshub.com/cancelsubscription";
+                }}
+                className="GhostButton CancelButton"
+              >
+                Cancel Subscription
+              </button>
+            ) : (
+              <div />
+            )
+          ) : (
+            <div />
+          )}
+        </>
+      ) : null}
       {!shellMounted ? <Footer /> : null}
     </div>
   );

@@ -114,6 +114,24 @@ body.dark-mode .app-splash__text { color: #ffffff; }
 }
 `;
 
+// If hydration stalls (e.g. heavy competition pageProps), Next can leave body{display:none}.
+const UNHIDE_BODY_FAILSAFE = `
+(function () {
+  function revealBody() {
+    var hidden =
+      document.body.style.display === "none" ||
+      document.querySelector("style[data-next-hide-fouc]");
+    if (!hidden) return;
+    document.querySelectorAll("style[data-next-hide-fouc]").forEach(function (node) {
+      if (node.parentNode) node.parentNode.removeChild(node);
+    });
+    document.body.style.removeProperty("display");
+  }
+  window.addEventListener("load", revealBody);
+  setTimeout(revealBody, 1500);
+})();
+`;
+
 // Runs before hydration to avoid a flash of the wrong theme.
 const THEME_BOOT_SCRIPT = `
 (function () {
@@ -177,6 +195,10 @@ export default class MyDocument extends Document {
           <script
             // eslint-disable-next-line react/no-danger
             dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }}
+          />
+          <script
+            // eslint-disable-next-line react/no-danger
+            dangerouslySetInnerHTML={{ __html: UNHIDE_BODY_FAILSAFE }}
           />
           <noscript>
             <p>

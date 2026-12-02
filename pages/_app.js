@@ -30,6 +30,10 @@ export default function MyApp({ Component, pageProps }) {
   useEffect(() => {
     initTheme();
     document.body.classList.add("js-loaded");
+    document.querySelectorAll("style[data-next-hide-fouc]").forEach((node) => {
+      node.parentNode?.removeChild(node);
+    });
+    document.body.style.removeProperty("display");
     if (process.env.NODE_ENV === "production") {
       loadThirdPartyScripts();
     }
