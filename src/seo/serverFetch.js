@@ -1,6 +1,6 @@
 import { resolveFixtureLeagueName } from "./competitionCatalog";
 import { isCompetitionSeasonEmpty } from "./competitionSeason";
-import { isValidOverviewPayload } from "./competitionOverviewData";
+import { isValidOverviewPayload, omitUnreliableComparisonMetricsFromOverview } from "./competitionOverviewData";
 import { isValidMriOverviewPayload } from "./marketReliabilityData";
 import {
   isValidStrengthOverviewPayload,
@@ -98,7 +98,9 @@ export async function fetchCompetitionData(seasonId, { timeoutMs = 8000 } = {}) 
 /** Pre-built cross-league comparison blob for /competitions/compare/. */
 export async function fetchCompetitionOverview({ timeoutMs = 6000 } = {}) {
   const json = await fetchJson("competition-overview", { timeoutMs });
-  return isValidOverviewPayload(json) ? json : null;
+  return isValidOverviewPayload(json)
+    ? omitUnreliableComparisonMetricsFromOverview(json)
+    : null;
 }
 
 /** Pre-built Market Reliability Index blob for /market-reliability/. */

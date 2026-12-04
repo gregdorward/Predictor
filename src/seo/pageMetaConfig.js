@@ -20,6 +20,10 @@ export function buildMarketReliabilityOgImageUrl() {
   return `${SITE_URL}/api/og/market-reliability/`;
 }
 
+export function buildCompetitionsCompareOgImageUrl() {
+  return `${SITE_URL}/api/og/competitions-compare/`;
+}
+
 export const DEFAULT_TITLE =
   "Soccer Stats Hub | BTTS, Under 2.5, xG & Football Predictions";
 export const DEFAULT_DESCRIPTION =

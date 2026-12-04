@@ -18450,6 +18450,196 @@ body.dark-mode .CompetitionsIndex-card {
   color: var(--faint-text);
 }
 
+.LeagueRangeShare {
+  margin: 0 0 1.35rem;
+}
+
+.LeagueRangeCardScroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-color: var(--text-color) var(--chart-grid);
+}
+
+.LeagueRangeCardScroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.LeagueRangeCardScroll::-webkit-scrollbar-track {
+  background: var(--chart-grid);
+}
+
+.LeagueRangeCardScroll::-webkit-scrollbar-thumb {
+  background: var(--text-color);
+  border-radius: 6px;
+}
+
+.LeagueRangeCard {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: var(--background-color);
+  color: var(--text-color);
+  border: 1px solid var(--button-border-color);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.85rem;
+}
+
+.dark-mode .LeagueRangeCard {
+  background: var(--secondary-background-color);
+}
+
+.LeagueRangeCard ::selection {
+  background: rgba(var(--primary-rgb), 0.45);
+  color: var(--span-text-colour);
+}
+
+.LeagueRangeCard-title {
+  margin: 0;
+  padding: 0.55rem 0.85rem 0.45rem;
+  background: var(--primary-color);
+  color: var(--span-text-colour);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+
+.LeagueRangeCard-title ::selection,
+.LeagueRangeCard-value::selection {
+  background: rgba(2, 0, 41, 0.16);
+  color: var(--span-text-colour);
+}
+
+.LeagueRangeCard-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.LeagueRangeCard-pole {
+  padding: 0.55rem 0.75rem 0.2rem;
+}
+
+.LeagueRangeCard-pole + .LeagueRangeCard-pole {
+  border-left: 1px solid var(--button-border-color);
+}
+
+.LeagueRangeCard-poleLabel {
+  margin: 0 0 0.3rem;
+  padding: 0;
+  color: var(--text-color);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.LeagueRangeCard-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.LeagueRangeCard-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.28rem 0;
+  border-bottom: 1px solid var(--chart-grid);
+}
+
+.LeagueRangeCard-name {
+  min-width: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.LeagueRangeCard-value {
+  flex: 0 0 auto;
+  min-width: 2.6rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  background: var(--primary-color);
+  color: var(--span-text-colour);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-align: right;
+}
+
+.LeagueRangeCard-gap,
+.LeagueRangeCard-tie,
+.LeagueRangeCard-trust {
+  margin: 0;
+  padding: 0 0.85rem;
+  color: var(--text-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.LeagueRangeCard-gap {
+  padding-top: 0.55rem;
+}
+
+.LeagueRangeCard-tie {
+  padding-top: 0.2rem;
+}
+
+.LeagueRangeCard-trust {
+  padding-top: 0.2rem;
+  padding-bottom: 0.65rem;
+}
+
+@media (max-width: 600px) {
+  .LeagueRangeCard {
+    font-size: 0.75rem;
+  }
+
+  .LeagueRangeCard-title {
+    padding: 0.45rem 0.65rem 0.35rem;
+    font-size: 0.85rem;
+  }
+
+  .LeagueRangeCard-pole {
+    padding: 0.4rem 0.5rem 0.15rem;
+  }
+
+  .LeagueRangeCard-poleLabel {
+    font-size: 0.65rem;
+  }
+
+  .LeagueRangeCard-name,
+  .LeagueRangeCard-value {
+    font-size: 0.72rem;
+  }
+
+  .LeagueRangeCard-value {
+    min-width: 2.2rem;
+    padding: 0.04rem 0.28rem;
+  }
+
+  .LeagueRangeCard-gap,
+  .LeagueRangeCard-tie,
+  .LeagueRangeCard-trust {
+    padding-left: 0.65rem;
+    padding-right: 0.65rem;
+    font-size: 0.7rem;
+  }
+}
+
+.LeagueRangeCard-empty {
+  margin: 0 0 1rem;
+  max-width: 42rem;
+  color: var(--text-color);
+  line-height: 1.45;
+}
+
 .CompetitionsCompare-tableScroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;

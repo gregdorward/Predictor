@@ -14,6 +14,7 @@ import {
 import {
   buildCompetitionOgImageUrl,
   buildFixtureOgImageUrl,
+  buildCompetitionsCompareOgImageUrl,
   buildMarketReliabilityOgImageUrl,
   buildPremierLeague202627OgImageUrl,
   getCanonicalPathFromAsPath,
@@ -131,6 +132,14 @@ describe("premier league OG image URLs", () => {
   test("builds absolute OG image URL for the 2026/27 preview", () => {
     expect(buildPremierLeague202627OgImageUrl()).toBe(
       "https://www.soccerstatshub.com/api/og/premier-league-2026-27/"
+    );
+  });
+});
+
+describe("competitions compare OG image URLs", () => {
+  test("builds an absolute OG image URL for the league comparison", () => {
+    expect(buildCompetitionsCompareOgImageUrl()).toBe(
+      "https://www.soccerstatshub.com/api/og/competitions-compare/"
     );
   });
 });

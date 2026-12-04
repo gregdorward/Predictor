@@ -3,7 +3,12 @@ import JsonLd from "../../../src/components/JsonLd";
 import PageMeta from "../../../src/components/PageMeta";
 import { COMPARISON_MIN_ROWS } from "../../../src/seo/competitionOverviewData";
 import { fetchCompetitionOverview } from "../../../src/seo/serverFetch";
-import { DATASET_LICENSE_URL, SITE_URL } from "../../../src/seo/pageMetaConfig";
+import { buildLeagueRangeCard } from "../../../src/logic/leagueRangeCard";
+import {
+  buildCompetitionsCompareOgImageUrl,
+  DATASET_LICENSE_URL,
+  SITE_URL,
+} from "../../../src/seo/pageMetaConfig";
 
 const CANONICAL_PATH = "/competitions/compare";
 const PAGE_URL = `${SITE_URL}/competitions/compare/`;
@@ -65,10 +70,26 @@ function buildJsonLd(overview) {
   };
 }
 
+const GOALS_RANGE_ALT =
+  "Highest and lowest football leagues by goals per game";
+
 export default function CompetitionsComparePage({ overview, noIndex }) {
+  const goalsRange = buildLeagueRangeCard(overview?.competitions, "avgGoals", {
+    generatedAt: overview?.generatedAt,
+    lowSampleMatches: overview?.lowSampleMatches,
+  });
+  const ogImage = goalsRange.available
+    ? buildCompetitionsCompareOgImageUrl()
+    : undefined;
+
   return (
     <>
-      <PageMeta canonicalPath={CANONICAL_PATH} noIndex={noIndex} />
+      <PageMeta
+        canonicalPath={CANONICAL_PATH}
+        noIndex={noIndex}
+        ogImage={ogImage}
+        ogImageAlt={ogImage ? GOALS_RANGE_ALT : undefined}
+      />
       {!noIndex ? <JsonLd data={buildJsonLd(overview)} /> : null}
       <CompetitionsCompare overview={overview} />
     </>

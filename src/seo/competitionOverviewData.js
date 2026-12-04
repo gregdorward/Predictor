@@ -61,6 +61,37 @@ export function getComparisonMetric(key) {
   return COMPARISON_METRICS.find((metric) => metric.key === key) || null;
 }
 
+/**
+ * The provider's cards-per-game figure for these two leagues is not a real
+ * count. Keep every other metric; drop cards so they cannot rank as the
+ * lowest-card leagues.
+ */
+export const UNRELIABLE_COMPARISON_METRICS = {
+  "national-league-north": ["cards"],
+  "national-league-south": ["cards"],
+};
+
+export function isUnreliableComparisonMetric(slug, metricKey) {
+  const keys = UNRELIABLE_COMPARISON_METRICS[slug];
+  return Array.isArray(keys) && keys.includes(metricKey);
+}
+
+export function omitUnreliableComparisonMetrics(row) {
+  const keys = row?.slug ? UNRELIABLE_COMPARISON_METRICS[row.slug] : null;
+  if (!keys) return row;
+  const next = { ...row };
+  for (const key of keys) next[key] = null;
+  return next;
+}
+
+export function omitUnreliableComparisonMetricsFromOverview(overview) {
+  if (!overview?.competitions) return overview;
+  return {
+    ...overview,
+    competitions: overview.competitions.map(omitUnreliableComparisonMetrics),
+  };
+}
+
 function toNumber(value) {
   if (value === null || value === undefined || value === "") return null;
   const n = Number(value);
@@ -95,7 +126,7 @@ function readMatchesCompleted(data) {
 export function buildOverviewRow(data, catalog) {
   if (!data || !catalog?.slug) return null;
 
-  return {
+  return omitUnreliableComparisonMetrics({
     id: toNumber(data.id) ?? catalog.id ?? null,
     slug: catalog.slug,
     // Catalog names win here: the provider returns ambiguous labels such as
@@ -121,7 +152,7 @@ export function buildOverviewRow(data, catalog) {
     homeWin: toRate(data.homeWinPercentage),
     draw: toRate(data.drawPercentage),
     awayWin: toRate(data.awayWinPercentage),
-  };
+  });
 }
 
 /**

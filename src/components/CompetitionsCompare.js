@@ -6,11 +6,15 @@ import JourneyContentBreak from "./JourneyContentBreak";
 import AdSenseUnit from "./AdSenseUnit";
 import { ADSENSE_SLOTS } from "../constants/adsense";
 import { StaticPageFooterAd } from "./StaticPageAds";
+import LeagueRangeShareCard from "./LeagueRangeShareCard";
 import {
   COMPARISON_METRICS,
   formatMetricValue,
   isLowSample,
+  isUnreliableComparisonMetric,
+  omitUnreliableComparisonMetrics,
 } from "../seo/competitionOverviewData";
+import { formatLeagueCompareDate } from "../logic/leagueRangeCard";
 
 const CompetitionCompareCharts = dynamic(
   () => import("./competition/competitionCompareCharts"),
@@ -31,16 +35,6 @@ const SORTABLE_COLUMNS = [
   })),
 ];
 
-function formatUpdated(generatedAt) {
-  if (!generatedAt) return null;
-  const date = new Date(generatedAt);
-  if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
 
 function compareRows(a, b, column, direction) {
   const factor = direction === "asc" ? 1 : -1;
@@ -58,8 +52,12 @@ function compareRows(a, b, column, direction) {
 }
 
 export default function CompetitionsCompare({ overview }) {
-  const competitions = overview?.competitions || [];
+  const competitions = useMemo(
+    () => (overview?.competitions || []).map(omitUnreliableComparisonMetrics),
+    [overview]
+  );
   const [sort, setSort] = useState({ key: "avgGoals", direction: "desc" });
+  const [cardMetricKey, setCardMetricKey] = useState("avgGoals");
 
   const sorted = useMemo(() => {
     const column = SORTABLE_COLUMNS.find((entry) => entry.key === sort.key);
@@ -67,7 +65,7 @@ export default function CompetitionsCompare({ overview }) {
     return [...competitions].sort((a, b) => compareRows(a, b, column, sort.direction));
   }, [competitions, sort]);
 
-  const updated = formatUpdated(overview?.generatedAt);
+  const updated = formatLeagueCompareDate(overview?.generatedAt);
 
   function toggleSort(column) {
     setSort((current) =>
@@ -78,6 +76,7 @@ export default function CompetitionsCompare({ overview }) {
           }
         : { key: column.key, direction: column.type === "text" ? "asc" : "desc" }
     );
+    if (column.metric) setCardMetricKey(column.key);
   }
 
   return (
@@ -142,8 +141,14 @@ export default function CompetitionsCompare({ overview }) {
             <section className="CompetitionsCompare-tableSection">
               <h2 id="all-leagues">All leagues compared</h2>
               <p className="CompetitionsCompare-tableHint">
-                Select any column heading to re-sort the table.
+                Select a stat column to re-sort the table. The share card follows that stat.
               </p>
+              <LeagueRangeShareCard
+                competitions={competitions}
+                metricKey={cardMetricKey}
+                generatedAt={overview?.generatedAt}
+                lowSampleMatches={overview?.lowSampleMatches}
+              />
               <div className="CompetitionsCompare-tableScroll SubpageTableScroll">
                 <table className="CompetitionsCompare-table">
                   <caption className="CompetitionsCompare-tableCaption">
@@ -212,7 +217,9 @@ export default function CompetitionsCompare({ overview }) {
                         </td>
                         {COMPARISON_METRICS.map((metric) => (
                           <td key={metric.key}>
-                            {formatMetricValue(row[metric.key], metric) || "-"}
+                            {isUnreliableComparisonMetric(row.slug, metric.key)
+                              ? "N/A"
+                              : formatMetricValue(row[metric.key], metric) || "-"}
                           </td>
                         ))}
                       </tr>

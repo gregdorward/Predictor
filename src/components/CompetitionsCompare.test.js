@@ -1,7 +1,8 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import CompetitionsCompare from "./CompetitionsCompare";
 
 jest.mock("./SiteHeader", () => ({ children }) => <div>{children}</div>);
+jest.mock("./ShareableVisual", () => ({ children }) => <div>{children}</div>);
 
 // The charts are client-only and covered by their own test.
 jest.mock("next/dynamic", () => () => () => <div data-testid="charts" />);
@@ -98,6 +99,121 @@ describe("CompetitionsCompare", () => {
 
     expect(screen.getByText(/comparison data is refreshing/i)).toBeInTheDocument();
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  });
+
+  test("share card shows the goals range and leaves out the small sample", () => {
+    render(<CompetitionsCompare overview={OVERVIEW} />);
+
+    const card = screen.getByRole("article", { name: "Goals per game" });
+    const names = within(card)
+      .getAllByRole("listitem")
+      .map((item) => item.textContent);
+
+    expect(names[0]).toMatch(/High Scoring/);
+    expect(names[0]).toMatch(/3\.50/);
+    expect(names[1]).toMatch(/Mid Table/);
+    expect(names[1]).toMatch(/2\.70/);
+    expect(within(card).queryByText(/Fresh Season/)).not.toBeInTheDocument();
+    expect(card).toHaveTextContent(
+      "2 leagues with 30 or more matches. Data updated 30 August 2026."
+    );
+  });
+
+  test("share card follows a stat column and keeps high as the larger number", () => {
+    render(<CompetitionsCompare overview={OVERVIEW} />);
+
+    fireEvent.click(screen.getByRole("button", { name: /Cards/ }));
+
+    const card = screen.getByRole("article", { name: "Cards per game" });
+    const names = within(card)
+      .getAllByRole("listitem")
+      .map((item) => item.textContent);
+
+    expect(names[0]).toMatch(/Mid Table/);
+    expect(names[0]).toMatch(/4\.50/);
+    expect(names[1]).toMatch(/High Scoring/);
+    expect(names[1]).toMatch(/2\.50/);
+
+    fireEvent.click(screen.getByRole("button", { name: /Cards/ }));
+    expect(screen.getByRole("article", { name: "Cards per game" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /League/ }));
+    expect(screen.getByRole("article", { name: "Cards per game" })).toBeInTheDocument();
+  });
+
+  test("marks National League North and South cards as N/A and leaves them off the share card", () => {
+    render(
+      <CompetitionsCompare
+        overview={{
+          generatedAt: "2026-08-30T05:30:00.000Z",
+          lowSampleMatches: 30,
+          competitions: [
+            {
+              slug: "national-league-north",
+              name: "National League North",
+              country: "England",
+              played: 80,
+              avgGoals: 2.4,
+              cards: 0.14,
+            },
+            {
+              slug: "national-league-south",
+              name: "National League South",
+              country: "England",
+              played: 80,
+              avgGoals: 2.5,
+              cards: 0.13,
+            },
+            {
+              slug: "eredivisie",
+              name: "Eredivisie",
+              country: "Netherlands",
+              played: 80,
+              avgGoals: 3.2,
+              cards: 3.11,
+            },
+            {
+              slug: "serie-a",
+              name: "Serie A",
+              country: "Italy",
+              played: 80,
+              avgGoals: 2.6,
+              cards: 4.2,
+            },
+          ],
+        }}
+      />
+    );
+
+    const north = screen.getByRole("rowheader", { name: "National League North" }).closest("tr");
+    const south = screen.getByRole("rowheader", { name: "National League South" }).closest("tr");
+    expect(north).toHaveTextContent("N/A");
+    expect(north).not.toHaveTextContent("0.14");
+    expect(south).toHaveTextContent("N/A");
+    expect(south).not.toHaveTextContent("0.13");
+
+    fireEvent.click(screen.getByRole("button", { name: /^Cards/ }));
+    const card = screen.getByRole("article", { name: "Cards per game" });
+    expect(within(card).queryByText(/National League North/)).not.toBeInTheDocument();
+    expect(within(card).queryByText(/National League South/)).not.toBeInTheDocument();
+    expect(within(card).getByText(/Serie A/)).toBeInTheDocument();
+    expect(within(card).getByText(/Eredivisie/)).toBeInTheDocument();
+  });
+
+  test("share card explains when a stat has no range", () => {
+    render(
+      <CompetitionsCompare
+        overview={{
+          ...OVERVIEW,
+          competitions: OVERVIEW.competitions.map((row) => ({ ...row, played: 8 })),
+        }}
+      />
+    );
+
+    expect(
+      screen.getByText(/Goals per game needs at least two leagues/)
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("article")).not.toBeInTheDocument();
   });
 
   test("states when the data was last rebuilt", () => {
