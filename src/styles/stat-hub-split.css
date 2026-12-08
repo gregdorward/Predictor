@@ -305,6 +305,10 @@
   font-weight: 400;
 }
 
+.StatHub-below {
+  margin-top: 1.35rem;
+}
+
 .StatHub-after {
   margin-top: 1.75rem;
 }
@@ -477,6 +481,18 @@
     word-break: normal;
     overflow-wrap: normal;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 719px) {
+  .StatHub-table--leagueRates .SubpageTableScroll th:first-child,
+  .StatHub-table--leagueRates .SubpageTableScroll td:first-child {
+    width: 40%;
+  }
+
+  .StatHub-table--leagueRates .StatHub-col--rate,
+  .StatHub-table--leagueRates .StatHub-col--goals {
+    width: 20%;
   }
 }
 

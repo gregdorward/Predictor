@@ -1,10 +1,13 @@
-import { Fragment, useEffect, useState } from "react";
-import { getHighestScoringLeagues, getLowestScoringLeagues } from "../logic/getStatsInsights";
+import { Fragment } from "react";
 import SiteHeader from "./SiteHeader";
 import StatsFooterAd from "./StatsFooterAd";
 import DataCitation from "./DataCitation";
 import PageMeta from "./PageMeta";
-import StatHubLayout, { EmptyHubRow, StatHubHeadLabel } from "./StatHubLayout";
+import StatHubLayout, {
+  EmptyHubRow,
+  HubFixtureLink,
+  StatHubHeadLabel,
+} from "./StatHubLayout";
 import {
   BodyCell,
   HeadCell,
@@ -13,31 +16,8 @@ import {
 import {
   STAT_PAGE_SEO,
   buildHighestScoringLeaguesIntro,
+  formatGoalsPerMatch,
 } from "../seo/statPageSeoConfig";
-
-const allowedCountries = [
-  "England",
-  "Scotland",
-  "Italy",
-  "Spain",
-  "Germany",
-  "France",
-  "USA",
-  "Denmark",
-  "Greece",
-  "Turkey",
-  "Switzerland",
-  "Austria",
-  "Norway",
-  "Mexico",
-  "Poland",
-  "Brazil",
-  "Argentina",
-  "Sweden",
-  "Netherlands",
-  "Portugal",
-  "Belgium",
-];
 
 const TABLE_MONTHS = [
   "January",
@@ -62,74 +42,170 @@ function formatLeagueTableDate(value) {
   return `${Number(match[3])} ${month} ${match[1]}`;
 }
 
+function formatRate(value) {
+  return value === null || value === undefined ? "-" : `${value}%`;
+}
+
+function LeagueNameCell({ league }) {
+  return (
+    <BodyCell align="left" className="StatHub-name">
+      <HubFixtureLink href={league.slug ? `/competition/${league.slug}/` : null}>
+        <span className="StatHub-linkMatch">{league.league}</span>
+        <span className="StatHub-meta">{league.leagueCountry}</span>
+      </HubFixtureLink>
+    </BodyCell>
+  );
+}
+
+function ScoringTable({ id, title, ariaLabel, rows, lineKey, lineLabel, lineShort, emptyText }) {
+  return (
+    <section className="StatHub-section" aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+      <SubpageTable
+        className="StatHub-table--leagues StatHub-table--leagueRates"
+        aria-label={ariaLabel}
+      >
+        <thead>
+          <tr>
+            <HeadCell align="left">League</HeadCell>
+            <HeadCell className="SubpageCol--country">Country</HeadCell>
+            <HeadCell className="StatHub-col--rate">
+              <StatHubHeadLabel short="BTTS">BTTS %</StatHubHeadLabel>
+            </HeadCell>
+            <HeadCell className="StatHub-col--rate">
+              <StatHubHeadLabel short={lineShort}>{lineLabel}</StatHubHeadLabel>
+            </HeadCell>
+            <HeadCell className="StatHub-col--goals">
+              <StatHubHeadLabel short="Avg G">Avg goals</StatHubHeadLabel>
+            </HeadCell>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.length ? (
+            rows.map((league) => (
+              <tr key={league.slug}>
+                <LeagueNameCell league={league} />
+                <BodyCell className="SubpageCol--country">{league.leagueCountry}</BodyCell>
+                <BodyCell className="StatHub-col--rate">
+                  <span className="StatHub-quietNum">{formatRate(league.bttsPercentage)}</span>
+                </BodyCell>
+                <BodyCell className="StatHub-col--rate">
+                  <span className="StatHub-quietNum">{formatRate(league[lineKey])}</span>
+                </BodyCell>
+                <BodyCell className="StatHub-col--goals">
+                  <span className="StatHub-fig">{formatGoalsPerMatch(league.averageGoals)}</span>
+                </BodyCell>
+              </tr>
+            ))
+          ) : (
+            <EmptyHubRow colSpan={5}>{emptyText}</EmptyHubRow>
+          )}
+        </tbody>
+      </SubpageTable>
+    </section>
+  );
+}
+
+function Over25Table({ rows }) {
+  return (
+    <section className="StatHub-section" aria-labelledby="over-25-leagues">
+      <h2 id="over-25-leagues">Leagues with the highest Over 2.5 rate</h2>
+      <SubpageTable className="StatHub-table--leagues" aria-label="Over 2.5 goals by league table">
+        <thead>
+          <tr>
+            <HeadCell align="left">League</HeadCell>
+            <HeadCell className="SubpageCol--country">Country</HeadCell>
+            <HeadCell className="SubpageCol--played">Played</HeadCell>
+            <HeadCell className="StatHub-col--rate">
+              <StatHubHeadLabel short="Avg G">Avg goals</StatHubHeadLabel>
+            </HeadCell>
+            <HeadCell className="StatHub-col--goals">
+              <StatHubHeadLabel short="O2.5%">Over 2.5%</StatHubHeadLabel>
+            </HeadCell>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((league) => (
+            <tr key={league.slug}>
+              <BodyCell align="left" className="StatHub-name">
+                <HubFixtureLink href={league.slug ? `/competition/${league.slug}/` : null}>
+                  <span className="StatHub-linkMatch">{league.league}</span>
+                  <span className="StatHub-meta">
+                    {league.leagueCountry}
+                    {league.played != null ? ` · ${league.played} played` : ""}
+                  </span>
+                </HubFixtureLink>
+              </BodyCell>
+              <BodyCell className="SubpageCol--country">{league.leagueCountry}</BodyCell>
+              <BodyCell className="SubpageCol--played">{league.played}</BodyCell>
+              <BodyCell className="StatHub-col--rate">
+                <span className="StatHub-quietNum">{formatGoalsPerMatch(league.averageGoals)}</span>
+              </BodyCell>
+              <BodyCell className="StatHub-col--goals">
+                <span className="StatHub-fig">{formatRate(league.over25Percentage)}</span>
+              </BodyCell>
+            </tr>
+          ))}
+        </tbody>
+      </SubpageTable>
+    </section>
+  );
+}
+
+function SecondHalfTable({ rows }) {
+  return (
+    <section className="StatHub-section" aria-labelledby="second-half-goals">
+      <h2 id="second-half-goals">Leagues with the most second-half goals</h2>
+      <SubpageTable className="StatHub-table--leagues" aria-label="Second-half goals by league table">
+        <thead>
+          <tr>
+            <HeadCell align="left">League</HeadCell>
+            <HeadCell className="SubpageCol--country">Country</HeadCell>
+            <HeadCell className="StatHub-col--rate">
+              <StatHubHeadLabel short="1st half">First half</StatHubHeadLabel>
+            </HeadCell>
+            <HeadCell className="StatHub-col--goals">
+              <StatHubHeadLabel short="2nd half">Second half</StatHubHeadLabel>
+            </HeadCell>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((league) => (
+            <tr key={league.slug}>
+              <LeagueNameCell league={league} />
+              <BodyCell className="SubpageCol--country">{league.leagueCountry}</BodyCell>
+              <BodyCell className="StatHub-col--rate">
+                <span className="StatHub-quietNum">{formatGoalsPerMatch(league.goalsFirstHalf)}</span>
+              </BodyCell>
+              <BodyCell className="StatHub-col--goals">
+                <span className="StatHub-fig">{formatGoalsPerMatch(league.goalsSecondHalf)}</span>
+              </BodyCell>
+            </tr>
+          ))}
+        </tbody>
+      </SubpageTable>
+    </section>
+  );
+}
+
 export default function HighestScoringLeagues({
-  initialRows = null,
-  initialLowScoringRows = null,
+  highest = [],
+  lowest = [],
+  over25 = [],
+  secondHalf = [],
   dataAsOf = null,
+  noIndex = false,
 }) {
-  const [leagues, setLeagues] = useState(() =>
-    Array.isArray(initialRows) ? initialRows : []
-  );
-  const [lowScoringLeagues, setLowScoringLeagues] = useState(() =>
-    Array.isArray(initialLowScoringRows) ? initialLowScoringRows : []
-  );
-
-  useEffect(() => {
-    if (Array.isArray(initialRows) && initialRows.length > 0) return undefined;
-
-    let cancelled = false;
-    async function fetchLeagues() {
-      const data = await getHighestScoringLeagues();
-      const filtered = data
-        .filter(
-          (league) =>
-            allowedCountries.includes(league.leagueCountry) &&
-            league.division > 0 &&
-            league.division < 5
-        )
-        .sort((a, b) => Number(b.averageGoals) - Number(a.averageGoals))
-        .slice(0, 50);
-      if (!cancelled) setLeagues(filtered);
-    }
-
-    fetchLeagues();
-    return () => {
-      cancelled = true;
-    };
-  }, [initialRows]);
-
-  useEffect(() => {
-    if (Array.isArray(initialLowScoringRows) && initialLowScoringRows.length > 0) {
-      return undefined;
-    }
-
-    let cancelled = false;
-    async function fetchLowScoringLeagues() {
-      const data = await getLowestScoringLeagues();
-      const filtered = data
-        .filter(
-          (league) =>
-            allowedCountries.includes(league.leagueCountry) &&
-            league.division > 0 &&
-            league.division < 5
-        )
-        .sort((a, b) => Number(a.averageGoals) - Number(b.averageGoals))
-        .slice(0, 50);
-      if (!cancelled) setLowScoringLeagues(filtered);
-    }
-
-    fetchLowScoringLeagues();
-    return () => {
-      cancelled = true;
-    };
-  }, [initialLowScoringRows]);
-
   const tableDate = formatLeagueTableDate(dataAsOf);
-  const proof = buildHighestScoringLeaguesIntro(leagues);
+  const leagueCount = highest.length + lowest.length;
+  const proof = buildHighestScoringLeaguesIntro([...highest, ...lowest]);
+  const secondHalfNote = secondHalf.length
+    ? " Second-half goals run from the 46th minute to the final whistle."
+    : "";
 
   return (
     <Fragment>
-      <PageMeta />
+      <PageMeta noIndex={noIndex} />
       <SiteHeader withFooter wide beforeFooter={<StatsFooterAd />}>
         <StatHubLayout
           title="Highest and lowest scoring football leagues 2026/27"
@@ -138,7 +214,7 @@ export default function HighestScoringLeagues({
             ...STAT_PAGE_SEO.highestScoringLeagues,
             intro: proof,
             updatedText: tableDate
-              ? `Tables dated ${tableDate}. Highest scoring means the most goals per match this season. The second table lists the leagues with the fewest.`
+              ? `Tables dated ${tableDate}, covering ${leagueCount} domestic leagues. Highest scoring means the most goals per match this season, and each league appears in one of the first two tables.${secondHalfNote}`
               : undefined,
           }}
           footer={
@@ -148,84 +224,36 @@ export default function HighestScoringLeagues({
             />
           }
           season={
-            <section className="StatHub-section" aria-labelledby="highest-scoring">
-              <h2 id="highest-scoring">Leagues with the highest goals per match</h2>
-              <SubpageTable className="StatHub-table--leagues" aria-label="Highest scoring leagues table">
-                <thead>
-                  <tr>
-                    <HeadCell align="left">League</HeadCell>
-                    <HeadCell className="SubpageCol--country">Country</HeadCell>
-                    <HeadCell className="StatHub-col--rate">
-                      <StatHubHeadLabel short="O2.5%">Over 2.5%</StatHubHeadLabel>
-                    </HeadCell>
-                    <HeadCell className="StatHub-col--goals">
-                      <StatHubHeadLabel short="Avg G">Avg goals</StatHubHeadLabel>
-                    </HeadCell>
-                  </tr>
-                </thead>
-                <tbody>
-                  {leagues.length ? (
-                    leagues.map((league, index) => (
-                      <tr key={`${league.leagueId}-${index}`}>
-                        <BodyCell align="left" className="StatHub-name">
-                          {league.league}
-                          <span className="StatHub-meta">{league.leagueCountry}</span>
-                        </BodyCell>
-                        <BodyCell className="SubpageCol--country">{league.leagueCountry}</BodyCell>
-                        <BodyCell className="StatHub-col--rate">
-                          <span className="StatHub-quietNum">{league.over25Percentage}%</span>
-                        </BodyCell>
-                        <BodyCell className="StatHub-col--goals">
-                          <span className="StatHub-fig">{league.averageGoals}</span>
-                        </BodyCell>
-                      </tr>
-                    ))
-                  ) : (
-                    <EmptyHubRow colSpan={4}>No league averages in this list yet.</EmptyHubRow>
-                  )}
-                </tbody>
-              </SubpageTable>
-            </section>
+            <ScoringTable
+              id="highest-scoring"
+              title="Leagues with the highest goals per match"
+              ariaLabel="Highest scoring leagues table"
+              rows={highest}
+              lineKey="over25Percentage"
+              lineLabel="Over 2.5%"
+              lineShort="O2.5%"
+              emptyText="No league averages in this list yet."
+            />
           }
           today={
-            <section className="StatHub-section" aria-labelledby="lowest-scoring">
-              <h2 id="lowest-scoring">Leagues with the lowest goals per match</h2>
-              <SubpageTable className="StatHub-table--leagues" aria-label="Lowest scoring leagues table">
-                <thead>
-                  <tr>
-                    <HeadCell align="left">League</HeadCell>
-                    <HeadCell className="SubpageCol--country">Country</HeadCell>
-                    <HeadCell className="StatHub-col--rate">
-                      <StatHubHeadLabel short="U2.5%">Under 2.5%</StatHubHeadLabel>
-                    </HeadCell>
-                    <HeadCell className="StatHub-col--goals">
-                      <StatHubHeadLabel short="Avg G">Avg goals</StatHubHeadLabel>
-                    </HeadCell>
-                  </tr>
-                </thead>
-                <tbody>
-                  {lowScoringLeagues.length ? (
-                    lowScoringLeagues.map((league, index) => (
-                      <tr key={`${league.leagueId || league.league}-${index}`}>
-                        <BodyCell align="left" className="StatHub-name">
-                          {league.league}
-                          <span className="StatHub-meta">{league.leagueCountry}</span>
-                        </BodyCell>
-                        <BodyCell className="SubpageCol--country">{league.leagueCountry}</BodyCell>
-                        <BodyCell className="StatHub-col--rate">
-                          <span className="StatHub-quietNum">{league.under25Percentage}%</span>
-                        </BodyCell>
-                        <BodyCell className="StatHub-col--goals">
-                          <span className="StatHub-fig">{league.averageGoals}</span>
-                        </BodyCell>
-                      </tr>
-                    ))
-                  ) : (
-                    <EmptyHubRow colSpan={4}>No low-scoring leagues in this list yet.</EmptyHubRow>
-                  )}
-                </tbody>
-              </SubpageTable>
-            </section>
+            <ScoringTable
+              id="lowest-scoring"
+              title="Leagues with the lowest goals per match"
+              ariaLabel="Lowest scoring leagues table"
+              rows={lowest}
+              lineKey="under25Percentage"
+              lineLabel="Under 2.5%"
+              lineShort="U2.5%"
+              emptyText="No low-scoring leagues in this list yet."
+            />
+          }
+          below={
+            over25.length || secondHalf.length ? (
+              <Fragment>
+                {over25.length ? <Over25Table rows={over25} /> : null}
+                {secondHalf.length ? <SecondHalfTable rows={secondHalf} /> : null}
+              </Fragment>
+            ) : null
           }
         />
       </SiteHeader>

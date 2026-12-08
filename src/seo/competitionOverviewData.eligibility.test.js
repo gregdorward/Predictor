@@ -14,6 +14,12 @@ describe("isComparisonEligible", () => {
     }
   });
 
+  it("includes catalog leagues from any country", () => {
+    for (const country of ["Japan", "Croatia", "Saudi Arabia", "Australia"]) {
+      expect(isComparisonEligible({ ...baseRow, country, division: 1 })).toBe(true);
+    }
+  });
+
   it("excludes tier 7 and domestic cups", () => {
     expect(isComparisonEligible({ ...baseRow, division: 7 })).toBe(false);
     expect(

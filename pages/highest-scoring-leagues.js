@@ -1,44 +1,53 @@
 import HighestScoringLeagues from "../src/components/HighestScoringLeagues";
 import JsonLd from "../src/components/JsonLd";
 import { buildHighestScoringLeaguesJsonLd } from "../src/seo/scoringLeaguesJsonLd";
-import {
-  loadHighestScoringLeagueRows,
-  loadU25Rows,
-} from "../src/seo/statPageData";
+import { fetchCompetitionOverview } from "../src/seo/serverFetch";
+import { buildScoringLeagueTables, overviewDate } from "../src/seo/leagueHubData";
 
 export default function HighestScoringLeaguesPage({
-  initialRows,
-  initialLowScoringRows,
+  highest,
+  lowest,
+  over25,
+  secondHalf,
   dataAsOf,
 }) {
+  const noIndex = highest.length + lowest.length === 0;
+
   return (
     <>
-      <JsonLd
-        data={buildHighestScoringLeaguesJsonLd({
-          highCount: initialRows?.length || 0,
-          lowCount: initialLowScoringRows?.length || 0,
-          dataAsOf,
-        })}
-      />
+      {noIndex ? null : (
+        <JsonLd
+          data={buildHighestScoringLeaguesJsonLd({
+            highCount: highest.length,
+            lowCount: lowest.length,
+            over25Count: over25.length,
+            secondHalfCount: secondHalf.length,
+            dataAsOf,
+          })}
+        />
+      )}
       <HighestScoringLeagues
-        initialRows={initialRows}
-        initialLowScoringRows={initialLowScoringRows}
+        highest={highest}
+        lowest={lowest}
+        over25={over25}
+        secondHalf={secondHalf}
         dataAsOf={dataAsOf}
+        noIndex={noIndex}
       />
     </>
   );
 }
 
 export async function getServerSideProps() {
-  const [initialRows, initialLowScoringRows] = await Promise.all([
-    loadHighestScoringLeagueRows(),
-    loadU25Rows(),
-  ]);
+  const overview = await fetchCompetitionOverview();
+  const { highest, lowest, over25, secondHalf } = buildScoringLeagueTables(overview);
   return {
     props: {
-      initialRows,
-      initialLowScoringRows,
-      dataAsOf: new Date().toISOString().slice(0, 10),
+      highest,
+      lowest,
+      over25,
+      secondHalf,
+      dataAsOf: overviewDate(overview),
     },
   };
 }

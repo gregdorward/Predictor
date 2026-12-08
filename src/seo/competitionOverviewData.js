@@ -13,8 +13,6 @@ import {
   COMPARISON_CONTINENTAL_SLUGS,
   STYLE_MAP_PRIORITY_SLUGS,
 } from "./competitionCatalog";
-import { STAT_HUB_ALLOWED_COUNTRIES } from "./statPageData";
-
 /**
  * Leagues below this are excluded outright - a handful of games says nothing
  * about a league's scoring profile. Kept low enough that the major European
@@ -122,6 +120,63 @@ function readMatchesCompleted(data) {
   return null;
 }
 
+const FIRST_HALF_GOAL_BANDS = [
+  "goals_min_0_to_15",
+  "goals_min_16_to_30",
+  "goals_min_31_to_45",
+];
+const SECOND_HALF_GOAL_BANDS = [
+  "goals_min_46_to_60",
+  "goals_min_61_to_75",
+  "goals_min_76_to_90",
+];
+
+/**
+ * The 15-minute bands carry added time in the 31-45 and 76-90 bands, so they
+ * should add up to the season goal total. A league whose bands drift further
+ * than this has a partial timing feed and gets no half split.
+ */
+const HALF_SPLIT_TOLERANCE = 0.03;
+
+function sumBands(data, keys) {
+  let total = 0;
+  for (const key of keys) {
+    const n = toNumber(data?.[key]);
+    if (n === null || n < 0) return null;
+    total += n;
+  }
+  return total;
+}
+
+function roundTo(value, decimals) {
+  const factor = 10 ** decimals;
+  return Math.round(value * factor) / factor;
+}
+
+/** Goals per match in each half, or nulls when the timing feed can't be trusted. */
+export function readHalfGoalAverages(data) {
+  const empty = { goalsFirstHalf: null, goalsSecondHalf: null };
+  if (Number(data?.goalTimingDisabled) === 1) return empty;
+
+  const played = readMatchesCompleted(data);
+  const avgGoals = toNumber(data?.seasonAVG_overall);
+  if (!(played > 0) || !(avgGoals > 0)) return empty;
+
+  const firstHalf = sumBands(data, FIRST_HALF_GOAL_BANDS);
+  const secondHalf = sumBands(data, SECOND_HALF_GOAL_BANDS);
+  if (firstHalf === null || secondHalf === null) return empty;
+
+  const expected = avgGoals * played;
+  if (Math.abs(firstHalf + secondHalf - expected) > expected * HALF_SPLIT_TOLERANCE) {
+    return empty;
+  }
+
+  return {
+    goalsFirstHalf: roundTo(firstHalf / played, 2),
+    goalsSecondHalf: roundTo(secondHalf / played, 2),
+  };
+}
+
 /** Reduce one /competition/{id} payload to a compact comparison row. */
 export function buildOverviewRow(data, catalog) {
   if (!data || !catalog?.slug) return null;
@@ -141,6 +196,7 @@ export function buildOverviewRow(data, catalog) {
     avgGoals: toRate(data.seasonAVG_overall),
     avgGoalsHome: toRate(data.seasonAVG_home),
     avgGoalsAway: toRate(data.seasonAVG_away),
+    ...readHalfGoalAverages(data),
     btts: toRate(data.seasonBTTSPercentage),
     over15: toRate(data.seasonOver15Percentage_overall),
     over25: toRate(data.seasonOver25Percentage_overall),
@@ -156,8 +212,8 @@ export function buildOverviewRow(data, catalog) {
 }
 
 /**
- * Domestic leagues up to tier 6 in allowed countries, plus named continental
- * competitions. Other cups stay out (`division: -1` without a continental slug).
+ * Every catalog league up to tier 6, plus named continental competitions.
+ * Other cups stay out (`division: -1` without a continental slug).
  */
 export function isComparisonEligible(row) {
   if (!row?.slug) return false;
@@ -168,9 +224,18 @@ export function isComparisonEligible(row) {
     return true;
   }
 
-  if (!STAT_HUB_ALLOWED_COUNTRIES.includes(row.country)) return false;
   if (!(row.division > 0 && row.division <= 6)) return false;
   return true;
+}
+
+/** Domestic leagues only, for the goals and BTTS hubs that rank leagues. */
+export function getDomesticLeagueRows(competitions) {
+  return (competitions || []).filter(
+    (row) =>
+      row?.slug &&
+      !COMPARISON_CONTINENTAL_SLUGS.has(row.slug) &&
+      row.division > 0
+  );
 }
 
 export function isLowSample(row) {

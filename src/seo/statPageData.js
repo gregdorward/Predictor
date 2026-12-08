@@ -81,10 +81,6 @@ export async function fetchOver25Payload() {
   return fetchEndpoint("over25");
 }
 
-export async function fetchUnder25Payload() {
-  return fetchEndpoint("under25");
-}
-
 let bttsPayloadCache = { at: 0, data: null, pending: null };
 const BTTS_PAYLOAD_TTL_MS = 60_000;
 
@@ -107,33 +103,6 @@ export async function fetchBttsPayload() {
       });
   }
   return bttsPayloadCache.pending;
-}
-
-export function mapHighestScoringLeagues(payload) {
-  const list = payload?.data?.top_leagues?.data;
-  if (!Array.isArray(list)) return [];
-  return list.map((league) => ({
-    league: nil(league.name),
-    leagueCountry: nil(league.country),
-    averageGoals: nil(league.seasonAVG_overall),
-    over25Percentage: nil(league.seasonOver25Percentage_overall),
-    division: nil(league.division),
-    leagueId: nil(league.id),
-    domestic_scale: nil(league.domestic_scale),
-  }));
-}
-
-export function mapLowestScoringLeagues(payload) {
-  const list = payload?.data?.top_leagues?.data;
-  if (!Array.isArray(list)) return [];
-  return list.map((league) => ({
-    league: nil(league.name),
-    leagueCountry: nil(league.country),
-    averageGoals: nil(league.seasonAVG_overall),
-    under25Percentage: nil(league.seasonUnder25Percentage_overall),
-    division: nil(league.division),
-    leagueId: nil(league.id),
-  }));
 }
 
 export function mapHighestScoringTeams(payload) {
@@ -206,29 +175,9 @@ export function mapBttsTeams(payload) {
   }));
 }
 
-export function filterLeagueRows(rows, { limit = 50 } = {}) {
-  return rows
-    .filter(
-      (league) =>
-        STAT_HUB_ALLOWED_COUNTRIES.includes(league.leagueCountry) &&
-        league.division > 0 &&
-        league.division < 5
-    )
-    .slice(0, limit);
-}
-
 export function filterTeamCountryRows(rows) {
   return rows.filter((row) =>
     STAT_HUB_ALLOWED_COUNTRIES.includes(row.teamCountry || row.country)
-  );
-}
-
-export async function loadU25Rows() {
-  const payload = await fetchUnder25Payload();
-  return jsonSafe(
-    filterLeagueRows(mapLowestScoringLeagues(payload), { limit: 50 }).sort(
-      (a, b) => Number(a.averageGoals) - Number(b.averageGoals)
-    )
   );
 }
 
@@ -236,15 +185,6 @@ export async function loadO25TeamRows() {
   const payload = await fetchOver25Payload();
   const rows = filterTeamCountryRows(mapHighestScoringTeams(payload));
   return jsonSafe(await withCoveredFixtureLinks(rows));
-}
-
-export async function loadHighestScoringLeagueRows() {
-  const payload = await fetchOver25Payload();
-  return jsonSafe(
-    filterLeagueRows(mapHighestScoringLeagues(payload), { limit: 50 }).sort(
-      (a, b) => Number(b.averageGoals) - Number(a.averageGoals)
-    )
-  );
 }
 
 export async function loadO25FixtureRows() {

@@ -70,7 +70,7 @@ describe("collapsed market hubs", () => {
     expect(STAT_PAGE_SEO.fixturesHigh.relatedLinks.map((link) => link.href)).toContain(
       "/highest-scoring-leagues/"
     );
-    expect(STAT_PAGE_SEO.highestScoringLeagues.faqItems).toHaveLength(3);
+    expect(STAT_PAGE_SEO.highestScoringLeagues.faqItems).toHaveLength(6);
   });
 
   test("lastmod is limited to dated articles", () => {

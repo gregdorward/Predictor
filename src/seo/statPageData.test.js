@@ -1,74 +1,7 @@
-import {
-  filterLeagueRows,
-  mapLowestScoringLeagues,
-  mapHighestScoringTeams,
-  mapBttsTeams,
-} from "./statPageData";
+import { mapHighestScoringTeams, mapBttsTeams } from "./statPageData";
 import { attachFixtureLinks, fixtureDateKey } from "./statHubFixtureLinks";
 
 describe("statPageData mappers", () => {
-  test("maps under25 league payload", () => {
-    const rows = mapLowestScoringLeagues({
-      data: {
-        top_leagues: {
-          data: [
-            {
-              name: "Serie A",
-              country: "Italy",
-              seasonAVG_overall: 2.1,
-              seasonUnder25Percentage_overall: 55,
-              division: 1,
-              id: 1,
-            },
-          ],
-        },
-      },
-    });
-
-    expect(rows).toEqual([
-      {
-        league: "Serie A",
-        leagueCountry: "Italy",
-        averageGoals: 2.1,
-        under25Percentage: 55,
-        division: 1,
-        leagueId: 1,
-      },
-    ]);
-  });
-
-  test("filters leagues to allowed countries and divisions", () => {
-    const filtered = filterLeagueRows([
-      {
-        league: "Premier League",
-        leagueCountry: "England",
-        averageGoals: 2.5,
-        under25Percentage: 40,
-        division: 1,
-        leagueId: 1,
-      },
-      {
-        league: "Obscure",
-        leagueCountry: "Nowhere",
-        averageGoals: 1.1,
-        under25Percentage: 80,
-        division: 1,
-        leagueId: 2,
-      },
-      {
-        league: "National",
-        leagueCountry: "England",
-        averageGoals: 2.2,
-        under25Percentage: 50,
-        division: 5,
-        leagueId: 3,
-      },
-    ]);
-
-    expect(filtered).toHaveLength(1);
-    expect(filtered[0].league).toBe("Premier League");
-  });
-
   test("maps over25 team payload", () => {
     const rows = mapHighestScoringTeams({
       data: {

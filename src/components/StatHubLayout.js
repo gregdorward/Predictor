@@ -10,6 +10,7 @@ export default function StatHubLayout({
   switchable = false,
   season,
   today,
+  below = null,
   seo,
   footer = null,
 }) {
@@ -60,6 +61,7 @@ export default function StatHubLayout({
           {today}
         </div>
       </div>
+      {below ? <div className="StatHub-below">{below}</div> : null}
       <div className="StatHub-after">
         <StatPageSeoContent {...seo} intro="" />
         <StatsInContentAd />

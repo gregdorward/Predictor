@@ -14,7 +14,11 @@ import {
   HeadCell,
   SubpageTable,
 } from "./SubpageDataTable";
-import { STAT_PAGE_SEO, buildBttsFixturesIntro } from "../seo/statPageSeoConfig";
+import {
+  STAT_PAGE_SEO,
+  buildBttsFixturesIntro,
+  formatGoalsPerMatch,
+} from "../seo/statPageSeoConfig";
 
 const ALLOWED_COUNTRIES = ["England", "Scotland", "Italy", "Spain", "Germany", "France", "USA", "Denmark", "Greece", "Turkey", "Switzerland", "Austria", "Norway", "Mexico", "Poland", "Brazil", "Argentina", "Sweden", "Netherlands", "Portugal", "Belgium"];
 
@@ -46,10 +50,55 @@ function TeamRows({ teams }) {
   ));
 }
 
+function LeagueBttsTable({ leagues }) {
+  return (
+    <section className="StatHub-section" aria-labelledby="btts-leagues">
+      <h2 id="btts-leagues">BTTS by league</h2>
+      <SubpageTable className="StatHub-table--leagues" aria-label="BTTS by league table">
+        <thead>
+          <tr>
+            <HeadCell align="left">League</HeadCell>
+            <HeadCell className="SubpageCol--country">Country</HeadCell>
+            <HeadCell className="SubpageCol--played">Played</HeadCell>
+            <HeadCell className="StatHub-col--rate">
+              <StatHubHeadLabel short="Avg G">Avg goals</StatHubHeadLabel>
+            </HeadCell>
+            <HeadCell className="StatHub-col--goals">BTTS %</HeadCell>
+          </tr>
+        </thead>
+        <tbody>
+          {leagues.map((league) => (
+            <tr key={league.slug}>
+              <BodyCell align="left" className="StatHub-name">
+                <HubFixtureLink href={`/competition/${league.slug}/`}>
+                  <span className="StatHub-linkMatch">{league.league}</span>
+                  <span className="StatHub-meta">
+                    {league.leagueCountry}
+                    {league.played != null ? ` · ${league.played} played` : ""}
+                  </span>
+                </HubFixtureLink>
+              </BodyCell>
+              <BodyCell className="SubpageCol--country">{league.leagueCountry}</BodyCell>
+              <BodyCell className="SubpageCol--played">{league.played}</BodyCell>
+              <BodyCell className="StatHub-col--rate">
+                <span className="StatHub-quietNum">{formatGoalsPerMatch(league.averageGoals)}</span>
+              </BodyCell>
+              <BodyCell className="StatHub-col--goals">
+                <span className="StatHub-fig">{league.bttsPercentage}%</span>
+              </BodyCell>
+            </tr>
+          ))}
+        </tbody>
+      </SubpageTable>
+    </section>
+  );
+}
+
 export default function BTTSFixtures({
   initialRows = null,
   initialTeamRows = null,
   initialNoTeamRows = null,
+  leagueRows = [],
 }) {
   const [games, setGames] = useState(() =>
     Array.isArray(initialRows) ? initialRows : []
@@ -116,7 +165,8 @@ export default function BTTSFixtures({
     };
   }, [initialNoTeamRows]);
 
-  const proof = buildBttsFixturesIntro(teams);
+  const leagues = Array.isArray(leagueRows) ? leagueRows : [];
+  const proof = buildBttsFixturesIntro(teams, leagues);
 
   return (
     <Fragment>
@@ -226,6 +276,7 @@ export default function BTTSFixtures({
               </SubpageTable>
             </section>
           }
+          below={leagues.length ? <LeagueBttsTable leagues={leagues} /> : null}
         />
       </SiteHeader>
     </Fragment>

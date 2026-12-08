@@ -37,9 +37,9 @@ export const PAGE_META = {
     description: DEFAULT_DESCRIPTION,
   },
   "/highest-scoring-leagues": {
-    title: "Highest & Lowest Scoring Football Leagues 2026/27",
+    title: "Highest Scoring Football Leagues 2026/27: Over 2.5 & BTTS",
     description:
-      "Highest- and lowest-scoring football leagues in 2026/27 ranked by goals per match, Over 2.5 and Under 2.5 rates for goals, BTTS and match research.",
+      "Highest- and lowest-scoring football leagues in 2026/27 ranked by goals per match and Over 2.5 rate, with Under 2.5, BTTS and second-half goals.",
   },
   "/fixtureshigh": {
     title: "Over 2.5 Goals Fixtures Today | High Scoring Match Stats",

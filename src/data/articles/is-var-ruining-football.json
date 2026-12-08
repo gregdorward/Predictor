@@ -135,10 +135,11 @@
     }
   ],
   "outro": [
-    "Full table: [Compare football leagues](/competitions/compare/). Home, draw and away by league: [Home advantage in 2026/27](/articles/home-advantage-by-league-2026-27/). How the models on the site are built: [Methodology](/methodology/)."
+    "Full table: [Compare football leagues](/competitions/compare/). Goals per match by league: [Highest and lowest scoring leagues](/highest-scoring-leagues/). Home, draw and away by league: [Home advantage in 2026/27](/articles/home-advantage-by-league-2026-27/). How the models on the site are built: [Methodology](/methodology/)."
   ],
   "relatedLinks": [
     { "label": "Compare football leagues", "href": "/competitions/compare/" },
+    { "label": "Highest and lowest scoring leagues", "href": "/highest-scoring-leagues/" },
     { "label": "Home advantage by league in 2026/27", "href": "/articles/home-advantage-by-league-2026-27/" },
     { "label": "Methodology", "href": "/methodology/" },
     { "label": "Premier League stats", "href": "/competition/premier-league/" },

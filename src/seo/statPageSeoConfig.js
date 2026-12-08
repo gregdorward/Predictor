@@ -79,7 +79,7 @@ export const STAT_PAGE_SEO = {
   bttsFixtures: {
     canonicalPath: "/bttsfixtures/",
     intro:
-      "This BTTS hub ranks teams with the strongest and weakest Both Teams To Score records, then lists today’s fixtures with scoring averages and BTTS odds. Use the team tables for season context and the fixture table for today’s shortlist.",
+      "This BTTS hub ranks leagues and the teams with the strongest and weakest Both Teams To Score records, then lists today’s fixtures with scoring averages and BTTS odds. Use the league and team tables for season context and the fixture table for today’s shortlist.",
     relatedLinks: [
       HUB_LINKS.goals,
       HUB_LINKS.leagues,
@@ -124,7 +124,7 @@ export const STAT_PAGE_SEO = {
   highestScoringLeagues: {
     canonicalPath: "/highest-scoring-leagues/",
     intro:
-      "Compare the highest-scoring and lowest-scoring football leagues in 2026/27 by goals per match. Highest scoring means the most goals per match this season. Lowest scoring means the fewest. The first table orders leagues from the most goals per match and shows the Over 2.5 rate. The second table orders them from the fewest goals per match and shows the Under 2.5 rate.",
+      "Compare the highest-scoring and lowest-scoring football leagues in 2026/27 by goals per match. Highest scoring means the most goals per match this season. Lowest scoring means the fewest. The first table orders leagues from the most goals per match and shows the Over 2.5 and BTTS rates. The second table orders them from the fewest goals per match and shows the Under 2.5 and BTTS rates.",
     relatedLinks: [
       HUB_LINKS.goals,
       { label: "Compare competitions", href: "/competitions/compare/" },
@@ -139,14 +139,29 @@ export const STAT_PAGE_SEO = {
           "Highest scoring means the most goals per match in the current season. A league with 3.2 goals per match ranks above a league with 2.4. The Over 2.5 percentage does not change that order.",
       },
       {
+        question: "Which leagues have the most Over 2.5 goals matches?",
+        answer:
+          "The Over 2.5 table ranks the ten leagues we cover with the highest share of matches that finish with three or more goals. That order can differ from goals per match, because a few very high-scoring games lift a league's average without adding to its Over 2.5 count.",
+      },
+      {
         question: "What does lowest scoring mean?",
         answer:
           "Lowest scoring means the fewest goals per match in the same season. The second table lists those leagues and the share of matches under 2.5 goals.",
       },
       {
+        question: "Which leagues are included?",
+        answer:
+          "Every domestic league we cover, down to the sixth tier, once it has at least 10 completed matches this season. Leagues whose season has finished keep their full-season figures until the new season starts. Each league appears once across the highest and lowest tables. Continental competitions such as the Champions League are on the league comparison page only.",
+      },
+      {
+        question: "How are second-half goals counted?",
+        answer:
+          "Second-half goals are every goal from the 46th minute to the final whistle, including added time, divided by the matches played. First-half added time counts towards the first half.",
+      },
+      {
         question: "When is the table date set?",
         answer:
-          "The page shows the date the tables were built. The order changes when more matches in a league are completed.",
+          "The tables are rebuilt once a day and the page shows the date of the latest build. The order changes as more matches in a league are completed.",
       },
     ],
   },
@@ -179,6 +194,12 @@ export function getCoreStatLinks(excludeHref) {
   return RELATED_CORE_STATS.filter((link) => link.href !== excludeHref);
 }
 
+export function formatGoalsPerMatch(value) {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n.toFixed(2) : null;
+}
+
 function formatHubRate(value) {
   if (value == null || Number.isNaN(Number(value))) return null;
   return `${Number(value)}%`;
@@ -190,14 +211,34 @@ function topRow(rows, field) {
     .sort((a, b) => Number(b[field]) - Number(a[field]))[0] || null;
 }
 
-export function buildBttsFixturesIntro(teamRows = []) {
+function bottomRow(rows, field) {
+  return (rows || [])
+    .filter((row) => row && row[field] != null && !Number.isNaN(Number(row[field])))
+    .sort((a, b) => Number(a[field]) - Number(b[field]))[0] || null;
+}
+
+function buildBttsLeagueSentence(leagueRows) {
+  const high = topRow(leagueRows, "bttsPercentage");
+  const low = bottomRow(leagueRows, "bttsPercentage");
+  const highRate = formatHubRate(high?.bttsPercentage);
+  if (!high?.league || !highRate) return "";
+  const lowRate = formatHubRate(low?.bttsPercentage);
+  const lowClause =
+    low?.league && lowRate && low.league !== high.league
+      ? `, and ${low.league} the lowest at ${lowRate}`
+      : "";
+  return ` Of the leagues we cover, ${high.league} have the highest BTTS rate at ${highRate}${lowClause}.`;
+}
+
+export function buildBttsFixturesIntro(teamRows = [], leagueRows = []) {
   const fallback = STAT_PAGE_SEO.bttsFixtures.intro;
+  const leagueSentence = buildBttsLeagueSentence(leagueRows);
   const leader = topRow(teamRows, "bttsPercentage");
   const rate = formatHubRate(leader?.bttsPercentage);
-  if (!leader?.name || !rate) return fallback;
+  if (!leader?.name || !rate) return `${fallback}${leagueSentence}`;
   const played =
     leader.played != null ? ` from ${leader.played} matches` : "";
-  return `${leader.name} lead the Both Teams To Score table at ${rate}${played}. The team tables rank the strongest and weakest BTTS records, and the fixture table lists today's shortlist with scoring averages and odds.`;
+  return `${leader.name} lead the Both Teams To Score table at ${rate}${played}.${leagueSentence} The tables rank the strongest and weakest BTTS records, and the fixture table lists today's shortlist with scoring averages and odds.`;
 }
 
 export function buildFixturesHighIntro(teamRows = []) {
@@ -209,13 +250,91 @@ export function buildFixturesHighIntro(teamRows = []) {
   return `${leader.team} average ${leader.averageGoals} goals a match${rateClause}. The team table ranks season scoring rates, and the fixture table lists today's Over 2.5 shortlist.`;
 }
 
+function highestLabel(rows, field, leader) {
+  const ties = (rows || []).filter(
+    (row) => row && row[field] != null && Number(row[field]) === Number(leader[field])
+  );
+  return ties.length > 1 ? "joint-highest" : "highest";
+}
+
+function joinClaims(texts) {
+  if (texts.length < 2) return texts.join("");
+  return `${texts.slice(0, -1).join(", ")} and ${texts[texts.length - 1]}`;
+}
+
+/** Takes every covered league, not one table, so it can name both ends of the list. */
 export function buildHighestScoringLeaguesIntro(leagueRows = []) {
   const fallback = STAT_PAGE_SEO.highestScoringLeagues.intro;
   const leader = topRow(leagueRows, "averageGoals");
-  if (!leader?.league || leader.averageGoals == null) return fallback;
+  const leaderGoals = formatGoalsPerMatch(leader?.averageGoals);
+  if (!leader?.league || !leaderGoals) return fallback;
+
+  const over25 = topRow(leagueRows, "over25Percentage");
+  const over25Rate = formatHubRate(over25?.over25Percentage);
+  const leadsOver25 = over25?.league === leader.league;
   const rate = formatHubRate(leader.over25Percentage);
-  const rateClause = rate ? `, with an Over 2.5 rate of ${rate}` : "";
-  return `${leader.league} are the highest-scoring league in this table at ${leader.averageGoals} goals a match${rateClause}. The second table lists the lowest-scoring leagues by goals per match.`;
+  let rateClause = "";
+  if (rate) {
+    rateClause = leadsOver25
+      ? `, and have the ${highestLabel(leagueRows, "over25Percentage", over25)} Over 2.5 rate at ${rate}`
+      : `, with an Over 2.5 rate of ${rate}`;
+  }
+  const sentences = [
+    `${leader.league} are the highest-scoring league we cover at ${leaderGoals} goals a match${rateClause}.`,
+  ];
+
+  const claims = [];
+  if (over25?.league && over25Rate && !leadsOver25) {
+    claims.push({
+      league: over25.league,
+      text: `the ${highestLabel(leagueRows, "over25Percentage", over25)} Over 2.5 rate (${over25Rate})`,
+    });
+  }
+  const btts = topRow(leagueRows, "bttsPercentage");
+  const bttsRate = formatHubRate(btts?.bttsPercentage);
+  if (btts?.league && bttsRate) {
+    claims.push({
+      league: btts.league,
+      text: `the ${highestLabel(leagueRows, "bttsPercentage", btts)} BTTS rate (${bttsRate})`,
+    });
+  }
+  const secondHalf = topRow(leagueRows, "goalsSecondHalf");
+  const secondHalfGoals = formatGoalsPerMatch(secondHalf?.goalsSecondHalf);
+  if (secondHalf?.league && secondHalfGoals) {
+    claims.push({
+      league: secondHalf.league,
+      text: `the most second-half goals (${secondHalfGoals} a match)`,
+    });
+  }
+
+  const leaderClaims = claims.filter((claim) => claim.league === leader.league);
+  if (leaderClaims.length) {
+    sentences.push(
+      `They also have ${joinClaims(leaderClaims.map((claim) => claim.text))}.`
+    );
+  }
+
+  const lowest = bottomRow(leagueRows, "averageGoals");
+  const lowestGoals = formatGoalsPerMatch(lowest?.averageGoals);
+  if (lowest?.league && lowestGoals && lowest.league !== leader.league) {
+    sentences.push(`${lowest.league} are the lowest at ${lowestGoals}.`);
+  }
+
+  const otherLeagues = [
+    ...new Set(
+      claims
+        .map((claim) => claim.league)
+        .filter((league) => league !== leader.league)
+    ),
+  ];
+  for (const league of otherLeagues) {
+    const texts = claims
+      .filter((claim) => claim.league === league)
+      .map((claim) => claim.text);
+    sentences.push(`${league} have ${joinClaims(texts)}.`);
+  }
+
+  return sentences.join(" ");
 }
 
 export function buildHomepageTodayLinks({
