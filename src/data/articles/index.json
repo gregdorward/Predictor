@@ -1,6 +1,16 @@
 {
   "articles": [
     {
+      "slug": "is-var-ruining-football",
+      "title": "Is VAR ruining football?",
+      "dek": "In 5,348 domestic matches from 01/07/26 to 22/11/26, leagues with VAR and leagues without scored the same number of goals, and matches were no more likely to turn after the 85th minute.",
+      "publishedAt": "2026-12-08",
+      "updatedAt": "2026-12-08T19:50:00.000Z",
+      "heroLabel": "Analysis",
+      "tags": ["VAR", "Leagues", "Research"],
+      "ogDescription": "Is VAR ruining football? Goals, shots on target, penalties, cards, added time and late drama in 5,348 matches across leagues with VAR and leagues without."
+    },
+    {
       "slug": "soccer-stats-hub-backtest-autumn-2026",
       "title": "Soccer Stats Hub backtest: October to late November 2026",
       "dek": "From 7th October to 22nd November 2026: 2,319 match result tips, 48.0% hit rate and +5.45% ROI, with away wins performing best.",

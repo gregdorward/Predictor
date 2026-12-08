@@ -1,0 +1,147 @@
+{
+  "slug": "is-var-ruining-football",
+  "layout": "prose",
+  "title": "Is VAR ruining football?",
+  "subtitle": "Goals, penalties and late drama in the leagues with VAR and the leagues without",
+  "dek": "In 5,348 domestic matches from 01/07/26 to 22/11/26, leagues with VAR and leagues without scored the same number of goals, and matches were no more likely to turn after the 85th minute. The gaps that do exist are small, and they vary from country to country.",
+  "publishedAt": "2026-12-08",
+  "updatedAt": "2026-12-08T19:50:00.000Z",
+  "reviewedAt": "2026-12-08",
+  "dataAsOf": "2026-11-22",
+  "authorLabel": "Greg, founder of Soccer Stats Hub",
+  "showDataCitation": true,
+  "intro": [
+    "Is the video assistant referee (VAR) ruining football? It's the debate held in pubs across continents. Too many penalties. Too many red cards. Games that drag on, then get decided in the 8th minute of added time or lose momentum as everyone waits an eternity for a check. We're not here to answer whether VAR has taken the passion out of football; this article digs into the stats to see if anything fundamental has shifted.",
+    "Between 01/07/26 and 22/11/26 we have 5,348 completed domestic matches across the competitions on Soccer Stats Hub (3,458 of those in leagues that use VAR and 1,890 in leagues that don't). Goals per match are 2.93 and 2.96 respectively. A result still changes after the 85th minute in 14.8% of the VAR matches and 13.8% of the rest. On the measures that would suggest the spectacle has been damaged the two groups are identical.",
+    "That's the broad view and the broad view is the one that's easiest to misuse. Most of the leagues without VAR are lower division leagues. The rest of this piece is about whether anything survives when you look at leagues of a similar standard and country by country. Some things do. They're smaller than the argument and they don't all point in the same direction."
+  ],
+  "sections": [
+    {
+      "id": "who-uses-var",
+      "heading": "Who uses VAR",
+      "paragraphs": [
+        "Every competition in the set goes into one of three piles. The rules in force for 2026/27 determine the split (not the results). The domestic leagues are full competitions. The European club competitions are split by round, as VAR comes in partway through the summer.",
+        "Champions League, Europa League and Conference League league phase is in the VAR group: 189 matches. Qualifying (through the 3rd round) is in the group without VAR: 342 matches. The play-off rounds (86 matches) are in neither. VAR is not applied in the same way across all competitions at that stage and a muddy round is worse than a small sample. The UEFA Nations League is out too (146 matches) as VAR is only used in League A and the feed can't distinguish between the leagues. The World Cup is out (26 matches) as in this window it's the knockout stage and it goes to extra time. Copa Libertadores is a VAR competition and it's a cup so its 26 matches are excluded from the domestic figures below."
+      ],
+      "bullets": [
+        "With VAR: Premier League, Bundesliga, La Liga, Serie A, Ligue 1, Primeira Liga, Eredivisie, Belgian Pro League, Danish Superliga, Eliteserien, Austrian Bundesliga, Swiss Super League, Greek Super League, Turkish Super Lig, Ekstraklasa, Croatian First League, Czech First League, Scottish Premiership, MLS, Liga MX, Brazil Serie A, Argentina Primera Division, Colombian Primera Division, J League, K League, Saudi Pro League, A-League.",
+        "With VAR, the second tiers are Bundesliga 2, Segunda Division, and Serie B.",
+        "No VAR: Championship, League One, League Two, National League, National League North, National League South, 3. Liga, Ligue 2, Eerste Divisie, Scottish Championship, Scottish League One, Scottish League Two, Allsvenskan, Irish Premier Division and the UEFA qualifying rounds above."
+      ]
+    },
+    {
+      "id": "the-comparison",
+      "heading": "How the comparison is set up",
+      "paragraphs": [
+        "A raw average of every VAR league against every league without it puts La Liga up against the National League. That gap is league standard, not the referee's screen. We still report the domestic average as that is the honest answer to \"across everything we cover\" and we don't rest the argument on that.",
+        "The closer cuts are these. Second tier group: Bundesliga 2, Segunda Division and Serie B (366 matches) v Championship, Ligue 2, the Eerste Divisie and the Scottish Championship (499). Seven pairs within one country or within the Nordic leagues (Sweden has no VAR, Norway and Denmark do). And as a check that the cups don't make any difference, the full set, including the European rounds we could classify, is 2.94 goals per match with VAR and 2.93 without.",
+        "Goal totals are regulation time. Any extra-time goals in two-legged ties are excluded, so a qualifying round that goes to the 120th minute doesn't appear to be a high-scoring league. A \"late\" goal is one after the 85th minute. A result change is where the winner, the draw or the loser was different at full time from what it was at the 85th minute. Added time is taken from the goal itself: a goal at 90+6 is proof the game was still going in the 6th minute of added time. It's a lower bound. A match could go on for eight minutes of added time and still not score.",
+        "A gap is deemed significant if the 95% interval around it doesn't contain zero. That interval is the range you'd typically expect to see from another sample of the same size. If zero is inside that interval then the gap is treated as noise. For counting stats (e.g. goals per match) you use an interval for event counts. For percentages you use a two-proportion interval. On a couple of the foul and penalty gaps the two different measures of spread came to different conclusions and in those cases we note that and don't treat the gap as real.",
+        "NL North and South don't record penalties and their card counts are effectively zero so they're only in for goals and time. The Scottish League One and Two have most of their offside counts missing so they're left out of the offside figures. Seven leagues without VAR log shots differently, so they're out of the total shot and xG figures (more on that under goals). A few other games have a blank in one of the stats and those games are only out on that stat.",
+        "These are not the season averages that appear on the [league comparison table](/competitions/compare/). The league comparison table is dated 08/12/26 and the summer leagues include months prior to July. The shape is the same though. The Premier League is 2.74 here and 2.75 on the table. The Eredivisie is high on both (3.85 here, 3.75 on the table). The Scottish Championship is low on both (2.38 here, 2.33 on the table). Norway's lead over Sweden is smaller over the full season (3.44 against 2.81 on the table) and it's still a massive lead. The Championship is the odd one out (2.97 here, 2.85 on the table). Another two weeks of games would move the rate by that much. We use that window as it's the one with a minute on every goal."
+      ]
+    },
+    {
+      "id": "goals",
+      "heading": "Goals and shots on target",
+      "paragraphs": [
+        "Domestic leagues with VAR have 2.93 goals per match (10,141 goals in 3,458 matches). Leagues without VAR have 2.96 goals per match (5,595 goals in 1,890 matches). The gap is between 0.12 below and 0.07 above, and it includes zero. Open-play goals (i.e., everything that isn't a penalty) are 2.71 vs 2.79. Also noise.",
+        "Shots on target are 9.29 per match to 9.04 (that one just clears the noise; it's two tenths of a shot) and don't survive the finer cuts. In the second tier it's 9.06 to 9.01. The Premier League is at 8.74 and the Championship at 8.65. xG tells the same story: 3.01 to 3.04 in the second tier, 3.04 to 2.99 in the PL and Championship, and 3.07 to 3.02 domestically once the leagues with patchy shot logging are left out.",
+        "Total shots need a health warning. In the 3. Liga, the three National Leagues, and the three Scottish divisions below the Premiership, between 43% and 48% of recorded shots are on target, compared with about a third everywhere else. That isn't sharper shooting. It looks like fewer off-target and blocked shots are being logged, and xG is built from the same shot data. For those seven leagues, all without VAR, we only use shots on target. Once they're out, total shots are 27.6 per match with VAR and 27.3 without, which is noise, and 27.7 v 27.5 in the second tier. The chances are still there.",
+        "The second tier is the cut the other way on goals, and that one is definitely worth taking seriously as the leagues are genuine peers. The VAR second-tier score is 2.73 per match; the others are 2.98, and that gap is significant. It's a finishing gap. Shots on target and xG are level, as above, and the VAR side have scored 0.28 goals per match below their xG, while the other side have scored 0.05 above (the Scottish Championship is left out of that xG figure). Put another way, 30% of the VAR side's shots on target go in, against 33% for the others. Bundesliga 2 against the 3. Liga is the clearest example: 10.15 shots on target a match against 10.31, but 3.00 goals against 3.38. VAR haven't taken the chances away. Bundesliga 2 have just missed more of them, and the 3. Liga have taken more of theirs.",
+        "The PL v Championship is the pair that people actually argue about, and on goals it's all noise (2.74 v 2.97, same shots, same xG). Norway (which has VAR) is the highest-scoring of the three Nordic leagues at 3.57; Denmark (which has VAR) is second at 3.02 (again, all noise against Sweden), and Sweden is at 2.64. If VAR were suppressing goals, Norway wouldn't be the league at the top of that list. The [league comparison table](/competitions/compare/) is there if you want all the competitions rather than just the two piles."
+      ],
+      "table": {
+        "caption": "Domestic leagues and the second-tier group, 01/07/26 to 22/11/26. Added-time goal is the share of matches with a goal at 90+ something. Result changed is the share of matches whose winner, draw or loser was different after the 85th minute. Penalty goals in the domestic row without VAR are from 1,497 matches: National League North and South do not record them.",
+        "headers": ["Cut", "Matches", "Goals", "On target", "Penalty goals", "Added-time goal", "Result changed after 85"],
+        "rows": [
+          ["Domestic, VAR", "3,458", "2.93", "9.29", "0.22", "18.3%", "14.8%"],
+          ["Domestic, no VAR", "1,890", "2.96", "9.04", "0.18", "16.3%", "13.8%"],
+          ["Second tier, VAR", "366", "2.73", "9.06", "0.17", "13.7%", "14.5%"],
+          ["Second tier, no VAR", "499", "2.98", "9.01", "0.17", "15.2%", "13.4%"]
+        ]
+      }
+    },
+    {
+      "id": "penalties-and-cards",
+      "heading": "Penalties and cards",
+      "paragraphs": [
+        "This is the charge with a mechanism behind it. The screen looks at the box so VAR leagues should see more penalties. They do domestically, albeit by a small margin. Penalty goals are at 0.22 per match in the VAR leagues compared to 0.18 in the 1,497 matches without VAR which actually record them. That's 7.6% of goals versus 5.9% and it's a clear signal above the noise. In terms of sheer number it's about one extra penalty goal every 21 matches. Spread across a 380 match season that would be approximately 18 extra penalty goals in the whole division.",
+        "The premium is non-existent where the argument is at its strongest. PL have 17 penalties in 102 games (0.17 per match). Championship have 29 in 178 (0.16). Bundesliga 2 is 0.22 against 0.21 in the 3. Liga. Eredivisie is 0.21 against 0.21 in the Eerste Divisie. Denmark is 0.14 against Sweden's 0.12. The second tier as a whole is 0.17 against 0.17 (63 in 366, 83 in 496). The wide premium is therefore an average of \"nothing\" in the vast majority of the close calls.",
+        "Two comparisons cut through the noise. Ligue 1 has 31 penalty goals in 93 matches (0.33 per match) and 11.4% of its goals are penalties. Ligue 2 has 11 in 104 (0.11 per match) and 4.0% of its goals are penalties. Fouls are the other way around. Ligue 2 has more of them (30.3 per match compared to 24.9). Norway has 30 penalty goals in 122 matches (0.25 per match) compared to Sweden's 17 in 143 (0.12 per match) and those two leagues have the same number of fouls (23.9 vs 24.4). Norway is also generating more in open play so the penalty gap is on top of a higher scoring league rather than in place of it. We can't see the penalties that were missed or overturned. The feed only records penalty goals and the missed column is blank. A screen that both gives and takes away would appear here as the net.",
+        "Cards need the same caution, with fouls at 24.1 in a match as opposed to 24.0 domestically. Yellows are 3.93 to 3.76 (a very small difference which clears the noise). Reds are 0.20 to 0.15 and a match has a red card 18.0% of the time with VAR as opposed to 13.1% without. Five matches in every hundred. That's the profile you'd expect if the reviews were confirming the reds, or upgrading the denial of a goalscoring opportunity, without anyone fouling any more often.",
+        "The pairs then go to work pulling it apart. England, the Netherlands and Scotland are all level on reds. Bundesliga 2 has fewer reds than the 3. Liga (0.18 vs 0.21, noise) and fewer yellows (4.11 vs 4.70), which clears the noise, and in Germany the gap points away from VAR. Ligue 2 has more reds than Ligue 1. The second tier yellow gap (4.66 vs 3.54) is again predominantly the Segunda Division (5.5 yellows per match) and that's 153 of the 366 VAR matches in that division. Norway is the pair that looks like a review effect (18% of Eliteserien matches have a red card vs 6% of Allsvenskan matches, no extra fouls). Denmark vs Sweden is 12% vs 6% and that one is noise. There is a small red card premium in the wide average, some countries have it, some don't. Yellows follow the league."
+      ],
+      "table": {
+        "caption": "Within-country pairs, and Sweden against both Norway and Denmark. Rates are per match. A gap is only treated as real in the text when its 95% interval excludes zero. Scotland's penalty rate without VAR is from 68 matches.",
+        "headers": ["League", "VAR", "Matches", "Goals", "Penalty goals", "90+ goal", "Result changed after 85"],
+        "rows": [
+          ["Premier League", "Yes", "102", "2.74", "0.17", "18%", "13%"],
+          ["Championship", "No", "178", "2.97", "0.16", "16%", "16%"],
+          ["Bundesliga 2", "Yes", "101", "3.00", "0.22", "14%", "14%"],
+          ["3. Liga", "No", "127", "3.38", "0.21", "19%", "13%"],
+          ["Eredivisie", "Yes", "111", "3.85", "0.21", "25%", "12%"],
+          ["Eerste Divisie", "No", "146", "3.53", "0.21", "19%", "11%"],
+          ["Scottish Premiership", "Yes", "73", "2.97", "0.32", "15%", "16%"],
+          ["Scottish Championship", "No", "71", "2.38", "0.19", "6%", "7%"],
+          ["Ligue 1", "Yes", "93", "2.91", "0.33", "15%", "8%"],
+          ["Ligue 2", "No", "104", "2.66", "0.11", "15%", "17%"],
+          ["Eliteserien", "Yes", "122", "3.57", "0.25", "29%", "15%"],
+          ["Danish Superliga", "Yes", "87", "3.02", "0.14", "13%", "10%"],
+          ["Allsvenskan", "No", "143", "2.64", "0.12", "11%", "13%"]
+        ]
+      }
+    },
+    {
+      "id": "added-time",
+      "heading": "Added time and late drama",
+      "paragraphs": [
+        "The late drama element has two parts which are so easily confused. The first is that reviews take up time and time lost is added on. So VAR matches should still be going later. The second is that if they are still going later then more matches should be won or levelled in those minutes. Since 2023 all referees in all competitions have been instructed to add on the time that was actually lost. A VAR match should therefore run longer on top of that rule as a review is in effect extra time lost. It shouldn't be the only reason that added time exists.",
+        "The minutes before the board are a useful control. 76 to 90: the domestic VAR leagues score 0.49 per match, the others 0.52. That's noise, and if anything the non-VAR leagues are the busier of the two. The extra is in the added time itself. First half added time is a touch higher too (0.09 v 0.08), and that is just about above the line. That would be the effect of a screen that delayed both halves. A culture of time-wasting only at the end of the match would not.",
+        "Second half added time, domestically: a goal at 90+ something in 18.3% of the VAR games and 16.3% of the rest. The interval includes zero. The proportion of all goals that come in that added time is 6.7% v 5.8% (that just about clears the line). The clearest signal is how late. A goal at 90+6 or later occurs in 4.5% of the VAR games and 2.8% of the others (that clears the noise). Of the added time goals themselves, 24% come at 90+6 or later with VAR and 17% without. The average added time goal is at 90+4.0 with VAR and 90+3.6 without (we didn't put an interval on that average). The test is how late it is and that holds in the wider sample.",
+        "The second tier is pretty much spot on. Added time goals are 0.15 per match on both sides, in 13.7% of VAR games and 15.2% of non-VAR games. England, Germany and France are all pretty much noise on that measure. The Netherlands lean towards the Eredivisie (a 90+ goal in 25% of matches versus 19%) and the interval includes zero. Norway fits the stereotype (90+ goals in 29% of Eliteserien games, 39 such goals) versus 11% in Sweden and 17 goals. The proportion of Norway's goals scored in added time is 8.9% compared to 4.5%, so it's not just that Norway score more and therefore more in added time. Denmark, with the same technology, is at 13% of matches and 4.2% of goals, same as Sweden. The Nordic added time gap is a Norwegian season, not a VAR season.",
+        "Now that's the bit which would actually kill the evening. Domestically the outcome changes after the 85th minute in 14.8% of VAR matches and 13.8% of those without VAR. Points moved (counting both clubs) are 0.46 per match with VAR and 0.43 without. Both are noise. Around one in seven matches still turn either way with the screen and without. Around half of the goals scored in added time change the result: 49% with VAR, 48% without. Only around a quarter of those added time goals come in a match that was level at the 85th minute (27% with VAR, 25% without). Added time goals are of course often significant and they are the same sort of significant in both cases. There simply aren't enough of them and they aren't a more dramatic type of goal to have any impact on the proportion of matches that change hands.",
+        "The only instance where the late drama actually clears the noise is the other way around. The result changes after 85 in 7 of the 93 Ligue 1 games (7.5%), and in 18 of the 104 Ligue 2 games (17.3%). Points swung are 0.23 to 0.52. One of the 17 added time goals in Ligue 1 came in a game that was level at 85. Nine of the 16 in Ligue 2 did. Those are small numbers and the intervals still don't include zero. Ligue 2, with no VAR, is the league that is still alive at the end. Norway's pile of added time goals has a much lower propensity to change the result than Sweden's (31% versus 65%) which is why Norway can have so many more 90+ minute goals and the same amount of late drama. More added time and more drama are two different propositions. The first has some support in the wide sample (a shift towards the 6th added minute and beyond). The second has no support at all."
+      ]
+    },
+    {
+      "id": "home-advantage",
+      "heading": "Home advantage",
+      "paragraphs": [
+        "One theory is that the screen is simply stripping out the soft decisions that would have gone to the home side, so home wins should fall where VAR is watching. Domestically we have 43.8% home wins with VAR and 44.4% without. Draws are 25.0% and 23.5% respectively. Away wins are 31.2% and 32.0%. All noise.",
+        "The Eredivisie is the league that looks like the theory. Home wins are 32% there and 48% in the Eerste Divisie (the gap is clear). Away wins are 41% to 34%. It's also one pair in a season that was already looking very odd on that front in October. The Danish Superliga is the other way around: away wins are 25% to 38% in Sweden (again the gap is clear). England, France, Germany and Scotland are all pretty much noise. A screen that was breaking home advantage would not be breaking it in the Netherlands and would be reinforcing it in Denmark. The league by league picture is [home advantage by league in 2026/27](/articles/home-advantage-by-league-2026-27/)."
+      ]
+    },
+    {
+      "id": "cause-and-effect",
+      "heading": "What can actually be blamed on VAR",
+      "paragraphs": [
+        "It's not a before and after. These nations have had VAR in place for years. What we have is a single stretch of 2026, and a comparison between leagues that have VAR and those that don't. League style, referee culture and player standards sit on top of that. A difference that appears in the wide average and then disappears in the close pairs is a candidate, not a cause. A difference that appears in one country and then reverses in the next is the league.",
+        "Penalties are the best fit. The mechanism is quite specific, the sample is wide and it moves in the direction predicted. The magnitude is small: one extra penalty goal per 21 domestic matches. The close pairs then go on to say the premium is not general. It is completely absent in England, Germany, the Netherlands, Denmark and the second tier group. It is substantial in France where the second tier commit more fouls and still concede far fewer penalties. It is there in Norway too, within a season that is also higher in open play. A technology that had changed the penalty would be apparent in the Premier League vs the Championship. It isn't, on 102 and 178 matches.",
+        "Added time is next. The predicted fingerprint is narrow: not more goals from the 76th minute, but goals later in added time, and in both halves, because a first-half review extends the first half. The wide sample fits that better than it fits \"teams just attack more late\". The 76th to the 90th is flat. The sixth added minute and beyond is more common. The second tier, which is the fairest multi-league cut we have, shows none of the extra added-time goals. So the fingerprint is real in the average and absent among peers. That is what a small effect looks like when the peer sample is a few hundred matches, and it is also what a leftover mix of leagues looks like. We cannot time the whistle. We can only time the goals. A match with a long added-time spell and no goal is invisible here, which means the 4.5% against 2.8% at 90+6 is a floor on how often the match was still going, not a measure of it.",
+        "Late drama was the outcome that should have happened, but it didn't. A quarter of the added-time goals come in matches which were level at 85 in both piles. Half of the added time goals change who gets the points in both piles. The added-time goals that do occur aren't any more dramatic a form of goal. The added time is, in fact, just compensation for a match that has already had its goals, its subs, and its waste of time. You can play those added minutes and still only turn one match in seven, which is what both groups do.",
+        "Red cards are a weaker candidate in the same family as penalties. Fouls are level, and reds are more common across the wide VAR set, the pattern a review of violent conduct or of denying a goal would leave. Norway is the only pair that agrees. Yellow cards are a league habit. The Segunda books them, and the 3. Liga sees more than the Bundesliga 2. Offsides are slightly lower with VAR in the domestic set, 3.4 a match against 3.8, and the pairs that show it are France and Scotland, the same pairs with the widest gap in how physical the game is. The link is far from clear.",
+        "Home advantage was a fair theory and the domestic numbers do not show it. The Dutch anomaly is genuine and unreplicated. What would have counted as the game being ruined is a loss of goals, a loss of shots on target, or a loss of matches still in it at the end. Shots on target are level when you compare the leagues. Goals are level in the wide set, and where the second tier scores fewer, the xG indicates the chances were there. The matches turn after 85 at the same rate. The Scottish Premiership against the Scottish Championship is 9.8 shots on target a match to 7.7, a gap that clears the noise. That's a different standard of football, and the goal gap that comes with it is the standard, not the screen."
+      ]
+    },
+    {
+      "id": "verdict",
+      "heading": "The verdict",
+      "paragraphs": [
+        "The spectacle holds up on the metrics that would suggest it had been compromised. Through 22/11/26 the leagues with VAR have as many goals as the leagues without, as many shots on target when you compare like with like and turn a match after the 85th minute just as often. One in seven matches either way.",
+        "VAR leaves its mark and it's a very small mark. A bit more penalty goals in the wide average (around one every 21 matches), absent in England and present in France. A bit more red cards again, with the number of fouls remaining the same and the geographical distribution still as patchy as ever. A bit more added time goals, a bit more of them coming in the sixth minute and beyond, without any increase in the number of late winners or late equalisers. In the country where the row is at its most vociferous the Premier League and Championship are exactly the same on goals, penalties and late twists.",
+        "The countries that look different look different in a way that doesn't carry over the border. Norway is a far more explosive league than Sweden this season, both in open play and in added time. Ligue 1 awards penalties that Ligue 2 doesn't, and Ligue 2 stays in at the end in a way that Ligue 1 doesn't. That's what you see when the league is more important than the screen. Anyone who wants the actual underlying table for every competition, rather than just the two piles, can find it on the [league comparison](/competitions/compare/)."
+      ]
+    }
+  ],
+  "outro": [
+    "Full table: [Compare football leagues](/competitions/compare/). Home, draw and away by league: [Home advantage in 2026/27](/articles/home-advantage-by-league-2026-27/). How the models on the site are built: [Methodology](/methodology/)."
+  ],
+  "relatedLinks": [
+    { "label": "Compare football leagues", "href": "/competitions/compare/" },
+    { "label": "Home advantage by league in 2026/27", "href": "/articles/home-advantage-by-league-2026-27/" },
+    { "label": "Methodology", "href": "/methodology/" },
+    { "label": "Premier League stats", "href": "/competition/premier-league/" },
+    { "label": "Championship stats", "href": "/competition/championship/" }
+  ]
+}

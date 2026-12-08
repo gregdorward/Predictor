@@ -8,8 +8,10 @@ import soccerStatsHubBacktestResults from "./soccer-stats-hub-backtest-results.j
 import soccerStatsHubBacktestAutumn2026 from "./soccer-stats-hub-backtest-autumn-2026.json";
 import homeAdvantageByLeague from "./home-advantage-by-league-2026-27.json";
 import canOneFactorPredict from "./can-one-factor-predict-a-football-match.json";
+import isVarRuiningFootball from "./is-var-ruining-football.json";
 
 const ARTICLE_BY_SLUG = {
+  [isVarRuiningFootball.slug]: isVarRuiningFootball,
   [canOneFactorPredict.slug]: canOneFactorPredict,
   [homeAdvantageByLeague.slug]: homeAdvantageByLeague,
   [soccerStatsHubBacktestResults.slug]: soccerStatsHubBacktestResults,
