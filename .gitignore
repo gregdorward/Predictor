@@ -34,6 +34,11 @@ next-env.d.ts
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+firebase-debug*.log
+
+# private SEO planning
+/seo-plan-*/
+/docs/SEO_*.md
 
 .eslintcache
 
