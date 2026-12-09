@@ -9,8 +9,10 @@ import soccerStatsHubBacktestAutumn2026 from "./soccer-stats-hub-backtest-autumn
 import homeAdvantageByLeague from "./home-advantage-by-league-2026-27.json";
 import canOneFactorPredict from "./can-one-factor-predict-a-football-match.json";
 import isVarRuiningFootball from "./is-var-ruining-football.json";
+import doesTheNewManagerBounceExist from "./does-the-new-manager-bounce-exist.json";
 
 const ARTICLE_BY_SLUG = {
+  [doesTheNewManagerBounceExist.slug]: doesTheNewManagerBounceExist,
   [isVarRuiningFootball.slug]: isVarRuiningFootball,
   [canOneFactorPredict.slug]: canOneFactorPredict,
   [homeAdvantageByLeague.slug]: homeAdvantageByLeague,

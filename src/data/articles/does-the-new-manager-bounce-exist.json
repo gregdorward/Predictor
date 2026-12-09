@@ -1,0 +1,114 @@
+{
+  "slug": "does-the-new-manager-bounce-exist",
+  "layout": "prose",
+  "title": "Does the new manager bounce exist?",
+  "subtitle": "Points per game before and after a managerial change in 2026/27",
+  "dek": "In 122 managerial changes with at least three league games either side, points per game went up from 0.78 to 1.27. Almost all of that increase is in the teams who were already at a point a game.",
+  "publishedAt": "2026-12-09",
+  "updatedAt": "2026-12-09T20:45:00.000Z",
+  "reviewedAt": "2026-12-09",
+  "dataAsOf": "2026-12-09",
+  "authorLabel": "Greg, founder of Soccer Stats Hub",
+  "showDataCitation": true,
+  "intro": [
+    "A new manager is meant to bring a bounce. The theory is that a sacking improves the atmosphere, the players respond, and the results over the next few games are better than the ones that got the previous manager the sack. This piece looks at that theory in the domestic leagues as covered by Soccer Stats Hub from 03/07/26 to 09/12/26.",
+    "There are 143 clubs with a manager change in that window (153 if you remove the short caretaker spells and the coach IDs that flip back again). The points figures are based on the 122 of those that had at least 3 league games before and 3 after the change. Of those 122, the average was 0.78 points per game in the 5 games prior to the change and 1.27 in the 5 games after. That's an increase of 0.49 points per game.",
+    "The rise is not even. The 76 changes that came after a run under a point a game went from 0.42 to 1.19. The other 46 (i.e. those not in that run) went from 1.36 to 1.40. Chance quality didn't move at all. A new coach is linked to better results when the results were already poor and virtually nothing when they were not."
+  ],
+  "sections": [
+    {
+      "id": "what-the-bounce-claims",
+      "heading": "What people mean by the bounce",
+      "paragraphs": [
+        "The standard story is the honeymoon. You get a response for a few games and then the table catches up with the squad. Occasionally the claim is even stronger: any appointment at all, even one that's got a coach who was doing pretty well, will lift the team.",
+        "This is not the same as the 'new manager' flag in our predictions. On the site a coach with less than 6 games for that club gets a very brief spike in the scoring rate and the model will give that a 20% uplift while the flag is on. That flag can be a summer appointment with no sacking in the middle of the season behind it. The test we're looking at here is much more limited. A change only counts if the coach ID in the league fixture list actually changes during the season that we have data for."
+      ]
+    },
+    {
+      "id": "counting-rules",
+      "heading": "What we counted",
+      "paragraphs": [
+        "The set is 6,164 completed domestic league matches from 03/07/26 to 09/12/26 (cups are excluded, including the Copa Libertadores). For each club in each league we go through the fixtures in date order and read the coach ID on that club's side of the match.",
+        "A raw change is any fixture where that ID is different from the previous league game. There are 168 raw changes and 147 clubs have at least one. Two rules then clean up the list. If the ID goes from one coach to another and back to the first again, the middle spell is treated as a temporary absence rather than two sackings and is therefore removed. That removes 4. If a new ID is in place for less than 14 days and then another coach takes over, the short spell is a caretaker spell and the change that counts is from the coach prior to the caretaker to the coach after. That collapses 7. What's left is 153 changes at 143 clubs.",
+        "A side with no coach ID is excluded from that club's list (13.7% of team slots). The first game in any club's list is never a change as there is no previous ID to compare it to. A summer appointment only appears in the list if the coach then changes again within the window. The only Premier League changes are Manchester United and Crystal Palace. Both of these have four league games under the new coach so both are in the points comparison. United go from 0.60 to 0.75. Palace go from 0.60 to 0.25.",
+        "The points comparison uses up to five games prior to the change and five games after, and a change only remains if there are at least three games on each side. Of the 153, 31 don't meet that criteria. 24 have fewer than three games under the new coach (mostly the more recent appointments), 7 have fewer than three games under the old coach in this set of games. That leaves 122 changes. Points are 3 for a win, 1 for a draw and 0 for a loss from the club's perspective. Goals and xg are the same 122."
+      ]
+    },
+    {
+      "id": "headline",
+      "heading": "The headline number",
+      "paragraphs": [
+        "Of the 122 changes, PPG goes from 0.78 to 1.27. Goals for goes from 1.08 to 1.32 and goals against from 1.92 to 1.50. Xg is the same (1.44 before and 1.43 after). The results do move. The chance quality doesn't, which may suggest a confidence boost in front of goal.",
+        "A three game window on the same 122 changes is 0.73 before and 1.24 after (an increase of 0.51). It's the same shape as the five game window so it's not a one off.",
+        "As a check we cut 122 clubs that didn't change coach at a comparable point in their season. Their points per game go down by 0.08. A random point in an unchanged season doesn't produce a bounce. That check is of course not the same as selecting only clubs that were already in the process of losing which is the next cut."
+      ],
+      "table": {
+        "caption": "Five league games before the change and five after, 03/07/26 to 09/12/26. A change is included when at least three games exist on each side. Points per game are the club's own results. The change column is the difference of the rounded columns.",
+        "headers": ["Group", "Changes", "Points before", "Points after", "Change"],
+        "rows": [
+          ["All with a usable window", "122", "0.78", "1.27", "+0.49"],
+          ["Under 1.00 point a game before", "76", "0.42", "1.19", "+0.77"],
+          ["1.00 or more before", "46", "1.36", "1.40", "+0.04"]
+        ]
+      }
+    },
+    {
+      "id": "bad-form",
+      "heading": "Sacked when the results were bad",
+      "paragraphs": [
+        "Of the 122, 76 were under a point a game in the games prior to the change. They go from 0.42 to 1.19 (an increase of 0.77). Goals against drop from 2.18 to 1.58. Expected goals fall from 1.38 to 1.34 so the cleaner scoreline is not the result of an increase in chances.",
+        "The other 46 go from 1.36 to 1.40 (0.04 points per game). If the bounce was a property of the new coach then that group should also move. It doesn't. The average rise in the full set is the bad form group carrying it.",
+        "Some of that climb is absolutely to be expected after a very poor run. You'd expect results that bad to improve even if nothing structural at all had changed. The flat group and the flat expected goals are why you absolutely shouldn't read 0.49 as evidence that the appointment itself was the cause of the points."
+      ]
+    },
+    {
+      "id": "tiers",
+      "heading": "Where the sample sits",
+      "paragraphs": [
+        "The vast majority of the 122 are outside the 'big five'. 71 are in other top flights, 24 in a second tier, 11 in a lower tier and 16 in the Premier League, La Liga, Serie A, the Bundesliga or Ligue 1. The big five row starts at a very low base of 0.47 points per game and finishes at 1.09. With 16 changes that row still describes clubs already in trouble rather than a league law.",
+        "The second tier goes from 0.91 to 1.33. The other top flights go from 0.77 to 1.23. The lower tier is from 0.98 to 1.65. It's the same direction. The magnitude of the rise is in keeping with how bad the previous window was."
+      ],
+      "table": {
+        "caption": "The same 122 changes, split by the level of the league. Big five is the Premier League, La Liga, Serie A, the Bundesliga and Ligue 1.",
+        "headers": ["League group", "Changes", "Points before", "Points after", "Change"],
+        "rows": [
+          ["Big five", "16", "0.47", "1.09", "+0.62"],
+          ["Other top flights", "71", "0.77", "1.23", "+0.46"],
+          ["Second tier", "24", "0.91", "1.33", "+0.42"],
+          ["Lower tiers", "11", "0.98", "1.65", "+0.67"]
+        ]
+      }
+    },
+    {
+      "id": "home-away",
+      "heading": "Home, away, and how long it lasts",
+      "paragraphs": [
+        "In the 5 games after the change, the home games average 1.43 and the away games 1.11. That's the normal home advantage, not a spike which only appears in the new coach's crowd. Home and away rates by league are on the [home advantage piece](/articles/home-advantage-by-league-2026-27/).",
+        "The lift doesn't collapse after the first few games in the clubs that have played enough for us to look at. Games 1 to 3 under the new coach average 1.23 (129 changes with at least three games after, whether or not there were three before). Games 4 to 6 average 1.38 (77 changes). Games 7 to 10 average 1.34 (22 changes). 22 is still a small number. It's quite enough to say the points don't snap back to the old rate in ten games, and not quite enough to say they never do."
+      ]
+    },
+    {
+      "id": "on-the-site",
+      "heading": "What we do on the site",
+      "paragraphs": [
+        "The prediction model doesn't look for a mid season coach ID change. It looks at how many games the current coach has had at that club. If it's under six it applies the 20% points uplift as described above and then that flag goes away. The results here don't support the view that you apply that uplift to every new appointment. They support a much more limited view: a club coming off a bad run will tend to do better under the next coach and a club that wasn't on a bad run will not.",
+        "How the model is built is on the [methodology](/methodology/) page. League averages for the same competitions are on the [comparison table](/competitions/compare/)."
+      ]
+    },
+    {
+      "id": "limits",
+      "heading": "What this does not show",
+      "paragraphs": [
+        "One coach ID can be a caretaker we failed to catch if the next appointment didn't occur by 09/12/26. A spell of 14 days or more is deemed a real change even if the club refer to it as interim. Four 'flip-backs' were removed and so too were longer spells where you returned to the same coach, regardless of whether the middle coach was in fact a genuine appointment.",
+        "The PL sample is still two changes. United go from 0.60 to 0.75 and Palace from 0.60 to 0.25 with four league games under the new manager in each instance. The big five points row is 16 changes who were already scoring 0.47 a game. Missing coach IDs account for 13.7% of team slots so some actual changes don't appear on the list at all. None of this is a controlled experiment. The next manager isn't being picked at random.",
+        "The figures will move as more matches are played. The date on this piece is the end of the match set (09/12/26)."
+      ]
+    }
+  ],
+  "relatedLinks": [
+    { "label": "Compare football leagues", "href": "/competitions/compare/" },
+    { "label": "Home advantage by league in 2026/27", "href": "/articles/home-advantage-by-league-2026-27/" },
+    { "label": "Methodology", "href": "/methodology/" },
+    { "label": "Premier League stats", "href": "/competition/premier-league/" }
+  ]
+}

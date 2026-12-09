@@ -1,6 +1,16 @@
 {
   "articles": [
     {
+      "slug": "does-the-new-manager-bounce-exist",
+      "title": "Does the new manager bounce exist?",
+      "dek": "In 122 managerial changes with at least three league games either side, points per game went up from 0.78 to 1.27. Almost all of that increase is in the teams who were already at a point a game.",
+      "publishedAt": "2026-12-09",
+      "updatedAt": "2026-12-09T20:45:00.000Z",
+      "heroLabel": "Analysis",
+      "tags": ["Managers", "Leagues", "Research"],
+      "ogDescription": "Does the new manager bounce exist? Points per game before and after 122 managerial changes in 2026/27, from 0.78 to 1.27, mostly after a poor run."
+    },
+    {
       "slug": "is-var-ruining-football",
       "title": "Is VAR ruining football?",
       "dek": "In 5,348 domestic matches from 01/07/26 to 22/11/26, leagues with VAR and leagues without scored the same number of goals, and matches were no more likely to turn after the 85th minute.",
