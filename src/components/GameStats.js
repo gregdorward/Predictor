@@ -119,8 +119,10 @@ import {
   getTrueFormColor,
   leaguePositionOrDash,
   resolveRoundId,
+  resolveSofaScoreId,
   roundedStrengthChange,
 } from "../logic/allStatsProps";
+import { resolveSofaScoreFixtureTeams } from "../utils/resolveSofaScoreFixtureTeams";
 import {
   mapFutureFixtureEvents,
   selectUpcomingFixtures,
@@ -1448,13 +1450,25 @@ function GameStats({
     return mappedStreaks;
   }
 
-  // Prefer FootyStats→SofaScore current season ids (rounds table alone can lag).
+  // Prefer FootyStats→SofaScore map (same as fixture page / fetchFixtureSeasonStats).
+  const sofaTournamentId = useMemo(() => {
+    const leagueID = game.leagueID ?? game.competition_id;
+    return resolveSofaScoreId(leagueID) ?? game.sofaScoreId ?? null;
+  }, [game.leagueID, game.competition_id, game.sofaScoreId]);
+
   const derivedRoundId = useMemo(() => {
-    const fromMap = resolveRoundId(game.sofaScoreId);
-    if (fromMap) return fromMap;
-    console.warn(`No matching season found for sofaScoreId: ${game.sofaScoreId}`);
+    const leagueID = game.leagueID ?? game.competition_id;
+    const fromLeague = leagueID != null ? resolveRoundId(leagueID) : null;
+    if (fromLeague) return fromLeague;
+    if (sofaTournamentId != null) {
+      const fromTournament = resolveRoundId(sofaTournamentId);
+      if (fromTournament) return fromTournament;
+    }
+    console.warn(
+      `No matching SofaScore season for league ${leagueID} (tournament ${sofaTournamentId})`
+    );
     return null;
-  }, [game.sofaScoreId]);
+  }, [game.leagueID, game.competition_id, sofaTournamentId]);
 
   useEffect(() => {
     futureFixturesFetchedRef.current = false;
@@ -1477,6 +1491,8 @@ function GameStats({
     setFutureFixturesAway([]);
     setLoadingFutureFixtures(false);
     setStreakData(null);
+    setHomeTeamStats(null);
+    setAwayTeamStats(null);
     setHomeTeamPlayerStats(null);
     setAwayTeamPlayerStats(null);
     setHomeManager(null);
@@ -2231,6 +2247,14 @@ function GameStats({
             await findGameByPartialMatch(arrayOfGames, mappedAway, "awayTeam");
         }
 
+        // arrayOfGames fills asynchronously on date load — fetch scheduled events when IDs are missing.
+        if (!matchingGameInfo?.homeId || !matchingGameInfo?.awayId) {
+          const resolvedFixture = await resolveSofaScoreFixtureTeams(game);
+          if (resolvedFixture) {
+            matchingGameInfo = resolvedFixture;
+          }
+        }
+
         console.log(
           `Matching game found: ${matchingGameInfo ? matchingGameInfo.id : "None"}`
         );
@@ -2383,15 +2407,18 @@ function GameStats({
         }
 
         if (
+          sofaTournamentId &&
           derivedRoundId &&
           matchingGameInfo?.homeId &&
           matchingGameInfo?.awayId
         ) {
-          console.log(`Derived round ID for league ${game.sofaScoreId}: ${derivedRoundId}`);
+          console.log(
+            `Derived round ID for tournament ${sofaTournamentId}: ${derivedRoundId}`
+          );
           let leagueTeamRankings = leagueTopTeams || stats;
-          if (!leagueTeamRankings?.topTeams) {
+          if (!leagueTeamRankings?.topTeams && sofaTournamentId) {
             leagueTeamRankings = await fetchLeagueTeamMetricRankings(
-              game.sofaScoreId,
+              sofaTournamentId,
               derivedRoundId
             );
             if (leagueTeamRankings) {
@@ -2402,7 +2429,7 @@ function GameStats({
           try {
             const homeTeamStatsResponse = await fetch(
               apiGetUrl(
-                `teamStats/${matchingGameInfo.homeId}/${game.sofaScoreId}/${derivedRoundId}`
+                `teamStats/${matchingGameInfo.homeId}/${sofaTournamentId}/${derivedRoundId}`
               )
             );
             const homeTeam = await homeTeamStatsResponse.json();
@@ -2417,7 +2444,7 @@ function GameStats({
 
             const awayTeamStatsResponse = await fetch(
               apiGetUrl(
-                `teamStats/${matchingGameInfo.awayId}/${game.sofaScoreId}/${derivedRoundId}`
+                `teamStats/${matchingGameInfo.awayId}/${sofaTournamentId}/${derivedRoundId}`
               )
             );
             const awayTeam = await awayTeamStatsResponse.json();
@@ -2442,7 +2469,7 @@ function GameStats({
 
           try {
             const playerStats = await fetchPlayerMetricRankings(
-              game.sofaScoreId,
+              sofaTournamentId,
               derivedRoundId
             );
 
