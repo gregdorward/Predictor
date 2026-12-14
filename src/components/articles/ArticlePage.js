@@ -7,6 +7,7 @@ import ArticleTableOfContents from "./ArticleTableOfContents";
 import ArticleShareButton, { ArticleDateLine } from "./ArticleShareButton";
 import renderInlineMarkup from "./renderInlineMarkup";
 import JourneyContentBreak from "../JourneyContentBreak";
+import { ADSENSE_SLOTS } from "../../constants/adsense";
 import { buildFounderPersonSchema, FOUNDER_AUTHOR_LABEL } from "../../seo/authorConfig";
 import { SITE_NAME, SITE_URL, getCanonicalUrl } from "../../seo/pageMetaConfig";
 import DataCitation from "../DataCitation";
@@ -49,6 +50,21 @@ function shouldInsertIntroJourneyBreak(article) {
   if (article.layout === "awards") return (article.categories?.length || 0) >= 4;
   if (article.layout === "prose") return (article.sections?.length || 0) >= 3;
   return false;
+}
+
+function countStandardJourneyBreaks(article) {
+  const intro = shouldInsertIntroJourneyBreak(article) ? 1 : 0;
+  const parts =
+    article?.layout === "awards"
+      ? article.categories?.length || 0
+      : article?.sections?.length || 0;
+  let sectionBreaks = 0;
+  if (parts >= 4) {
+    for (let index = 0; index < parts; index += 1) {
+      if ((index + 1) % 2 === 0 && index < parts - 1) sectionBreaks += 1;
+    }
+  }
+  return intro + sectionBreaks;
 }
 
 export default function ArticlePage({ article, listing, draftPreview = false }) {
@@ -140,6 +156,13 @@ export default function ArticlePage({ article, listing, draftPreview = false }) 
 
             {article.layout === "prose" ? (
               <ArticleProse article={article} />
+            ) : null}
+
+            {countStandardJourneyBreaks(article) < 4 ? (
+              <JourneyContentBreak
+                slot={ADSENSE_SLOTS.IN_ARTICLE_2}
+                placementId="article-before-outro"
+              />
             ) : null}
 
             {article.outro?.length ? (

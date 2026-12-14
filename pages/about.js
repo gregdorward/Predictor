@@ -2,6 +2,7 @@ import SiteHeader from "../src/components/SiteHeader";
 import PageMeta from "../src/components/PageMeta";
 import JsonLd from "../src/components/JsonLd";
 import JourneyContentBreak from "../src/components/JourneyContentBreak";
+import { ADSENSE_SLOTS } from "../src/constants/adsense";
 import {
   StaticPageAboveFoldAd,
   StaticPageFooterAd,
@@ -56,6 +57,10 @@ export default function AboutPage() {
             and card lines, home advantage, and team rankings. Fixture pages place
             head-to-head records, recent form, and model outputs side by side.
           </p>
+          <JourneyContentBreak
+            slot={ADSENSE_SLOTS.IN_ARTICLE_2}
+            placementId="about-after-second-paragraph"
+          />
           <p>
             Read our <a href="/methodology/">football prediction methodology</a> for how form,
             xG, odds, and the score grid fit together. The <a href="/faq/">FAQ</a> covers

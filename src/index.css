@@ -19727,6 +19727,11 @@ body.dark-mode .CompetitionsIndex-card {
   border-bottom: 1px solid var(--third-background-color);
 }
 
+.Articles__listAd {
+  list-style: none;
+  margin: 1.25rem 0;
+}
+
 .Articles__listLink {
   display: block;
   padding: 1rem 0.15rem;

@@ -14,6 +14,16 @@ The stats hubs (`/fixtureshigh/`, `/highest-scoring-leagues/`, and
 `/bttsfixtures/`) each render Multiplex slot `2211241657` below their content,
 before the site footer, through `StatsFooterAd`. It uses `autorelaxed` format.
 
+Horizontal display `7952175343`, in-article `1410992736`, and display
+`7589067479` fill pages that were still light on manual units. Horizontal
+display sits above the homepage fixture list, under each stats-hub title, and
+above the first domestic strength table. In-article 2 sits after the second
+paragraph on About, and before the outro on articles that otherwise have fewer
+than four breaks. Display ad 2 sits after the fifth card on the articles index,
+after the comparison block on a standard match page, and below the worldwide
+strength table. Pages already at about four manual ads, and privacy, terms, and
+checkout pages, are left unchanged.
+
 ## Before deploying the Journey migration
 
 - In AdSense → Sites, confirm `soccerstatshub.com` is ready to serve ads and its

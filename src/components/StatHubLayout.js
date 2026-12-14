@@ -1,4 +1,6 @@
 import { useState } from "react";
+import AdSenseUnit from "./AdSenseUnit";
+import { ADSENSE_SLOTS } from "../constants/adsense";
 import StatsInContentAd from "./StatsInContentAd";
 import StatPageSeoContent from "./StatPageSeoContent";
 
@@ -29,6 +31,10 @@ export default function StatHubLayout({
         <h1>{title}</h1>
         {proof ? <p className="StatHub-proof">{proof}</p> : null}
       </header>
+      <AdSenseUnit
+        slot={ADSENSE_SLOTS.HORIZONTAL_DISPLAY}
+        placementId="stats-hub-after-intro"
+      />
       {switchable ? (
         <div className="StatHub-switch" role="tablist" aria-label="Which list to show">
           <button

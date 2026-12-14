@@ -77,10 +77,10 @@ function teamKey(scope, slug, name) {
   return `${scope}:${slug}:${name}`;
 }
 
-function StrengthAd({ placementId }) {
+function StrengthAd({ placementId, slot = ADSENSE_SLOTS.STRENGTH_RANKINGS }) {
   return (
     <div className={styles.adBreak}>
-      <AdSenseUnit slot={ADSENSE_SLOTS.STRENGTH_RANKINGS} placementId={placementId} />
+      <AdSenseUnit slot={slot} placementId={placementId} />
     </div>
   );
 }
@@ -653,9 +653,18 @@ export default function StrengthRankings({ overview: initialOverview, preview = 
               }
             />
             </section>
+            <StrengthAd
+              slot={ADSENSE_SLOTS.DISPLAY_AD_2}
+              placementId="strength-global-bottom"
+            />
           </>
         ) : (
-          (countryGroup?.leagues || []).flatMap((league, index) => {
+          <>
+            <StrengthAd
+              slot={ADSENSE_SLOTS.HORIZONTAL_DISPLAY}
+              placementId="strength-domestic-top"
+            />
+            {(countryGroup?.leagues || []).flatMap((league, index) => {
             const titleId = `strength-${league.slug}`;
             const nodes = [
               <section key={league.slug} className={styles.league} aria-labelledby={titleId}>
@@ -693,7 +702,8 @@ export default function StrengthRankings({ overview: initialOverview, preview = 
               );
             }
             return nodes;
-          })
+            })}
+          </>
         )}
 
         <p className={styles.note}>

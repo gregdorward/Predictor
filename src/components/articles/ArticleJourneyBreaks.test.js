@@ -74,8 +74,8 @@ describe("article Journey break markers", () => {
   it("keeps shorter prose articles less dense", () => {
     const { container } = render(<ArticlePage article={nonPenaltyXg} />);
 
-    expect(countAdSlots(container)).toBe(2);
-    expect(countDirectContentAdSlots(container)).toBe(2);
+    expect(countAdSlots(container)).toBe(3);
+    expect(countDirectContentAdSlots(container)).toBe(3);
   });
 
   it("omits the table of contents when there are fewer than four sections", () => {

@@ -1,6 +1,9 @@
+import { Fragment } from "react";
 import SiteHeader from "../SiteHeader";
 import PageMeta from "../PageMeta";
 import JsonLd from "../JsonLd";
+import AdSenseUnit from "../AdSenseUnit";
+import { ADSENSE_SLOTS } from "../../constants/adsense";
 import {
   StaticPageAboveFoldAd,
   StaticPageFooterAd,
@@ -52,27 +55,37 @@ export default function ArticlesIndex({ articles }) {
           <StaticPageAboveFoldAd placementId="articles-index-above-fold" />
 
           <ul className="Articles__list" id="ssh-content">
-            {(articles || []).map((article) => (
-              <li key={article.slug} className="Articles__listItem">
-                <a
-                  href={`/articles/${article.slug}/`}
-                  className="Articles__listLink"
-                >
-                  {article.heroLabel ? (
-                    <span className="Articles__listLabel">{article.heroLabel}</span>
-                  ) : null}
-                  <span className="Articles__listTitle">{article.title}</span>
-                  {article.dek ? (
-                    <span className="Articles__listDek">{article.dek}</span>
-                  ) : null}
-                  <span className="Articles__listMeta">
-                    {formatDate(article.publishedAt)}
-                    {article.tags?.length
-                      ? ` · ${article.tags.slice(0, 2).join(" · ")}`
-                      : ""}
-                  </span>
-                </a>
-              </li>
+            {(articles || []).map((article, index) => (
+              <Fragment key={article.slug}>
+                <li className="Articles__listItem">
+                  <a
+                    href={`/articles/${article.slug}/`}
+                    className="Articles__listLink"
+                  >
+                    {article.heroLabel ? (
+                      <span className="Articles__listLabel">{article.heroLabel}</span>
+                    ) : null}
+                    <span className="Articles__listTitle">{article.title}</span>
+                    {article.dek ? (
+                      <span className="Articles__listDek">{article.dek}</span>
+                    ) : null}
+                    <span className="Articles__listMeta">
+                      {formatDate(article.publishedAt)}
+                      {article.tags?.length
+                        ? ` · ${article.tags.slice(0, 2).join(" · ")}`
+                        : ""}
+                    </span>
+                  </a>
+                </li>
+                {index === 4 ? (
+                  <li className="Articles__listAd">
+                    <AdSenseUnit
+                      slot={ADSENSE_SLOTS.DISPLAY_AD_2}
+                      placementId="articles-index-mid-list"
+                    />
+                  </li>
+                ) : null}
+              </Fragment>
             ))}
           </ul>
         </main>

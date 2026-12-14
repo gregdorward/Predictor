@@ -4,6 +4,8 @@ import { orderedLeagues, leaguesReady } from "../App";
 import { render, clearRender } from '../utils/render';
 import { getForm } from "./getForm";
 import { Fixture } from "../components/Fixture";
+import AdSenseUnit from "../components/AdSenseUnit";
+import { ADSENSE_SLOTS } from "../constants/adsense";
 import { Button } from "../components/Button";
 import { Slide } from "../components/Slider";
 import Logo from "../components/Logo"
@@ -709,25 +711,31 @@ export function RenderAllFixtures(props) {
   );
 
   return (
-    <Fixture
-      isProbability={isProbability}
-      setIsProbability={setIsProbability}
-      fixtures={displayMatches} // Pass the processed list
-      uncappedFixtures={uncappedFixtures}
-      featuredFixtureId={featuredFixtureId}
-      result={props.result}
-      mock={false}
-      className={"individualFixture"}
-      paid={paid}
-      capped={capped}
-      originalLength={originalLength}
-      newLength={newLength}
-      stats={props.stats}
-      handleToggleTip={props.handleToggleTip}
-      userTips={props.userTips}
-      fullGameListLength={fullGameListLength}
-      totalVisible={totalVisible}
-    />
+    <>
+      <AdSenseUnit
+        slot={ADSENSE_SLOTS.HORIZONTAL_DISPLAY}
+        placementId="home-above-list"
+      />
+      <Fixture
+        isProbability={isProbability}
+        setIsProbability={setIsProbability}
+        fixtures={displayMatches} // Pass the processed list
+        uncappedFixtures={uncappedFixtures}
+        featuredFixtureId={featuredFixtureId}
+        result={props.result}
+        mock={false}
+        className={"individualFixture"}
+        paid={paid}
+        capped={capped}
+        originalLength={originalLength}
+        newLength={newLength}
+        stats={props.stats}
+        handleToggleTip={props.handleToggleTip}
+        userTips={props.userTips}
+        fullGameListLength={fullGameListLength}
+        totalVisible={totalVisible}
+      />
+    </>
   );
 }
 //     document.getElementById("FixtureContainer")

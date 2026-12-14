@@ -884,6 +884,10 @@ function TeamPage({ matchId, seoShell = null }) {
               );
             })}
           </div>
+          <JourneyContentBreak
+            slot={ADSENSE_SLOTS.DISPLAY_AD_2}
+            placementId="fixture-after-comparison"
+          />
         </>
       )}
 
