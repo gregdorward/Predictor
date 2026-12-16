@@ -4,21 +4,10 @@ import { auth, db } from "../firebase";
 import PageMeta from "./PageMeta";
 import Footer from "./Footer";
 
-function formatTrialEnd(value) {
-  if (!value) return null;
-  const date = typeof value.toDate === "function" ? value.toDate() : new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-  return new Intl.DateTimeFormat(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(date);
-}
-
 export default function CancelSubscription() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [isPaidUser, setIsPaidUser] = useState(false);
-  const [trialEndsAt, setTrialEndsAt] = useState(null);
   const [checkingStatus, setCheckingStatus] = useState(true);
 
   useEffect(() => {
@@ -38,10 +27,7 @@ export default function CancelSubscription() {
 
         if (userSnap.exists()) {
           const data = userSnap.data();
-          if (!cancelled) {
-            setIsPaidUser(data.isPaidUser || false);
-            setTrialEndsAt(data.trialEndsAt || null);
-          }
+          if (!cancelled) setIsPaidUser(data.isPaidUser || false);
         } else {
           console.error("User document not found in Firestore");
         }
@@ -83,13 +69,8 @@ export default function CancelSubscription() {
       const data = await response.json();
 
       if (response.ok) {
-        setMessage(
-          data.trialEnded
-            ? "Your free trial has ended and Premium is off."
-            : "✅ Subscription cancellation scheduled."
-        );
+        setMessage("✅ Subscription cancellation scheduled.");
         setIsPaidUser(false);
-        if (data.trialEnded) setTrialEndsAt(null);
       } else {
         setMessage(`⚠️ ${data.error || "Failed to cancel subscription."}`);
       }
@@ -99,9 +80,6 @@ export default function CancelSubscription() {
       setLoading(false);
     }
   };
-
-  const trialEndLabel = formatTrialEnd(trialEndsAt);
-  const onTrial = Boolean(isPaidUser && trialEndsAt);
 
   return (
     <>
@@ -113,22 +91,13 @@ export default function CancelSubscription() {
         <p className="text-gray-500">Checking your subscription...</p>
       ) : isPaidUser ? (
         <>
-          {onTrial ? (
-            <p className="mb-2">
-              {trialEndLabel
-                ? `You're on a free trial until ${trialEndLabel}. `
-                : "You're on a free trial. "}
-              You will not be charged. Premium ends when the trial ends unless you subscribe. Ending the trial now turns Premium off immediately.
-            </p>
-          ) : (
-            <p className="mb-2">Your subscription is active. Cancelations will come into effect after the end of your current billing cycle and are irreversible</p>
-          )}
+          <p className="mb-2">Your subscription is active. Cancelations will come into effect after the end of your current billing cycle and are irreversible</p>
           <button
             onClick={handleCancelSubscription}
             className="bg-red-500 text-white px-4 py-2 rounded"
             disabled={loading}
           >
-            {loading ? "Cancelling..." : onTrial ? "End trial" : "Cancel Subscription"}
+            {loading ? "Cancelling..." : "Cancel Subscription"}
           </button>
         </>
       ) : (

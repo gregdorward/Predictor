@@ -80,7 +80,7 @@ export default function PremiumUpsell({
   description,
   className = "",
 }) {
-  const { user, loading: authLoading, trialAvailable } = useAuth();
+  const { user } = useAuth();
   const [pricing, setPricing] = useState(null);
   const [currency, setCurrency] = useState("usd");
   const compact = variant === "compact";
@@ -111,16 +111,6 @@ export default function PremiumUpsell({
     }
     promptLoginOrHome();
   };
-
-  const handleTrialClick = () => {
-    if (user) {
-      handleCheckout(PRICE_IDS.monthly, currency, { trial: true });
-      return;
-    }
-    promptLoginOrHome();
-  };
-
-  const showTrial = authLoading ? false : !user || trialAvailable;
 
   const title =
     headline ||
@@ -239,15 +229,6 @@ export default function PremiumUpsell({
           {subscriptionOptions}
         </>
       )}
-
-      {showTrial ? (
-        <div className="TrialOffer">
-          <button type="button" onClick={handleTrialClick}>
-            Start 48-hour free trial
-          </button>
-          <p>No card required, no commitment. Get Premium for 48 hours and see if you like what we offer.</p>
-        </div>
-      ) : null}
 
       {!banner ? (
         <p className="TrustNote">
