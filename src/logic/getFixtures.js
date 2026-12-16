@@ -924,7 +924,20 @@ export async function generateFixtures(
       console.warn("Matches API error:", fixturesBody.error, fixtureResponse.status);
     }
     fixtureArray = Array.isArray(fixturesBody?.data) ? fixturesBody.data : [];
-    const footyStatsUnavailable = Boolean(fixturesBody?.error);
+    const footyStatsUnavailable =
+      !fixtureResponse.ok || fixturesBody == null || Boolean(fixturesBody?.error);
+
+    if (footyStatsUnavailable) {
+      console.warn(
+        "Match feed unavailable:",
+        fixtureResponse.status,
+        fixturesBody?.error || "empty or invalid response"
+      );
+      clearRender("GeneratePredictions");
+      const empty = [];
+      empty.feedUnavailable = true;
+      return empty;
+    }
 
     firstScreen = buildFirstScreenFixtures(fixtureArray, orderedLeagues);
     if (firstScreen.length) {
@@ -1040,10 +1053,9 @@ export async function generateFixtures(
     }
 
     const needsResultsFetch =
-      !footyStatsUnavailable &&
-      (leaguesToFetch ||
-        !resultsCacheOk ||
-        allLeagueResults.status === 404);
+      leaguesToFetch ||
+      !resultsCacheOk ||
+      allLeagueResults.status === 404;
 
     if (needsResultsFetch) {
       const isIncrementalFetch = Boolean(leaguesToFetch);
@@ -1260,14 +1272,6 @@ export async function generateFixtures(
           );
         }
       }
-    } else if (
-      footyStatsUnavailable &&
-      (!resultsCacheOk || allLeagueResults.status === 404)
-    ) {
-      console.warn(
-        "Skipping results rebuild - industry leading stat website unavailable:",
-        fixturesBody?.error
-      );
     }
 
     async function saveLeaguesIfNeeded() {

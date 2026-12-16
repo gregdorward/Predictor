@@ -230,6 +230,21 @@
   top: -8px;
 }
 
+.PremiumUpsell--banner .TrialOffer {
+  margin-top: 0.65rem;
+  align-items: center;
+  text-align: center;
+}
+
+.PremiumUpsell--banner .TrialOffer button {
+  font-size: 0.78rem;
+  padding: 0.4rem 0.7rem;
+}
+
+.PremiumUpsell--banner .TrialOffer p {
+  font-size: 0.75rem;
+}
+
 @media (max-width: 720px) {
   .PremiumUpsell--banner .SubscriptionOptions {
     grid-template-columns: 1fr;

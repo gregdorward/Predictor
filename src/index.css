@@ -1679,6 +1679,19 @@ h6 {
   text-align: center;
 }
 
+.PremiumUpsell--compact .TrialOffer {
+  margin-top: 0.85rem;
+}
+
+.PremiumUpsell--compact .TrialOffer button {
+  font-size: 0.82rem;
+  padding: 0.55rem 0.8rem;
+}
+
+.PremiumUpsell--compact .TrialOffer p {
+  font-size: 0.8rem;
+}
+
 @media (max-width: 600px) {
   .PremiumUpsell--compact .SubscriptionOptions {
     grid-template-columns: 1fr;
@@ -1828,6 +1841,43 @@ h6 {
   margin-top: 1.5rem;
   font-size: 1.2em;
   color: var(--faint-text);
+}
+
+.TrialOffer {
+  width: 100%;
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.TrialOffer button {
+  background-color: var(--chart-home);
+  color: #ffffff;
+  border: 1px solid var(--chart-home);
+  border-radius: 6px;
+  padding: 0.7rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.TrialOffer button:hover,
+.TrialOffer button:hover:not(:disabled) {
+  background-color: var(--chart-home);
+  color: #ffffff;
+  border-color: var(--chart-home);
+  opacity: 0.9;
+}
+
+.TrialOffer p {
+  margin: 0;
+  color: var(--faint-text);
+  font-size: 0.95rem;
+  max-width: 36rem;
 }
 
 @media (max-width: 600px) {
@@ -2328,6 +2378,10 @@ body.ssh-fixture-calendar-open {
   width: 100%;
   min-height: var(--fixture-board-reserve-min, 0px);
   box-sizing: border-box;
+}
+
+.HomepageBoardSlot:has(.NoFixtures) {
+  min-height: 0;
 }
 
 .HomepageBoardSlot > .App {

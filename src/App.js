@@ -474,6 +474,7 @@ export function AppContent({ shellMounted = false }) {
   const [currentDate, setCurrentDate] = useState(() => getInitialDateFromShareUrl().date);
   const [isLoading, setIsLoading] = useState(true);
   const [boardReady, setBoardReady] = useState(false);
+  const [feedUnavailable, setFeedUnavailable] = useState(false);
   const [isProbability, setIsProbability] = useState(true);
   const [currentUser, setCurrentUser] = useState(null);
   const [loggedInUser, setLoggedInUser] = useState(false);
@@ -553,6 +554,7 @@ export function AppContent({ shellMounted = false }) {
     const epoch = bumpFixturesEpoch();
     setIsLoading(true);
     setBoardReady(false);
+    setFeedUnavailable(false);
 
     const [raw, formatted] = await calculateDate(date);
     const sofaDate = await convertTimestampForSofaScore(date);
@@ -580,6 +582,13 @@ export function AppContent({ shellMounted = false }) {
       if (!shouldApplyPredictionFixtures(epoch)) return;
       if (Array.isArray(data)) {
         setFixtures(data);
+        setFeedUnavailable(Boolean(data.feedUnavailable));
+      }
+    } catch (error) {
+      console.error("Fixture load failed:", error);
+      if (shouldApplyPredictionFixtures(epoch)) {
+        setFixtures([]);
+        setFeedUnavailable(true);
       }
     } finally {
       if (shouldApplyPredictionFixtures(epoch)) {
@@ -1062,6 +1071,10 @@ export function AppContent({ shellMounted = false }) {
             isProbability={isProbability}
             setIsProbability={setIsProbability}
           />
+        ) : feedUnavailable ? (
+          <p className="NoFixtures" role="status">
+            Sorry, match data is temporarily unavailable. This may be an issue with our data provider. Please try refreshing the page in a few minutes.
+          </p>
         ) : (
           <p className="NoFixtures">
             {getNoFixturesMessage(offset, currentDate)}

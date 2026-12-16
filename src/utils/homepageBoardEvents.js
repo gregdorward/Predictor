@@ -28,7 +28,7 @@ export function hasHomepageFixturePaint() {
   if (!container) return false;
   return Boolean(
     container.querySelector(
-      ".FixtureList-row, .individualFixturefalse, .leagueName"
+      ".FixtureList-row, .individualFixturefalse, .leagueName, .NoFixtures"
     )
   );
 }

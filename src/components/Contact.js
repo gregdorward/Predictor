@@ -42,9 +42,8 @@ const StripePolicies = () => {
       <section className="mb-6">
         <h2 className="text-xl font-semibold">Terms and Conditions of Promotions</h2>
         <p>
-          Any promotions, free trials, or discounts offered are subject to change or termination at Soccer Stats Hub's discretion. 
-          Promotional offers cannot be combined unless explicitly stated. If a promotion is tied to a subscription, 
-          standard billing resumes after the promotional period unless canceled before renewal.
+          Any promotions, free trials, or discounts offered are subject to change or termination at Soccer Stats Hub's discretion.
+          Promotional offers cannot be combined unless explicitly stated. The 48-hour Premium trial does not require a card and ends without a charge. You are charged only if you later start a paid subscription.
         </p>
       </section>
     </div>
