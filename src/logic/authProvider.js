@@ -11,7 +11,6 @@ import {
 const AuthContext = createContext({
   user: null,
   isPaidUser: false,
-  trialAvailable: false,
   loading: true,
   fixtures: [],
   setFixtures: () => {},
@@ -25,18 +24,16 @@ export let triggerGlobalPredictions;
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isPaidUser, setIsPaidUser] = useState(false);
-  const [trialAvailable, setTrialAvailable] = useState(false);
   const [loading, setLoading] = useState(true);
   const [fixtures, setFixtures] = useState([]);
   const [isPredicting, setIsPredicting] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    let unsubscribeAuth = () => {};
-    let unsubscribeUser = () => {};
+    let unsubscribe = () => {};
 
     (async () => {
-      const [{ auth, db }, { onAuthStateChanged }, { doc, onSnapshot }] =
+      const [{ auth, db }, { onAuthStateChanged }, { doc, getDoc }] =
         await Promise.all([
           import("../firebase"),
           import("firebase/auth"),
@@ -50,62 +47,40 @@ export const AuthProvider = ({ children }) => {
         return;
       }
 
-      unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
-        unsubscribeUser();
-        unsubscribeUser = () => {};
+      unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
         setUser(currentUser);
         userDetail = currentUser;
+        setLoading(false);
 
-        if (!currentUser || !db) {
-          setIsPaidUser(false);
-          setTrialAvailable(false);
-          clearPremiumAdFreeCached();
-          setLoading(false);
-          return;
-        }
-
-        const userRef = doc(db, "users", currentUser.uid);
-        unsubscribeUser = onSnapshot(
-          userRef,
-          (userSnap) => {
-            if (cancelled) return;
-            if (!userSnap.exists()) {
-              console.log("User document does not exist in Firestore.");
-              setIsPaidUser(false);
-              setTrialAvailable(false);
-              clearPremiumAdFreeCached();
-              setLoading(false);
-              return;
-            }
-
+        if (currentUser && db) {
+          const userRef = doc(db, "users", currentUser.uid);
+          const userSnap = await getDoc(userRef);
+          if (userSnap.exists()) {
             const userData = userSnap.data();
-            const paid = userData.isPaidUser === true;
-            currentUser.isPaid = userData.isPaidUser;
+            const isPaid = userData.isPaidUser;
+            currentUser.isPaid = isPaid;
+            const paid = isPaid === true;
             setIsPaidUser(paid);
-            setTrialAvailable(
-              !paid &&
-                userData.trialConsumed !== true &&
-                !userData.stripeSubscriptionId
-            );
             if (paid) {
               setPremiumAdFreeCached();
             } else {
               clearPremiumAdFreeCached();
             }
-            setLoading(false);
-          },
-          (error) => {
-            console.error("Error watching user subscription:", error);
-            setLoading(false);
+          } else {
+            console.log("User document does not exist in Firestore.");
+            setIsPaidUser(false);
+            clearPremiumAdFreeCached();
           }
-        );
+        } else {
+          setIsPaidUser(false);
+          clearPremiumAdFreeCached();
+        }
       });
     })();
 
     return () => {
       cancelled = true;
-      unsubscribeAuth();
-      unsubscribeUser();
+      unsubscribe();
     };
   }, []);
 
@@ -140,7 +115,6 @@ export const AuthProvider = ({ children }) => {
       value={{
         user,
         isPaidUser,
-        trialAvailable,
         loading,
         fixtures,
         setFixtures,
