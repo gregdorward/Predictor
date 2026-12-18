@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import StrengthRankings from "./StrengthRankings";
+import { pageStrengthOverview } from "../logic/strengthRankings";
 import { buildStrengthPreviewOverview } from "../logic/strengthRankingsPreview";
 
 jest.mock("./SiteHeader", () => {
@@ -89,6 +90,13 @@ describe("StrengthRankings", () => {
   test("an empty blob explains that the morning build has not landed", () => {
     render(<StrengthRankings overview={null} />);
     expect(screen.getByText(/still building/)).toBeInTheDocument();
+  });
+
+  test("detailed view survives a slim SSR payload before match lists hydrate", () => {
+    const slim = pageStrengthOverview(overview);
+    render(<StrengthRankings overview={slim} />);
+    expect(() => showDetailed()).not.toThrow();
+    expect(screen.getByRole("button", { name: "Arsenal", expanded: true })).toBeInTheDocument();
   });
 
   test("six games is the default and ten games switches the sample", () => {
