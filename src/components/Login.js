@@ -133,8 +133,21 @@ const Login = ({ variant = "default" }) => {
 
         {/* ⭐️ LoginSignUp: Submit button aligned to the right ⭐️ */}
         <button type="submit" className="LoginSignUp" id="LoginSignUp">
-          {isLogin ? "Login" : isLanding ? "Sign up (free)" : "Sign Up"}
+          {isLogin ? (
+            "Login"
+          ) : isLanding ? (
+            <span className="LoginSignUp-label">
+              Sign up for a free trial - no card details needed
+            </span>
+          ) : (
+            "Sign Up"
+          )}
         </button>
+        {isLanding && !isLogin ? (
+          <p className="LoginSignUp-reassurance">
+            We will never contact you or share your email
+          </p>
+        ) : null}
 
         <button
           className="ResetPasswordLink"
