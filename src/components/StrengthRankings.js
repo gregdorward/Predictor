@@ -517,7 +517,7 @@ export default function StrengthRankings({ overview: initialOverview, preview = 
         <main className={styles.page} id="ssh-content">
           <PageIntro sample={sample} />
           <p className={styles.empty}>
-            Today&apos;s strength tables are still building. Check back shortly,
+            Today&apos;s form tables are still building. Check back shortly,
             or browse <a href="/competitions/">all competitions</a>.
           </p>
         </main>
@@ -746,9 +746,9 @@ function PageIntro({ sample }) {
       <nav className={styles.crumb} aria-label="Breadcrumb">
         <a href="/">Home</a>
         <span aria-hidden="true"> / </span>
-        <span>Strength rankings</span>
+        <span>Form rankings</span>
       </nav>
-      <h1 className={styles.title}>Strength rankings</h1>
+      <h1 className={styles.title}>Form rankings</h1>
       <p className={styles.intro}>
         Soccer Stats Hub ranks clubs from recent results. Each team starts at a
         ClubElo league base, then gains or loses rating points from the past{" "}

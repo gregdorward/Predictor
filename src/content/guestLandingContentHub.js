@@ -31,10 +31,10 @@ export const GUEST_LANDING_HUB_BANDS = [
     emphasis: "default",
     tiles: [
       {
-        href: "/strength-rankings/",
-        title: "Strength rankings",
+        href: "/form-rankings/",
+        title: "Form rankings",
         hook:
-          "Club ratings from the last six results, weighted by opponent strength.",
+          "Club form ratings from the last six results, weighted by opponent strength.",
       },
       {
         href: "/market-reliability/",

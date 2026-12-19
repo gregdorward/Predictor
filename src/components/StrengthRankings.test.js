@@ -36,7 +36,7 @@ describe("StrengthRankings", () => {
     render(<StrengthRankings overview={overview} />);
     showDetailed();
 
-    expect(screen.getByRole("heading", { name: "Strength rankings" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Form rankings" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "England", pressed: true })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Premier League/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Arsenal", expanded: true })).toBeInTheDocument();

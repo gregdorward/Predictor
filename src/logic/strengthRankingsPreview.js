@@ -1,5 +1,5 @@
 /**
- * Layout sample for local review of /strength-rankings/?preview=comp.
+ * Layout sample for local review of /form-rankings/?preview=comp.
  * Figures are illustrative. They are not a computed ranking.
  */
 

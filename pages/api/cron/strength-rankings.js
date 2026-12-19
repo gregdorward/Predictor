@@ -1,5 +1,5 @@
 /**
- * Daily build of strength rankings behind /strength-rankings/.
+ * Daily build of strength rankings behind /form-rankings/.
  *
  * Reads the already-warmed /results cache, so this adds no RapidAPI calls.
  * Competition bases stay pinned in code. Persists a compact overview for SSR.

@@ -6,8 +6,8 @@ import { buildStrengthPreviewOverview } from "../../src/logic/strengthRankingsPr
 import { fetchStrengthOverview } from "../../src/seo/serverFetch";
 import { DATASET_LICENSE_URL, SITE_URL } from "../../src/seo/pageMetaConfig";
 
-const CANONICAL_PATH = "/strength-rankings";
-const PAGE_URL = `${SITE_URL}/strength-rankings/`;
+const CANONICAL_PATH = "/form-rankings";
+const PAGE_URL = `${SITE_URL}/form-rankings/`;
 
 function buildJsonLd(overview) {
   const count = strengthOverviewClubCount(overview);
@@ -18,8 +18,8 @@ function buildJsonLd(overview) {
       {
         "@type": "Dataset",
         "@id": `${PAGE_URL}#dataset`,
-        name: "Football strength rankings, last six games",
-        description: `Strength ratings for ${count} clubs from the last six finished matches, weighted by opponent strength, from each league's ClubElo base.`,
+        name: "Football form rankings, last six games",
+        description: `Form ratings for ${count} clubs from the last six finished matches, weighted by opponent strength, from each league's ClubElo base.`,
         url: PAGE_URL,
         isAccessibleForFree: true,
         license: DATASET_LICENSE_URL,
@@ -34,7 +34,7 @@ function buildJsonLd(overview) {
           : undefined,
         dateModified: overview?.generatedAt || undefined,
         variableMeasured: [
-          "Strength rating",
+          "Form rating",
           "Matches used",
           "Result contribution",
         ],
@@ -47,7 +47,7 @@ function buildJsonLd(overview) {
           {
             "@type": "ListItem",
             position: 2,
-            name: "Strength rankings",
+            name: "Form rankings",
             item: PAGE_URL,
           },
         ],
@@ -56,7 +56,7 @@ function buildJsonLd(overview) {
   };
 }
 
-export default function StrengthRankingsPage({ overview, preview, noIndex }) {
+export default function FormRankingsPage({ overview, preview, noIndex }) {
   return (
     <>
       <PageMeta canonicalPath={CANONICAL_PATH} noIndex={noIndex} />

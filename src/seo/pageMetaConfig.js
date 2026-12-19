@@ -61,10 +61,10 @@ export const PAGE_META = {
     description:
       "Favourite win, upset and draw rates by league and team, with flat-stake ROI on favourites and underdogs. Updated daily from finished matches in leagues Soccer Stats Hub covers.",
   },
-  "/strength-rankings": {
-    title: "Strength Rankings | Last Six, Weighted by Opponent",
+  "/form-rankings": {
+    title: "Form Rankings | Last Six, Weighted by Opponent",
     description:
-      "Club strength ratings from the last six results, weighted by opponent strength. Compare domestic leagues by country or one worldwide list. Updated daily.",
+      "Club form ratings from the last six results, weighted by opponent strength. Compare domestic leagues by country or one worldwide list. Updated daily.",
   },
   "/prediction-league": {
     title: "Prediction League | Monthly tipster profit and ROI",

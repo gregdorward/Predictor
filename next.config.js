@@ -33,6 +33,7 @@ const nextConfig = {
         "/competitions/"
       ),
       ...slashPairs("/competition/world-cup-2026", "/competitions/"),
+      ...slashPairs("/strength-rankings", "/form-rankings/"),
     ];
   },
 };

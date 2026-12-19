@@ -602,7 +602,7 @@ function slimPageWindow(win) {
 }
 
 /**
- * Document payload for /strength-rankings/. Ratings stay. Match lists, which
+ * Document payload for /form-rankings/. Ratings stay. Match lists, which
  * are most of the stored file, are left for the browser to fetch.
  */
 export function pageStrengthOverview(overview) {

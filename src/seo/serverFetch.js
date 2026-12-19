@@ -109,7 +109,7 @@ export async function fetchMarketReliabilityOverview({ timeoutMs = 6000 } = {}) 
   return isValidMriOverviewPayload(json) ? json : null;
 }
 
-/** Pre-built strength rankings blob for /strength-rankings/. */
+/** Pre-built strength rankings blob for /form-rankings/. */
 export async function fetchStrengthOverview({ timeoutMs = 12000 } = {}) {
   const slim = await fetchJson("strength-rankings-overview?slim=1", { timeoutMs });
   const page = pageStrengthOverview(slim);

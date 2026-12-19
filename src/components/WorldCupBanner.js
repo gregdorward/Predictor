@@ -1,10 +1,10 @@
 import { useRouter } from "next/router";
 
-const BANNER_PATH = "/strength-rankings/";
+const BANNER_PATH = "/market-reliability/";
 
 export default function WorldCupBanner() {
   const router = useRouter();
-  const hidden = String(router.pathname || "").startsWith("/strength-rankings");
+  const hidden = String(router.pathname || "").startsWith("/market-reliability");
 
   return (
     <a
@@ -18,10 +18,10 @@ export default function WorldCupBanner() {
         <span className="WC26Banner__copy">
           <strong className="WC26Banner__title">
             <span className="WC26Banner__label WC26Banner__label--short">
-              Team Strength Rankings
+              Market Reliability Index
             </span>
             <span className="WC26Banner__label WC26Banner__label--long">
-              Team Strength Rankings - Domestic and Global
+              Market Reliability Index - Favourite Wins by League
             </span>
           </strong>
         </span>

@@ -14,7 +14,7 @@ export default async function handler(req, res) {
 
   const overview = await fetchStrengthOverview({ timeoutMs: 8000 });
   if (!overview) {
-    return res.status(404).json({ error: "Strength rankings not built yet" });
+    return res.status(404).json({ error: "Form rankings not built yet" });
   }
 
   res.setHeader(
