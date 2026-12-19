@@ -1,5 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
 import { groupFixturesByDate } from "../logic/fixturesIndexGroups";
+import { getFixturesIndexListAdSlotIndex } from "../utils/adInsertion";
 import JourneyContentBreak from "./JourneyContentBreak";
 import AdSenseUnit from "./AdSenseUnit";
 import { ADSENSE_SLOTS } from "../constants/adsense";
@@ -18,10 +19,28 @@ function FixtureIndexRow({ fixture }) {
   );
 }
 
-function FixtureDateGroup({ group }) {
+function FixtureDateGroup({ group, fixtureIndexOffset, totalFixtureCount }) {
   if (!group.fixtures.length) {
     return null;
   }
+
+  const listItems = [];
+  group.fixtures.forEach((fixture, localIndex) => {
+    const globalIndex = fixtureIndexOffset + localIndex;
+    listItems.push(<FixtureIndexRow key={fixture.href} fixture={fixture} />);
+    const adSlot = getFixturesIndexListAdSlotIndex(globalIndex, totalFixtureCount);
+    if (adSlot != null) {
+      listItems.push(
+        <li key={`fixtures-index-ad-${adSlot}`} className="FixtureList-ad">
+          <AdSenseUnit
+            slot={ADSENSE_SLOTS.HORIZONTAL_DISPLAY}
+            placementId={`fixtures-index-list-${adSlot}`}
+            lazy
+          />
+        </li>
+      );
+    }
+  });
 
   return (
     <section
@@ -33,11 +52,7 @@ function FixtureDateGroup({ group }) {
         <h2 id={`${group.sectionId}-title`}>{group.dateLabel}</h2>
         <span className="FixturesIndex-count">{group.fixtures.length}</span>
       </div>
-      <ul className="FixturesIndex-list">
-        {group.fixtures.map((fixture) => (
-          <FixtureIndexRow key={fixture.href} fixture={fixture} />
-        ))}
-      </ul>
+      <ul className="FixturesIndex-list">{listItems}</ul>
     </section>
   );
 }
@@ -156,17 +171,39 @@ export default function FixturesIndexMain({ fixtures = [] }) {
           .
         </p>
       ) : (
-        groups.map((group, index) => (
-          <Fragment key={group.dateKey}>
-            <FixtureDateGroup group={group} />
-            {shouldInsertJourneyBreak(index, groups.length) ? (
-              <JourneyContentBreak
-                slot={ADSENSE_SLOTS.ARTICLE_IN_ARTICLE}
-                placementId={`fixtures-day-${group.dateKey}`}
-              />
-            ) : null}
-          </Fragment>
-        ))
+        (() => {
+          let fixtureIndexOffset = 0;
+          const totalFixtureCount = filtered.length;
+
+          return groups.map((group, index) => {
+            const lastIndexInGroup =
+              fixtureIndexOffset + group.fixtures.length - 1;
+            const inListAdAfterGroup =
+              group.fixtures.length > 0 &&
+              getFixturesIndexListAdSlotIndex(
+                lastIndexInGroup,
+                totalFixtureCount
+              ) != null;
+            const node = (
+              <Fragment key={group.dateKey}>
+                <FixtureDateGroup
+                  group={group}
+                  fixtureIndexOffset={fixtureIndexOffset}
+                  totalFixtureCount={totalFixtureCount}
+                />
+                {shouldInsertJourneyBreak(index, groups.length) &&
+                !inListAdAfterGroup ? (
+                  <JourneyContentBreak
+                    slot={ADSENSE_SLOTS.ARTICLE_IN_ARTICLE}
+                    placementId={`fixtures-day-${group.dateKey}`}
+                  />
+                ) : null}
+              </Fragment>
+            );
+            fixtureIndexOffset += group.fixtures.length;
+            return node;
+          });
+        })()
       )}
 
       {groups.length > 0 ? (

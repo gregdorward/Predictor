@@ -62,6 +62,28 @@ describe("index Journey break markers", () => {
     expect(countDirectContentAdSlots(container)).toBe(3);
   });
 
+  it("inserts horizontal in-list ad markers every 20 fixtures", () => {
+    const fixtures = Array.from({ length: 25 }, (_, index) => ({
+      href: `/fixture/a-vs-b-${index}/`,
+      label: `Team A${index} vs Team B${index}`,
+      homeTeam: `Team A${index}`,
+      awayTeam: `Team B${index}`,
+      league: "League A",
+      kickOff: "12:00",
+      dateLabel: "Today",
+      dateKey: "today",
+      sectionId: "fixtures-today",
+    }));
+
+    const { container } = render(
+      <main id="ssh-content">
+        <FixturesIndexMain fixtures={fixtures} />
+      </main>
+    );
+
+    expect(container.querySelectorAll(".FixtureList-ad")).toHaveLength(1);
+  });
+
   it("adds sparse direct break markers between competition groups", () => {
     const makeCompetition = (slug) => ({
       slug,
