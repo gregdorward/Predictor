@@ -11682,6 +11682,12 @@ button.ResetPasswordLink:active:not(:disabled) {
   color: var(--text-color);
 }
 
+.CancelSubscriptionLink {
+  display: flex;
+  justify-content: center;
+  padding: 0.25em 1em 0.75em;
+}
+
 .CancelButton {
   text-decoration: underline;
   text-underline-offset: 0.15em;

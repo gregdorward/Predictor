@@ -18,7 +18,7 @@ import { doc, getDoc, collection, getDocs, query, updateDoc } from 'firebase/fir
 import { userDetail } from "./logic/authProvider";
 import { checkUserPaidStatus } from "./logic/hasUserPaid";
 import SiteHeader from "./components/SiteHeader";
-import CancelSubscription from "./components/CancelSubscription"
+import CancelSubscriptionLink from "./components/CancelSubscriptionLink"
 import Over25 from "./components/Over25"
 import Under25 from "./components/Under25"
 import { ThreeDots } from "react-loading-icons";
@@ -1181,23 +1181,7 @@ export function AppContent({ shellMounted = false }) {
           >
             begambleaware
           </a>
-          {user ? (
-            isPaidUser ? (
-              <button
-                onClick={() => {
-                  window.location.href =
-                    "https://www.soccerstatshub.com/cancelsubscription";
-                }}
-                className="GhostButton CancelButton"
-              >
-                Cancel Subscription
-              </button>
-            ) : (
-              <div />
-            )
-          ) : (
-            <div />
-          )}
+          <CancelSubscriptionLink />
         </>
       ) : null}
       {!shellMounted ? <Footer /> : null}

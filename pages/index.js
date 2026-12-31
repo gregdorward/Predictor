@@ -6,6 +6,7 @@ import GuestLandingReveal from "../src/components/GuestLandingReveal";
 import HomepageBoardReserve from "../src/components/HomepageBoardReserve";
 import DeferredApp from "../src/components/DeferredApp";
 import { StaticPageFooterAd } from "../src/components/StaticPageAds";
+import CancelSubscriptionLink from "../src/components/CancelSubscriptionLink";
 import { fixtureBoardReserveCssVars } from "../src/utils/fixtureBoardReserve";
 const HOMEPAGE_CACHE =
   "public, s-maxage=600, stale-while-revalidate=86400";
@@ -14,7 +15,16 @@ export default function HomePage() {
   return (
     <>
       <PageMeta />
-      <SiteHeader showThemeToggle withFooter beforeFooter={<StaticPageFooterAd />}>
+      <SiteHeader
+        showThemeToggle
+        withFooter
+        beforeFooter={
+          <>
+            <StaticPageFooterAd />
+            <CancelSubscriptionLink />
+          </>
+        }
+      >
         <div id="ssh-content" style={fixtureBoardReserveCssVars()}>
           <GuestLandingGate>
             <HomepageBoardReserve>
